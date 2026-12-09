@@ -73,7 +73,8 @@ footer a{color:var(--cu2);font-weight:600}
   <a href="imprimer-qr.html">Imprimer les QR codes</a>
 </footer>
 
-<script src="fiches.js"></script>
+<!-- fiches.js rechargé à chaque visite : une fiche ajoutée apparaît tout de suite, sans vider le cache -->
+<script>document.write('<script src="fiches.js?v=' + Date.now() + '"><\/script>')</script>
 <script>
 const ICONES = {
   cuivre: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 15h20M2 20h20"/><path d="M9 15V5M15 15V5"/><path d="M8 5h8"/></svg>',

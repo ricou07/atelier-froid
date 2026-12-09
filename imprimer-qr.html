@@ -40,7 +40,8 @@ body{font-family:"Segoe UI",system-ui,sans-serif;color:#0e1e2e;background:#eef1f
   <p>Découpe chaque étiquette, colle-la sur la boîte de l’outil et protège-la avec du ruban adhésif transparent. Teste-la avec un téléphone avant de la coller.</p>
 </div>
 <div class="page" id="page"></div>
-<script src="fiches.js"></script>
+<!-- fiches.js rechargé à chaque visite : une fiche ajoutée apparaît tout de suite, sans vider le cache -->
+<script>document.write('<script src="fiches.js?v=' + Date.now() + '"><\/script>')</script>
 <script>
 const page = document.getElementById('page');
 const items = [{id: 'accueil', url: SITE.url}, ...SITE.fiches.map(f => ({id: f.id, url: SITE.url + f.id + '/'}))];
