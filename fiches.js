@@ -19,6 +19,15 @@ const SITE = {
       "mots": "extrudeur virax 2527 piqué tiré piquage collet branche foret recuit brasure"
     },
     {
+      "id": "manifold-climatiseur",
+      "theme": "frigo",
+      "titre": "Brancher le manifold sur un climatiseur",
+      "resume": "Connecteur rapide à robinet, tirage au vide des flexibles, lecture de la pression.",
+      "etapes": 5,
+      "vignette": "assets/vignettes/manifold-climatiseur.png",
+      "mots": "manifold manomètre manos climatiseur clim pompe à chaleur split connecteur rapide robinet prise de pression 5/16 flexible vanne tirage au vide pompe à vide air piégé R32 BP HP"
+    },
+    {
       "id": "manifold-rotalock",
       "theme": "frigo",
       "titre": "Brancher les manos sur vannes Rotalock",

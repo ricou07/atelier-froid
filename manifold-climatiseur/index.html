@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brancher le manifold sur un climatiseur · L’atelier Froid du Lycée Marc Seguin</title>
+<link rel="icon" href="../assets/icone.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#070f18;font-family:"Segoe UI",system-ui,sans-serif;color:#f5f7fa;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*9/16));aspect-ratio:9/16;
+ container-type:size;overflow:hidden;background:#0b1220}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b1220}
+#maison{position:absolute;left:4cqw;top:3.4cqw;color:#f5f7fa;font-size:3.3cqw;text-decoration:none;z-index:4;
+ background:#0e1e2ecc;border-radius:6cqw;padding:1.4cqw 3cqw}
+#bas{position:absolute;left:0;right:0;bottom:0;padding:5cqw 6.5cqw 6cqw;z-index:3;
+ background:linear-gradient(#0b122000,#0b1220e6 30%)}
+#nom{font-size:3.4cqw;color:#aabaca;font-weight:600;margin-bottom:2.4cqw;min-height:4.5cqw}
+#nav{display:flex;gap:3cqw}
+button{font:inherit;border:0;cursor:pointer;color:#fff}
+#next{flex:1;white-space:nowrap;background:#d67a3a;border-radius:3cqw;padding:4.2cqw 2cqw;font-size:5cqw;font-weight:700;box-shadow:0 1cqw 0 #8f4c1f}
+#next:active{transform:translateY(.8cqw);box-shadow:0 .2cqw 0 #8f4c1f}
+#next.attente{animation:pouls 1.2s ease-in-out infinite}
+@keyframes pouls{50%{background:#f0aa6e}}
+#prev,#rep{background:#163048;border-radius:3cqw;width:15cqw;padding:4.2cqw 0;font-size:5.4cqw}
+#prev:disabled{opacity:.3}
+#start{position:absolute;inset:0;background:#0e1e2ef0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;z-index:5;padding:0 8cqw;text-align:center}
+.logo{width:52cqw;background:#fff;border-radius:3cqw;padding:2cqw 3cqw;margin-bottom:3cqw}
+.chip{background:#d67a3a;border-radius:9cqw;padding:1.1cqw 3cqw;font-weight:700;font-size:3.4cqw;letter-spacing:.05em}
+h1{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:8.2cqw;line-height:1.1}
+h1 span{color:#f0aa6e}
+#start p{color:#aabaca;font-size:4cqw}
+#go{background:#d67a3a;border-radius:4cqw;padding:5cqw 10cqw;font-size:6.5cqw;font-weight:700;box-shadow:0 1cqw 0 #8f4c1f;margin-top:3cqw}
+.home{color:#f0aa6e;font-size:4.2cqw;font-weight:600;text-decoration:none;border:.3cqw solid #f0aa6e;border-radius:6cqw;padding:2cqw 5cqw;margin-top:4cqw}
+</style></head><body><div id="stage">
+<a id="maison" href="../">⌂ Accueil</a>
+<video id="v" src="reel.mp4" poster="affiche.jpg" playsinline preload="auto"></video>
+<div id="bas">
+  <div id="nom"></div>
+  <div id="nav"><button id="prev" aria-label="Étape précédente">←</button><button id="next">Suivant →</button><button id="rep" aria-label="Réécouter l’étape">🔊</button></div>
+</div>
+<div id="start">
+  <img class="logo" src="../assets/logo.png" alt="Lycée Professionnel Privé Marc Seguin">
+  <span class="chip">LES SYSTÈMES FRIGORIFIQUES</span>
+  <h1>Brancher le manifold<br><span>sur un climatiseur</span></h1>
+  <p>Connecteur rapide à robinet et tirage au vide des flexibles.<br>5 étapes · la vidéo s’arrête à chaque étape</p>
+  <button id="go">▶ Commencer</button>
+  <p>Monte le son 🔊</p>
+  <a class="home" href="../">← Toutes les fiches</a>
+</div>
+</div>
+<script>
+const ETAPES = [
+  {"debut": 0, "fin": 5.548, "nom": "Introduction"},
+  {"debut": 5.548, "fin": 12.368, "nom": "Sécurité"},
+  {"debut": 12.368, "fin": 19.62, "nom": "Le matériel"},
+  {"debut": 19.62, "fin": 26.632, "nom": "Étape 1/5 · Tout fermer", "etape": true},
+  {"debut": 26.632, "fin": 33.932, "nom": "Étape 2/5 · Visser le connecteur", "etape": true},
+  {"debut": 33.932, "fin": 43.8, "nom": "Étape 3/5 · Tirer au vide", "etape": true},
+  {"debut": 43.8, "fin": 51.988, "nom": "Étape 4/5 · Ouvrir puis refermer la vanne BP", "etape": true},
+  {"debut": 51.988, "fin": 62.144, "nom": "Étape 5/5 · Isoler la pompe, ouvrir vers le circuit", "etape": true},
+  {"debut": 62.144, "fin": 71.844, "nom": "À retenir"}
+];
+</script>
+<script src="../assets/lecteur-etapes.js"></script>
+</body></html>
