@@ -1,0 +1,42 @@
+[
+ {
+  "t": 0.0,
+  "titre": "Introduction"
+ },
+ {
+  "t": 5.14,
+  "titre": "Sécurité"
+ },
+ {
+  "t": 11.82,
+  "titre": "Au départ · Climatiseur en mode froid"
+ },
+ {
+  "t": 20.0,
+  "titre": "Étape 1 / 6 · Fermer la vanne liquide"
+ },
+ {
+  "t": 30.54,
+  "titre": "Étape 2 / 6 · Attendre 0 bar"
+ },
+ {
+  "t": 37.54,
+  "titre": "Étape 3 / 6 · Fermer le robinet du connecteur rapide"
+ },
+ {
+  "t": 43.54,
+  "titre": "Étape 4 / 6 · Rouvrir la vanne liquide"
+ },
+ {
+  "t": 49.54,
+  "titre": "Étape 5 / 6 · Débrancher le connecteur rapide"
+ },
+ {
+  "t": 57.54,
+  "titre": "Étape 6 / 6 · Rechercher les fuites"
+ },
+ {
+  "t": 64.91,
+  "titre": "À retenir"
+ }
+]

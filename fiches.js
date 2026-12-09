@@ -28,6 +28,15 @@ const SITE = {
       "mots": "manifold manomètre manos climatiseur clim pompe à chaleur split connecteur rapide robinet prise de pression 5/16 flexible vanne tirage au vide pompe à vide air piégé R32 BP HP"
     },
     {
+      "id": "debranchement-climatiseur",
+      "theme": "frigo",
+      "titre": "Débrancher les manifolds d'un climatiseur",
+      "resume": "Pump down en mode froid, sans perte de fluide, puis recherche de fuite.",
+      "etapes": 6,
+      "vignette": "assets/vignettes/debranchement-climatiseur.png",
+      "mots": "débrancher débranchement manifold manifolds manomètre manos climatiseur clim pompe à chaleur PAC split pump down mode froid vanne liquide petit diamètre clé 6 pans 0 bar connecteur rapide robinet bouchon fuite détecteur"
+    },
+    {
       "id": "manifold-rotalock",
       "theme": "frigo",
       "titre": "Brancher les manos sur vannes Rotalock",
