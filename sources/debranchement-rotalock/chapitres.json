@@ -1,0 +1,50 @@
+[
+ {
+  "t": 0.0,
+  "titre": "Introduction"
+ },
+ {
+  "t": 10.76,
+  "titre": "Sécurité"
+ },
+ {
+  "t": 21.14,
+  "titre": "Au départ · Installation en marche, manos branchés"
+ },
+ {
+  "t": 28.56,
+  "titre": "Étape 1 / 8 · Fermer la vanne du flexible HP"
+ },
+ {
+  "t": 33.56,
+  "titre": "Étape 2 / 8 · Vider la HP dans la BP"
+ },
+ {
+  "t": 44.8,
+  "titre": "Étape 3 / 8 · Pump down"
+ },
+ {
+  "t": 61.58,
+  "titre": "Étape 4 / 8 · Forcer le contacteur"
+ },
+ {
+  "t": 78.45,
+  "titre": "Étape 5 / 8 · Isoler la BP"
+ },
+ {
+  "t": 85.63,
+  "titre": "Étape 6 / 8 · Rotalock HP en arrière toute"
+ },
+ {
+  "t": 98.48,
+  "titre": "Étape 7 / 8 · Débrancher les flexibles"
+ },
+ {
+  "t": 112.84,
+  "titre": "Étape 8 / 8 · Bouchons + recherche de fuite"
+ },
+ {
+  "t": 126.34,
+  "titre": "À retenir"
+ }
+]

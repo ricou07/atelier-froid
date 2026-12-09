@@ -35,6 +35,15 @@ const SITE = {
       "etapes": 7,
       "vignette": "assets/vignettes/manifold-rotalock.png",
       "mots": "manifold manomètre manos rotalock vanne de service tige contre-siège siège arrière clé à cliquet flexible tirage au vide bouteille de stockage compresseur BP HP"
+    },
+    {
+      "id": "debranchement-rotalock",
+      "theme": "frigo",
+      "titre": "Débrancher les manos sur vannes Rotalock",
+      "resume": "Pump down, contacteur forcé, Rotalock en arrière toute, débranchement et recherche de fuite.",
+      "etapes": 8,
+      "vignette": "assets/vignettes/debranchement-rotalock.png",
+      "mots": "débrancher débranchement manifold manomètre manos rotalock pump down pressostat BP contacteur tournevis siège avant arrière toute bouteille de stockage fuite détecteur bouchon plastique"
     }
   ]
 };
