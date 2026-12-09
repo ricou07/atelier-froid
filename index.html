@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L’atelier Froid du Lycée Marc Seguin</title>
+<meta name="description" content="Fiches animées et commentées pour les élèves de l’atelier Froid du Lycée Marc Seguin.">
+<link rel="icon" href="assets/icone.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0e1e2e;--bg2:#163048;--cu:#d67a3a;--cu2:#f0aa6e;--tx:#f5f7fa;--gr:#aabaca;--red:#e4483c}
+html{background:var(--bg)}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tx);min-height:100vh;
+ background:var(--bg) repeating-linear-gradient(120deg,transparent 0 60px,#132a40 60px 95px) fixed}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header.wrap{padding:34px 20px 26px;text-align:center}
+.logo{display:inline-block;background:#fff;border-radius:16px;padding:10px 18px;width:min(300px,70vw)}
+.logo img{width:100%;display:block}
+h1{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:clamp(30px,7vw,52px);line-height:1.08;margin-top:22px}
+h1 span{color:var(--cu2)}
+.intro{color:var(--gr);font-size:17px;margin:14px auto 0;max-width:560px}
+.outils{position:sticky;top:0;z-index:3;background:#0e1e2ef2;backdrop-filter:blur(6px);padding:14px 0;border-bottom:1px solid var(--bg2)}
+.cherche{display:flex;align-items:center;gap:10px;background:var(--bg2);border-radius:14px;padding:0 16px;border:2px solid transparent}
+.cherche:focus-within{border-color:var(--cu)}
+.cherche input{flex:1;background:none;border:0;color:var(--tx);font:inherit;font-size:17px;padding:14px 0;outline:none}
+.cherche input::placeholder{color:var(--gr)}
+.filtres{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+.filtres button{flex:none;font:inherit;font-size:15px;font-weight:600;color:var(--tx);background:var(--bg2);border:0;border-radius:30px;padding:9px 16px;cursor:pointer}
+.filtres button[aria-pressed=true]{background:var(--cu)}
+section.theme{margin-top:34px}
+.theme-tete{display:flex;align-items:center;gap:14px}
+.theme-tete svg{flex:none;width:46px;height:46px;background:var(--bg2);border-radius:12px;padding:9px;color:var(--cu2)}
+.theme-tete h2{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:26px}
+.theme-tete p{color:var(--gr);font-size:15px;margin-top:2px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px}
+a.fiche{display:flex;flex-direction:column;background:var(--bg2);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;border:2px solid transparent;transition:transform .15s,border-color .15s}
+a.fiche:hover,a.fiche:focus-visible{border-color:var(--cu);transform:translateY(-3px);outline:none}
+.vignette{background:#fff;height:170px;display:flex;align-items:center;justify-content:center}
+.vignette img{max-height:150px;max-width:90%}
+.corps{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.corps h3{font-size:19px;line-height:1.25}
+.corps p{color:var(--gr);font-size:15px;flex:1}
+.infos{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.infos span{font-size:13px;font-weight:700;background:#0e1e2e;border-radius:20px;padding:4px 10px;color:var(--cu2)}
+.vide{margin-top:14px;border:2px dashed var(--bg2);border-radius:18px;padding:22px;color:var(--gr);text-align:center}
+.rien{margin-top:40px;text-align:center;color:var(--gr);font-size:17px;display:none}
+footer.wrap{margin:60px auto 30px;padding:22px 20px 0;border-top:1px solid var(--bg2);color:var(--gr);font-size:14px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer a{color:var(--cu2);font-weight:600}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="logo"><img src="assets/logo.png" alt="Lycée Professionnel Privé Marc Seguin"></div>
+  <h1>L’atelier Froid<br><span>du Lycée Marc Seguin</span></h1>
+  <p class="intro">Choisis une fiche : chaque étape s’affiche avec son schéma et une voix qui l’explique. Monte le son.</p>
+</header>
+
+<div class="outils">
+  <div class="wrap">
+    <label class="cherche">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#aabaca" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="q" type="search" placeholder="Chercher un outil, une manip…" autocomplete="off" aria-label="Chercher une fiche">
+    </label>
+    <div class="filtres" id="filtres"></div>
+  </div>
+</div>
+
+<main class="wrap" id="liste"></main>
+<p class="rien wrap" id="rien">Aucune fiche ne correspond à ta recherche.</p>
+
+<footer class="wrap">
+  <span>L’atelier Froid · Lycée Marc Seguin</span>
+  <a href="imprimer-qr.html">Imprimer les QR codes</a>
+</footer>
+
+<script src="fiches.js"></script>
+<script>
+const ICONES = {
+  cuivre: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 15h20M2 20h20"/><path d="M9 15V5M15 15V5"/><path d="M8 5h8"/></svg>',
+  frigo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9 3 3 2 3-2M9 21l3-2 3 2"/></svg>',
+  elec: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'
+};
+const sansAccent = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let themeActif = 'tous';
+
+const filtres = document.getElementById('filtres');
+[{id:'tous', nom:'Toutes les fiches'}, ...SITE.themes].forEach(t => {
+  const b = document.createElement('button');
+  b.textContent = t.nom; b.dataset.id = t.id;
+  b.onclick = () => { themeActif = t.id; dessine(); };
+  filtres.appendChild(b);
+});
+
+function carte(f) {
+  return `<a class="fiche" href="${f.id}/">
+    <div class="vignette"><img src="${f.vignette}" alt="" loading="lazy"></div>
+    <div class="corps"><h3>${esc(f.titre)}</h3><p>${esc(f.resume)}</p>
+    <div class="infos"><span>${f.etapes} étapes</span><span>🔊 Voix</span></div></div></a>`;
+}
+
+function dessine() {
+  const q = sansAccent(document.getElementById('q').value.trim());
+  filtres.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === themeActif));
+  let html = '', total = 0;
+  for (const t of SITE.themes) {
+    if (themeActif !== 'tous' && themeActif !== t.id) continue;
+    const fs = SITE.fiches.filter(f => f.theme === t.id &&
+      (!q || sansAccent(f.titre + ' ' + f.resume + ' ' + f.mots).includes(q)));
+    total += fs.length;
+    if (q && !fs.length) continue;
+    html += `<section class="theme"><div class="theme-tete">${ICONES[t.id] || ''}<div><h2>${esc(t.nom)}</h2><p>${esc(t.texte)}</p></div></div>
+      ${fs.length ? `<div class="grille">${fs.map(carte).join('')}</div>` : '<div class="vide">Les fiches de ce thème arrivent bientôt.</div>'}</section>`;
+  }
+  document.getElementById('liste').innerHTML = html;
+  document.getElementById('rien').style.display = q && !total ? 'block' : 'none';
+}
+document.getElementById('q').addEventListener('input', dessine);
+dessine();
+</script>
+</body>
+</html>

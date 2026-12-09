@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR codes à imprimer · L’atelier Froid</title>
+<link rel="icon" href="assets/icone.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:#0e1e2e;background:#eef1f4;padding:24px}
+.barre{max-width:190mm;margin:0 auto 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.barre a{color:#d67a3a;font-weight:600}
+.barre button{font:inherit;font-weight:700;background:#d67a3a;color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+.barre p{width:100%;color:#4a5b6b;font-size:14px}
+.taille{display:flex;gap:8px;align-items:center;font-size:14px}
+.page{max-width:190mm;margin:0 auto;background:#fff;padding:8mm;display:flex;flex-wrap:wrap;gap:6mm;align-content:flex-start}
+.qr{width:var(--t,45mm);border:1px dashed #b8c2cc;padding:2mm;break-inside:avoid;text-align:center}
+.qr img{width:100%;display:block}
+.qr small{display:block;font-size:7pt;color:#4a5b6b;word-break:break-all;margin-top:1mm}
+@media print{
+  body{background:#fff;padding:0}
+  .barre{display:none}
+  .page{padding:0;max-width:none}
+  @page{size:A4;margin:10mm}
+}
+</style>
+</head>
+<body>
+<div class="barre">
+  <a href="./">← Retour à l’accueil</a>
+  <span class="taille">Taille
+    <select id="taille">
+      <option value="35mm">3,5 cm</option>
+      <option value="45mm" selected>4,5 cm</option>
+      <option value="60mm">6 cm</option>
+      <option value="90mm">9 cm (affiche)</option>
+    </select>
+  </span>
+  <button onclick="print()">Imprimer</button>
+  <p>Découpe chaque étiquette, colle-la sur la boîte de l’outil et protège-la avec du ruban adhésif transparent. Teste-la avec un téléphone avant de la coller.</p>
+</div>
+<div class="page" id="page"></div>
+<script src="fiches.js"></script>
+<script>
+const page = document.getElementById('page');
+const items = [{id: 'accueil', url: SITE.url}, ...SITE.fiches.map(f => ({id: f.id, url: SITE.url + f.id + '/'}))];
+page.innerHTML = items.map(i => `<div class="qr"><img src="qr/${i.id}.png" alt="QR code ${i.id}"><small>${i.url}</small></div>`).join('');
+document.getElementById('taille').onchange = e => page.style.setProperty('--t', e.target.value);
+</script>
+</body>
+</html>

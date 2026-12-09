@@ -1,0 +1,22 @@
+// Liste des thèmes et des fiches du site.
+// Pour ajouter une fiche : un objet de plus dans "fiches" (le dossier porte le même nom que "id").
+// Ce bloc est aussi lu par outils/qr.py : il doit rester du JSON valide entre les deux accolades.
+const SITE = {
+  "url": "https://ricou07.github.io/atelier-froid/",
+  "themes": [
+    {"id": "cuivre", "nom": "Façonnage cuivre", "texte": "Couper, cintrer, évaser, piquer et braser le tube cuivre."},
+    {"id": "frigo", "nom": "Les systèmes frigorifiques", "texte": "Manifold, tirage au vide, charge, mise en service et dépannage."},
+    {"id": "elec", "nom": "Électricité industrielle", "texte": "Schémas, câblage, appareillage et mesures sur les installations."}
+  ],
+  "fiches": [
+    {
+      "id": "extrudeur-virax",
+      "theme": "cuivre",
+      "titre": "Piqué-tiré avec l’extrudeur Virax",
+      "resume": "Piquer une branche sur un tube principal, sans raccord en té.",
+      "etapes": 6,
+      "vignette": "assets/vignettes/extrudeur-virax.png",
+      "mots": "extrudeur virax 2527 piqué tiré piquage collet branche foret recuit brasure"
+    }
+  ]
+};
