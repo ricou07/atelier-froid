@@ -44,15 +44,6 @@ const SITE = {
       "etapes": 8,
       "vignette": "assets/vignettes/debranchement-rotalock.png",
       "mots": "débrancher débranchement manifold manomètre manos rotalock pump down pressostat BP contacteur tournevis siège avant arrière toute bouteille de stockage fuite détecteur bouchon plastique"
-    },
-    {
-      "id": "mise-en-service-clim",
-      "theme": "frigo",
-      "titre": "Mise en service d’un climatiseur",
-      "resume": "Test à l’azote, tirage au vide, libération du fluide, recherche de fuite et documents.",
-      "etapes": 10,
-      "vignette": "assets/vignettes/mise-en-service-clim.png",
-      "mots": "mise en service climatiseur clim split liaisons dudgeon flare clé dynamométrique azote détendeur pression d'essai eau savonneuse dégazage chiffon tirage au vide vacuomètre pompe à vide remontée mbar vanne liquide vanne gaz clé 6 pans détecteur de fuite contrôles surchauffe sous-refroidissement Cerfa 15497 fiche d'intervention"
     }
   ]
 };
