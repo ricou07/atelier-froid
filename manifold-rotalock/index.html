@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Manos sur vannes Rotalock · L’atelier Froid du Lycée Marc Seguin</title><link rel="icon" href="../assets/icone.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#070f18;font-family:"Segoe UI",system-ui,sans-serif;color:#f5f7fa;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*9/16));aspect-ratio:9/16;
+ container-type:size;overflow:hidden;background:#0e1e2e}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b1220}
+#maison{position:absolute;left:4cqw;top:3.4cqw;color:#f5f7fa;font-size:3.3cqw;text-decoration:none;z-index:6;
+ background:#0e1e2ecc;border-radius:6cqw;padding:1.4cqw 3cqw}
+#start{position:absolute;inset:0;background:#0e1e2ef0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;z-index:5;padding:0 8cqw;text-align:center}
+.logo{width:52cqw;background:#fff;border-radius:3cqw;padding:2cqw 3cqw;margin-bottom:3cqw}
+.chip{background:#d67a3a;border-radius:9cqw;padding:1.1cqw 3cqw;font-weight:700;font-size:3.4cqw;letter-spacing:.05em}
+h1{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:8.2cqw;line-height:1.1}
+h1 span{color:#f0aa6e}
+#start p{color:#aabaca;font-size:4cqw}
+#start button{font:inherit;border:0;cursor:pointer;color:#fff;background:#d67a3a;border-radius:4cqw;padding:5cqw 10cqw;font-size:6.5cqw;font-weight:700;box-shadow:0 1cqw 0 #8f4c1f;margin-top:3cqw}
+#start button:active{transform:translateY(.8cqw);box-shadow:0 .2cqw 0 #8f4c1f}
+</style></head><body><div id="stage">
+<a id="maison" href="../">⌂ Accueil</a>
+<video id="v" src="reel.mp4" poster="affiche.jpg" controls playsinline preload="metadata"></video>
+<div id="start">
+  <img class="logo" src="../assets/logo.png" alt="Lycée Professionnel Privé Marc Seguin">
+  <span class="chip">LES SYSTÈMES FRIGORIFIQUES</span>
+  <h1>Brancher les manos<br><span>sur vannes Rotalock</span></h1>
+  <p>Installation industrielle : tiges en arrière, flexibles à vanne, tirage au vide, lecture BP / HP.<br>7 étapes · 2 min 22</p>
+  <button id="go">▶ Lancer la vidéo</button>
+  <p>Monte le son 🔊</p>
+</div>
+</div>
+<script>
+const v = document.getElementById('v'), start = document.getElementById('start');
+document.getElementById('go').onclick = () => { start.style.display = 'none'; v.play(); };
+v.addEventListener('play', () => { start.style.display = 'none'; });
+</script>
+</body></html>

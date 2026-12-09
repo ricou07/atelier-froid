@@ -17,6 +17,15 @@ const SITE = {
       "etapes": 6,
       "vignette": "assets/vignettes/extrudeur-virax.png",
       "mots": "extrudeur virax 2527 piqué tiré piquage collet branche foret recuit brasure"
+    },
+    {
+      "id": "manifold-rotalock",
+      "theme": "frigo",
+      "titre": "Brancher les manos sur vannes Rotalock",
+      "resume": "Installation industrielle : tiges en arrière, flexibles à vanne, tirage au vide, lecture BP / HP.",
+      "etapes": 7,
+      "vignette": "assets/vignettes/manifold-rotalock.png",
+      "mots": "manifold manomètre manos rotalock vanne de service tige contre-siège siège arrière clé à cliquet flexible tirage au vide bouteille de stockage compresseur BP HP"
     }
   ]
 };
