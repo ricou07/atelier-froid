@@ -1,0 +1,58 @@
+[
+ {
+  "t": 0.0,
+  "titre": "Introduction"
+ },
+ {
+  "t": 8.62,
+  "titre": "Sécurité"
+ },
+ {
+  "t": 17.25,
+  "titre": "Au départ · Liaisons dudgeonnées, unité extérieure fermée"
+ },
+ {
+  "t": 27.89,
+  "titre": "Étape 1 / 10 · Raccorder les liaisons cuivre"
+ },
+ {
+  "t": 36.94,
+  "titre": "Étape 2 / 10 · Poser les manomètres"
+ },
+ {
+  "t": 45.16,
+  "titre": "Étape 3 / 10 · Test d'étanchéité sous azote"
+ },
+ {
+  "t": 69.88,
+  "titre": "Étape 4 / 10 · Tirage au vide"
+ },
+ {
+  "t": 86.79,
+  "titre": "Étape 5 / 10 · Contrôle de la remontée de pression"
+ },
+ {
+  "t": 103.92,
+  "titre": "Étape 6 / 10 · Libérer le fluide"
+ },
+ {
+  "t": 118.96,
+  "titre": "Étape 7 / 10 · Mise en marche + recherche de fuite"
+ },
+ {
+  "t": 129.89,
+  "titre": "Étape 8 / 10 · Contrôles de fonctionnement"
+ },
+ {
+  "t": 139.88,
+  "titre": "Étape 9 / 10 · Débrancher les manomètres"
+ },
+ {
+  "t": 149.76,
+  "titre": "Étape 10 / 10 · Remplir les documents obligatoires"
+ },
+ {
+  "t": 160.35,
+  "titre": "À retenir"
+ }
+]
