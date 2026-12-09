@@ -1,0 +1,38 @@
+[
+ {
+  "t": 0.0,
+  "titre": "Introduction"
+ },
+ {
+  "t": 5.45,
+  "titre": "Sécurité"
+ },
+ {
+  "t": 12.44,
+  "titre": "Le matériel · Ce qu'il te faut"
+ },
+ {
+  "t": 19.86,
+  "titre": "Étape 1 / 5 · Tout fermer"
+ },
+ {
+  "t": 27.02,
+  "titre": "Étape 2 / 5 · Visser le connecteur sur la prise de pression"
+ },
+ {
+  "t": 34.56,
+  "titre": "Étape 3 / 5 · Tirer au vide le manifold et les flexibles BP et HP"
+ },
+ {
+  "t": 44.62,
+  "titre": "Étape 4 / 5 · Ouvrir puis refermer la vanne du flexible BP"
+ },
+ {
+  "t": 53.0,
+  "titre": "Étape 5 / 5 · Isoler la pompe à vide, ouvrir vers le circuit"
+ },
+ {
+  "t": 63.34,
+  "titre": "À retenir"
+ }
+]
