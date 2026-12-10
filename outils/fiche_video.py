@@ -1,4 +1,5 @@
-"""Génère une fiche « vidéo » (reel) : page avec gros bouton Accueil, vidéo, étape précédente / suivante.
+"""Génère une fiche « vidéo » (reel) : page avec gros bouton Accueil, vidéo, étape précédente / suivante
+(sans ces deux boutons si fiche.json contient "boutons": false).
 
 Usage : py -3.14 outils/fiche_video.py ID [VIDEO_SOURCE.mp4]
     lit sources/ID/fiche.json (titres, résumé) et sources/ID/chapitres.json ([{"t": secondes, "titre": ...}])
@@ -97,6 +98,9 @@ def main():
     for k in ("titre_page", "chip", "titre", "titre2", "resume", "infos"):
         page = page.replace(f"__{k.upper()}__", html.escape(meta[k]))
     page = page.replace("__CHAPITRES__", json.dumps(ch, ensure_ascii=False))
+    if meta.get("boutons") is False:          # pas de boutons d'étape : l'élève met pause s'il en a besoin
+        page = page.replace("</style>", "#nav{display:none}\n#titre{bottom:5cqw}\n"
+                            "video{height:calc(100cqh - 18cqw - 17cqw)}\n</style>")
     (out / "index.html").write_text(page, encoding="utf-8", newline="\n")
     if len(sys.argv) > 2:
         video = sys.argv[2]

@@ -19,6 +19,15 @@ const SITE = {
       "mots": "extrudeur virax 2527 piqué tiré piquage collet branche foret recuit brasure"
     },
     {
+      "id": "chapeau-gendarme",
+      "theme": "cuivre",
+      "titre": "Le chapeau de gendarme",
+      "resume": "Passer un tube cuivre par-dessus un tuyau : cote X, recuit, traçage et cintrage.",
+      "etapes": 8,
+      "vignette": "assets/vignettes/chapeau-gendarme.png",
+      "mots": "chapeau de gendarme cintrage cintreuse cintrer tube cuivre obstacle tuyau PVC cote X recuit chalumeau traçage axe T1 T2 forme crochet zéro"
+    },
+    {
       "id": "manifold-climatiseur",
       "theme": "frigo",
       "titre": "Brancher le manifold sur un climatiseur",
