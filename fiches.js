@@ -28,6 +28,15 @@ const SITE = {
       "mots": "chapeau de gendarme cintrage cintreuse cintrer tube cuivre obstacle tuyau PVC cote X recuit chalumeau traçage axe T1 T2 forme crochet zéro"
     },
     {
+      "id": "cycle-frigorifique",
+      "theme": "frigo",
+      "titre": "Le cycle frigorifique",
+      "resume": "Jean-Baptiste et M. Duranton expliquent d’où vient le froid, en moins d’une minute.",
+      "etapes": 4,
+      "vignette": "assets/vignettes/cycle-frigorifique.png",
+      "mots": "cycle frigorifique frigo réfrigérateur froid chaleur compresseur condenseur détendeur évaporateur fluide frigorigène haute pression basse pression HP BP vapeur liquide boucle"
+    },
+    {
       "id": "manifold-climatiseur",
       "theme": "frigo",
       "titre": "Brancher le manifold sur un climatiseur",

@@ -1,0 +1,8 @@
+[
+ {"t": 0.0, "titre": "Introduction · Un frigo fabrique-t-il du froid ?"},
+ {"t": 10.9, "titre": "Étape 1 / 4 · Le compresseur"},
+ {"t": 18.8, "titre": "Étape 2 / 4 · Le condenseur"},
+ {"t": 28.1, "titre": "Étape 3 / 4 · Le détendeur"},
+ {"t": 34.2, "titre": "Étape 4 / 4 · L'évaporateur"},
+ {"t": 47.7, "titre": "À retenir · La boucle recommence"}
+]
