@@ -19,6 +19,15 @@ const SITE = {
       "mots": "extrudeur virax 2527 piqué tiré piquage collet branche foret recuit brasure"
     },
     {
+      "id": "coupe-tube",
+      "theme": "cuivre",
+      "titre": "Couper un tube au coupe-tube",
+      "resume": "Tracer, placer, serrer doucement, tourner et ébavurer pour une coupe nette.",
+      "etapes": 5,
+      "vignette": "assets/vignettes/coupe-tube.png",
+      "mots": "coupe-tube couper coupe tube cuivre molette rouleaux pommeau quart de tour ébavurer ébavureur bavure copeaux limaille collet battu emboîture crayon traçage équerre"
+    },
+    {
       "id": "longueur-developpee",
       "theme": "cuivre",
       "titre": "La longueur développée",
