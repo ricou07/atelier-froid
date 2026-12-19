@@ -19,6 +19,15 @@ const SITE = {
       "mots": "extrudeur virax 2527 piqué tiré piquage collet branche foret recuit brasure"
     },
     {
+      "id": "longueur-developpee",
+      "theme": "cuivre",
+      "titre": "La longueur développée",
+      "resume": "Calculer la longueur de tube à couper pour un seul cintrage à 90°.",
+      "etapes": 5,
+      "vignette": "assets/vignettes/longueur-developpee.png",
+      "mots": "longueur développée cintrage 90° cintreuse tube cuivre rayon de cintrage RC 1,57 cote a cote b axe à axe quart de cercle périmètre pi calcul coupe débit"
+    },
+    {
       "id": "chapeau-gendarme",
       "theme": "cuivre",
       "titre": "Le chapeau de gendarme",
