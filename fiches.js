@@ -37,6 +37,15 @@ const SITE = {
       "mots": "longueur développée cintrage 90° cintreuse tube cuivre rayon de cintrage RC 1,57 cote a cote b axe à axe quart de cercle périmètre pi calcul coupe débit"
     },
     {
+      "id": "cintreuse-etabli",
+      "theme": "cuivre",
+      "titre": "La cintreuse d’établi",
+      "resume": "Monter la cintreuse sur l’étau, placer le tube et cintrer à 90°.",
+      "etapes": 6,
+      "vignette": "assets/vignettes/cintreuse-etabli.png",
+      "mots": "cintreuse d'établi virax 2502 cintrer cintrage 90° étau parallèle bossages mors forme glissière gorge coulisseau rouleaux vis d'avance pivot levier plat crochet pommeau zéro trait recuit équerre retour élastique"
+    },
+    {
       "id": "chapeau-gendarme",
       "theme": "cuivre",
       "titre": "Le chapeau de gendarme",
