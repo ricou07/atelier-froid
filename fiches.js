@@ -28,6 +28,15 @@ const SITE = {
       "mots": "coupe-tube couper coupe tube cuivre molette rouleaux pommeau quart de tour ébavurer ébavureur bavure copeaux limaille collet battu emboîture crayon traçage équerre"
     },
     {
+      "id": "pince-emboiture",
+      "theme": "cuivre",
+      "titre": "La pince à emboîture",
+      "resume": "Recuire, monter la bonne tête, puis agrandir le bout d’un tube pour l’emboîter.",
+      "etapes": 4,
+      "vignette": "assets/vignettes/pince-emboiture.png",
+      "mots": "pince à emboîture virax expandeur emboîture manchon agrandir évaser tête expansible cône segments ébavurer recuire recuit chalumeau rouge sombre eau coupe-tube butée brasure tube cuivre"
+    },
+    {
       "id": "longueur-developpee",
       "theme": "cuivre",
       "titre": "La longueur développée",
