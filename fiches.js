@@ -46,6 +46,15 @@ const SITE = {
       "mots": "collet battu matrice toupie marteau écrou 15x21 raccord robinet joint dépassement côté évasé côté plat évaser aplatir recuire recuit chalumeau rouge sombre eau étau ébavurer tube cuivre"
     },
     {
+      "id": "brasage-frigo-azote",
+      "theme": "cuivre",
+      "titre": "Braser des tubes frigorifiques (sous flux d’azote)",
+      "resume": "Au chalumeau OA : nettoyer, passer l’azote, régler la flamme, chauffer et apporter la baguette à l’argent.",
+      "etapes": 6,
+      "vignette": "assets/vignettes/brasage-frigo-azote.png",
+      "mots": "brasage brasure braser souder soudure chalumeau oxyacétylénique OA oxygène acétylène détendeur flamme neutre dard baguette argent capillarité flux d'azote frigorifique frigo 0,3 bar 1,5 bar 0,5 bar calamine emboîture tampon abrasif rouge sombre cordon anti-retour pare-flammes allume-gaz tube cuivre"
+    },
+    {
       "id": "longueur-developpee",
       "theme": "cuivre",
       "titre": "La longueur développée",
