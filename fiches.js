@@ -37,6 +37,15 @@ const SITE = {
       "mots": "pince à emboîture virax expandeur emboîture manchon agrandir évaser tête expansible cône segments ébavurer recuire recuit chalumeau rouge sombre eau coupe-tube butée brasure tube cuivre"
     },
     {
+      "id": "collet-battu",
+      "theme": "cuivre",
+      "titre": "Le collet battu à la matrice",
+      "resume": "Écrou enfilé, tube recuit, évaser à la toupie puis aplatir au marteau, bien à plat.",
+      "etapes": 5,
+      "vignette": "assets/vignettes/collet-battu.png",
+      "mots": "collet battu matrice toupie marteau écrou 15x21 raccord robinet joint dépassement côté évasé côté plat évaser aplatir recuire recuit chalumeau rouge sombre eau étau ébavurer tube cuivre"
+    },
+    {
       "id": "longueur-developpee",
       "theme": "cuivre",
       "titre": "La longueur développée",
