@@ -83,6 +83,7 @@ v.addEventListener('timeupdate', maj);
 v.addEventListener('seeked', maj);
 maj();
 </script>
+<script data-goatcounter="https://atelier-froid.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
 """
 

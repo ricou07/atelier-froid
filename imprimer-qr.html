@@ -48,5 +48,6 @@ const items = [{id: 'accueil', url: SITE.url}, ...SITE.fiches.map(f => ({id: f.i
 page.innerHTML = items.map(i => `<div class="qr"><img src="qr/${i.id}.png" alt="QR code ${i.id}"><small>${i.url}</small></div>`).join('');
 document.getElementById('taille').onchange = e => page.style.setProperty('--t', e.target.value);
 </script>
+<script data-goatcounter="https://atelier-froid.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

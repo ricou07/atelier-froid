@@ -212,7 +212,8 @@ def main():
 <div id="voix"><i></i><i></i><i></i> voix off</div>
 <div id="nav"><button id="prev" aria-label="Étape précédente">←</button><button id="next">Suivant →</button><button id="rep" aria-label="Réécouter">🔊</button></div>
 <div id="start">{logo("logo")}<h1 style="text-align:center">Piqué-tiré<br><span class="cu">extrudeur Virax</span></h1><button>▶ Commencer</button><p>Monte le son 🔊</p><a class="home" href="../">← Toutes les fiches</a></div>
-</div><script>{JS.replace("__VOIX__", json.dumps(voix))}</script></body></html>"""
+</div><script>{JS.replace("__VOIX__", json.dumps(voix))}</script><script data-goatcounter="https://atelier-froid.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>"""
     OUT.write_text(page, encoding="utf-8")
     print("OK", OUT, round(OUT.stat().st_size / 1e6, 1), "Mo")
 
