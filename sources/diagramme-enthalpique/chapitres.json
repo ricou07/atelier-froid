@@ -1,0 +1,42 @@
+[
+ {
+  "t": 0.0,
+  "titre": "Introduction"
+ },
+ {
+  "t": 10.62,
+  "titre": "Le but · Une carte du fluide"
+ },
+ {
+  "t": 26.83,
+  "titre": "Étape 1 / 7 · Les deux axes"
+ },
+ {
+  "t": 58.09,
+  "titre": "Étape 2 / 7 · La cloche"
+ },
+ {
+  "t": 99.45,
+  "titre": "Étape 3 / 7 · Les autres courbes"
+ },
+ {
+  "t": 166.21,
+  "titre": "Étape 4 / 7 · Entre deux courbes"
+ },
+ {
+  "t": 187.44,
+  "titre": "Étape 5 / 7 · Un point dans le liquide"
+ },
+ {
+  "t": 219.0,
+  "titre": "Étape 6 / 7 · Un point dans le mélange"
+ },
+ {
+  "t": 247.85,
+  "titre": "Étape 7 / 7 · Un point dans la vapeur"
+ },
+ {
+  "t": 289.38,
+  "titre": "À retenir"
+ }
+]

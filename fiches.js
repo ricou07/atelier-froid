@@ -100,6 +100,15 @@ const SITE = {
       "mots": "cycle frigorifique frigo réfrigérateur froid chaleur compresseur condenseur détendeur évaporateur fluide frigorigène haute pression basse pression HP BP vapeur liquide boucle"
     },
     {
+      "id": "diagramme-enthalpique",
+      "theme": "frigo",
+      "titre": "Le diagramme enthalpique",
+      "resume": "Les axes, la cloche et les courbes, puis trois points à lire au R32 : liquide, mélange, vapeur.",
+      "etapes": 7,
+      "vignette": "assets/vignettes/diagramme-enthalpique.png",
+      "mots": "diagramme enthalpique Mollier enthalpie pression absolue relative log P h courbe de saturation cloche point critique liquide vapeur mélange titre isotherme isobare isotitre titre vapeur isenthalpe chaise glissement glide zéotrope R407C R410A interpoler interpolation isentrope isochore volume massique entropie R32 kJ/kg"
+    },
+    {
       "id": "manifold-climatiseur",
       "theme": "frigo",
       "titre": "Brancher le manifold sur un climatiseur",
