@@ -55,6 +55,15 @@ const SITE = {
       "mots": "brasage brasure braser souder soudure chalumeau oxyacétylénique OA oxygène acétylène détendeur flamme neutre dard baguette argent capillarité flux d'azote frigorifique frigo 0,3 bar 1,5 bar 0,5 bar calamine emboîture tampon abrasif rouge sombre cordon anti-retour pare-flammes allume-gaz tube cuivre"
     },
     {
+      "id": "brasage-sanitaire",
+      "theme": "cuivre",
+      "titre": "Braser des tubes sanitaires",
+      "resume": "Au chalumeau OA, sans azote : nettoyer, régler la flamme, chauffer, braser et refroidir.",
+      "etapes": 5,
+      "vignette": "assets/vignettes/brasage-sanitaire.png",
+      "mots": "brasage brasure braser souder soudure sanitaire plomberie eau chalumeau oxyacétylénique OA oxygène acétylène flamme neutre dard baguette cuivre-phosphore décapant capillarité emboîture tampon abrasif rouge sombre cordon refroidir tremper bac pince allume-gaz tube cuivre 1,5 bar 0,5 bar"
+    },
+    {
       "id": "longueur-developpee",
       "theme": "cuivre",
       "titre": "La longueur développée",
