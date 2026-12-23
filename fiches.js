@@ -109,6 +109,15 @@ const SITE = {
       "mots": "diagramme enthalpique Mollier enthalpie pression absolue relative log P h courbe de saturation cloche point critique liquide vapeur mélange titre isotherme isobare isotitre titre vapeur isenthalpe chaise glissement glide zéotrope R407C R410A interpoler interpolation isentrope isochore volume massique entropie R32 kJ/kg"
     },
     {
+      "id": "diagramme-air-humide",
+      "theme": "frigo",
+      "titre": "Le diagramme de l’air humide",
+      "resume": "Les courbes et leurs unités, puis les 7 grandeurs d’un point à 21 °C et 50 %.",
+      "etapes": 10,
+      "vignette": "assets/vignettes/diagramme-air-humide.png",
+      "mots": "diagramme air humide psychrométrique psychrométrie température sèche Ts température humide Th température de rosée Tr point de rosée humidité relative HR hygrométrie humidité spécifique rs teneur en eau enthalpie spécifique Hs volume spécifique Vs saturation brouillard condensation buée kg as air sec isotherme isenthalpe psychromètre hygromètre thermomètre climatisation CTA traitement d'air"
+    },
+    {
       "id": "manifold-climatiseur",
       "theme": "frigo",
       "titre": "Brancher le manifold sur un climatiseur",
