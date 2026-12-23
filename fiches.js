@@ -179,6 +179,15 @@ const SITE = {
       "etapes": 8,
       "vignette": "assets/vignettes/relais-thermique.png",
       "mots": "relais thermique Schneider Telemecanique TeSys LRD LRD14 LR2D F1 bilame bilames résistance chauffante réglette surcharge intensité nominale plaque signalétique moteur molette réglage déclenchement déclenché réarmement réarmer RESET STOP TEST manuel automatique 95-96 97-98 2T1 4T2 6T3 NO NC contacteur KM1 LC1D manque de phase coupure de phase différentiel classe 10 A courbe voyant défaut fusible aM court-circuit compresseur condenseur encrassé consignation"
+    },
+    {
+      "id": "sectionneur-porte-fusibles",
+      "theme": "elec",
+      "titre": "Le sectionneur porte-fusibles",
+      "resume": "Un Schneider LS1D32 vu de l’intérieur : les fusibles aM et gG, la manœuvre à vide, la précoupure et la consignation.",
+      "etapes": 7,
+      "vignette": "assets/vignettes/sectionneur-porte-fusibles.png",
+      "mots": "sectionneur porte-fusibles porte fusible Schneider Telemecanique TeSys LS1 LS1D LS1D32 LS1D25 GK1 DF103 Q1 isoler isolement séparation poignée de manœuvre mâchoires cartouche fusible aM gG 10x38 12 A 32 A calibre accompagnement moteur court-circuit surcharge ohmmètre tester un fusible fondu manœuvre à vide en charge arc électrique pouvoir de coupure précoupure contact auxiliaire 13-14 23-24 GV AE20 GV AE11 bobine KM1 contacteur relais thermique F1 LRD14 consignation cadenas pancarte condamner VAT absence de tension habilitation"
     }
   ]
 };
