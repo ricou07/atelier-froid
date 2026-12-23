@@ -109,6 +109,15 @@ const SITE = {
       "mots": "diagramme enthalpique Mollier enthalpie pression absolue relative log P h courbe de saturation cloche point critique liquide vapeur mélange titre isotherme isobare isotitre titre vapeur isenthalpe chaise glissement glide zéotrope R407C R410A interpoler interpolation isentrope isochore volume massique entropie R32 kJ/kg"
     },
     {
+      "id": "cycle-9-points",
+      "theme": "frigo",
+      "titre": "Tracer le cycle frigorifique en 9 points",
+      "resume": "Chaque point placé sur le diagramme et montré sur l’installation, avec un exemple au R134a.",
+      "etapes": 9,
+      "vignette": "assets/vignettes/cycle-9-points.png",
+      "mots": "tracer tracé cycle frigorifique 9 points neuf points diagramme enthalpique Mollier installation chambre froide R134a HP BP pression absolue manomètre delta T total ΔT surchauffe sous-refroidissement désurchauffe condensation évaporation détente compression isentrope isobare isotherme isenthalpe température de refoulement mesurée compresseur condenseur détendeur évaporateur bouteille liquide bulbe"
+    },
+    {
       "id": "diagramme-air-humide",
       "theme": "frigo",
       "titre": "Le diagramme de l’air humide",

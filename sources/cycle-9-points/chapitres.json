@@ -1,0 +1,62 @@
+[
+ {
+  "t": 0.0,
+  "titre": "Introduction"
+ },
+ {
+  "t": 11.14,
+  "titre": "L’installation et le diagramme"
+ },
+ {
+  "t": 37.08,
+  "titre": "Avant de tracer · Les deux pressions"
+ },
+ {
+  "t": 83.75,
+  "titre": "Étape 1 / 9 · Point 9 : Sortie de l’évaporateur"
+ },
+ {
+  "t": 128.59,
+  "titre": "Étape 2 / 9 · Point 1 : Entrée du compresseur"
+ },
+ {
+  "t": 152.65,
+  "titre": "Étape 3 / 9 · Point 2 : Sortie du compresseur"
+ },
+ {
+  "t": 217.73,
+  "titre": "Étape 4 / 9 · Point 3 : Entrée du condenseur"
+ },
+ {
+  "t": 234.97,
+  "titre": "Étape 5 / 9 · Point 4 : Début de condensation"
+ },
+ {
+  "t": 252.45,
+  "titre": "Étape 6 / 9 · Point 5 : Fin de condensation"
+ },
+ {
+  "t": 268.49,
+  "titre": "Étape 7 / 9 · Point 6 : Sortie du condenseur"
+ },
+ {
+  "t": 286.5,
+  "titre": "Étape 8 / 9 · Point 7 : Entrée du détendeur"
+ },
+ {
+  "t": 305.71,
+  "titre": "Étape 9 / 9 · Point 8 : Entrée de l’évaporateur"
+ },
+ {
+  "t": 335.6,
+  "titre": "L’évaporation, de 8 à 9"
+ },
+ {
+  "t": 344.51,
+  "titre": "Le cycle complet"
+ },
+ {
+  "t": 378.11,
+  "titre": "À retenir"
+ }
+]
