@@ -161,6 +161,15 @@ const SITE = {
       "etapes": 10,
       "vignette": "assets/vignettes/mise-en-service-clim.png",
       "mots": "mise en service climatiseur clim split liaisons dudgeon flare clé dynamométrique azote détendeur pression d'essai eau savonneuse dégazage chiffon tirage au vide vacuomètre pompe à vide remontée mbar vanne liquide vanne gaz clé 6 pans détecteur de fuite contrôles surchauffe sous-refroidissement Cerfa 15497 fiche d'intervention"
+    },
+    {
+      "id": "contacteur",
+      "theme": "elec",
+      "titre": "Le contacteur",
+      "resume": "Les bornes d’un Schneider LC1D, ce qu’il y a dedans, son symbole et son fonctionnement.",
+      "etapes": 6,
+      "vignette": "assets/vignettes/contacteur.png",
+      "mots": "contacteur Schneider Telemecanique TeSys LC1D LC1D09 P7 B7 KM1 KM bobine A1 A2 armature fixe armature mobile ressort de rappel circuit magnétique électroaimant pôles de puissance contacts auxiliaires NO NC 13-14 21-22 normalement ouvert normalement fermé symbole schéma commande puissance 230 V 24 V 400 V triphasé moteur compresseur thermostat voyant disjoncteur moteur relais thermique consignation"
     }
   ]
 };
