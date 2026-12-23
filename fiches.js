@@ -170,6 +170,15 @@ const SITE = {
       "etapes": 6,
       "vignette": "assets/vignettes/contacteur.png",
       "mots": "contacteur Schneider Telemecanique TeSys LC1D LC1D09 P7 B7 KM1 KM bobine A1 A2 armature fixe armature mobile ressort de rappel circuit magnétique électroaimant pôles de puissance contacts auxiliaires NO NC 13-14 21-22 normalement ouvert normalement fermé symbole schéma commande puissance 230 V 24 V 400 V triphasé moteur compresseur thermostat voyant disjoncteur moteur relais thermique consignation"
+    },
+    {
+      "id": "relais-thermique",
+      "theme": "elec",
+      "titre": "Le relais thermique",
+      "resume": "Un Schneider LRD14 vu de l’intérieur : les bilames, le déclenchement, le réglage et le réarmement.",
+      "etapes": 8,
+      "vignette": "assets/vignettes/relais-thermique.png",
+      "mots": "relais thermique Schneider Telemecanique TeSys LRD LRD14 LR2D F1 bilame bilames résistance chauffante réglette surcharge intensité nominale plaque signalétique moteur molette réglage déclenchement déclenché réarmement réarmer RESET STOP TEST manuel automatique 95-96 97-98 2T1 4T2 6T3 NO NC contacteur KM1 LC1D manque de phase coupure de phase différentiel classe 10 A courbe voyant défaut fusible aM court-circuit compresseur condenseur encrassé consignation"
     }
   ]
 };
