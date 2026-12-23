@@ -24,9 +24,14 @@ h1 span{color:var(--cu2)}
 .cherche:focus-within{border-color:var(--cu)}
 .cherche input{flex:1;background:none;border:0;color:var(--tx);font:inherit;font-size:17px;padding:14px 0;outline:none}
 .cherche input::placeholder{color:var(--gr)}
-.filtres{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
-.filtres button{flex:none;font:inherit;font-size:15px;font-weight:600;color:var(--tx);background:var(--bg2);border:0;border-radius:30px;padding:9px 16px;cursor:pointer}
-.filtres button[aria-pressed=true]{background:var(--cu)}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:24px}
+a.choix{display:flex;align-items:center;gap:14px;background:var(--bg2);border-radius:18px;padding:16px;color:inherit;text-decoration:none;border:2px solid transparent;transition:border-color .15s}
+a.choix:hover,a.choix:focus-visible{border-color:var(--cu);outline:none}
+a.choix svg{flex:none;width:46px;height:46px;background:var(--bg);border-radius:12px;padding:9px;color:var(--cu2)}
+a.choix h2{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:20px;line-height:1.2}
+a.choix .nombre{display:inline-block;margin-top:7px;font-size:14px;font-weight:700;background:var(--bg);color:var(--cu2);border-radius:20px;padding:3px 11px}
+a.retour{display:inline-block;margin-top:18px;padding:8px 0;color:var(--cu2);font-weight:600;text-decoration:none}
+a.retour + section.theme{margin-top:10px}
 section.theme{margin-top:34px}
 .theme-tete{display:flex;align-items:center;gap:14px}
 .theme-tete svg{flex:none;width:46px;height:46px;background:var(--bg2);border-radius:12px;padding:9px;color:var(--cu2)}
@@ -52,7 +57,7 @@ footer a{color:var(--cu2);font-weight:600}
 <header class="wrap">
   <div class="logo"><img src="assets/logo.png" alt="Lycée Professionnel Privé Marc Seguin"></div>
   <h1>L’atelier Froid<br><span>du Lycée Marc Seguin</span></h1>
-  <p class="intro">Choisis une fiche : chaque étape s’affiche avec son schéma et une voix qui l’explique. Monte le son.</p>
+  <p class="intro">Choisis un thème, puis une fiche : chaque étape s’affiche avec son schéma et une voix qui l’explique. Monte le son.</p>
 </header>
 
 <div class="outils">
@@ -61,7 +66,6 @@ footer a{color:var(--cu2);font-weight:600}
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#aabaca" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
       <input id="q" type="search" placeholder="Chercher un outil, une manip…" autocomplete="off" aria-label="Chercher une fiche">
     </label>
-    <div class="filtres" id="filtres"></div>
   </div>
 </div>
 
@@ -83,16 +87,6 @@ const ICONES = {
 };
 const sansAccent = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let themeActif = 'tous';
-
-const filtres = document.getElementById('filtres');
-[{id:'tous', nom:'Toutes les fiches'}, ...SITE.themes].forEach(t => {
-  const b = document.createElement('button');
-  b.textContent = t.nom; b.dataset.id = t.id;
-  b.onclick = () => { themeActif = t.id; dessine(); };
-  filtres.appendChild(b);
-});
-
 function carte(f) {
   return `<a class="fiche" href="${f.id}/">
     <div class="vignette"><img src="${f.vignette}" alt="" loading="lazy"></div>
@@ -100,23 +94,37 @@ function carte(f) {
     <div class="infos"><span>${f.etapes} étapes</span><span>🔊 Voix</span></div></div></a>`;
 }
 
+function choix(t) {
+  const n = SITE.fiches.filter(f => f.theme === t.id).length;
+  return `<a class="choix" href="#${t.id}">${ICONES[t.id] || ''}<div><h2>${esc(t.nom)}</h2>
+    <span class="nombre">${n ? n + (n > 1 ? ' fiches' : ' fiche') : 'Bientôt'}</span></div></a>`;
+}
+
+// Accueil : seulement les thèmes. Thème choisi (#cuivre, #frigo…) : ses fiches.
+// Recherche : dans toutes les fiches, quel que soit le thème.
 function dessine() {
   const q = sansAccent(document.getElementById('q').value.trim());
-  filtres.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === themeActif));
+  const actif = SITE.themes.find(t => '#' + t.id === location.hash);
   let html = '', total = 0;
-  for (const t of SITE.themes) {
-    if (themeActif !== 'tous' && themeActif !== t.id) continue;
-    const fs = SITE.fiches.filter(f => f.theme === t.id &&
-      (!q || sansAccent(f.titre + ' ' + f.resume + ' ' + f.mots).includes(q)));
-    total += fs.length;
-    if (q && !fs.length) continue;
-    html += `<section class="theme"><div class="theme-tete">${ICONES[t.id] || ''}<div><h2>${esc(t.nom)}</h2><p>${esc(t.texte)}</p></div></div>
+  if (!q && !actif) {
+    html = `<nav class="themes" aria-label="Thèmes">${SITE.themes.map(choix).join('')}</nav>`;
+  } else {
+    if (!q) html = '<a class="retour" href="#">← Tous les thèmes</a>';
+    for (const t of q ? SITE.themes : [actif]) {
+      const fs = SITE.fiches.filter(f => f.theme === t.id &&
+        (!q || sansAccent(f.titre + ' ' + f.resume + ' ' + f.mots).includes(q)));
+      total += fs.length;
+      if (q && !fs.length) continue;
+      html += `<section class="theme"><div class="theme-tete">${ICONES[t.id] || ''}<div><h2>${esc(t.nom)}</h2><p>${esc(t.texte)}</p></div></div>
       ${fs.length ? `<div class="grille">${fs.map(carte).join('')}</div>` : '<div class="vide">Les fiches de ce thème arrivent bientôt.</div>'}</section>`;
+    }
   }
   document.getElementById('liste').innerHTML = html;
   document.getElementById('rien').style.display = q && !total ? 'block' : 'none';
 }
 document.getElementById('q').addEventListener('input', dessine);
+addEventListener('hashchange', dessine);
+addEventListener('pageshow', dessine); // retour depuis une fiche : le navigateur remet la recherche
 dessine();
 </script>
  <script data-goatcounter="https://atelier-froid.goatcounter.com/count"
