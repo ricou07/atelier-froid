@@ -188,6 +188,15 @@ const SITE = {
       "etapes": 7,
       "vignette": "assets/vignettes/sectionneur-porte-fusibles.png",
       "mots": "sectionneur porte-fusibles porte fusible Schneider Telemecanique TeSys LS1 LS1D LS1D32 LS1D25 GK1 DF103 Q1 isoler isolement séparation poignée de manœuvre mâchoires cartouche fusible aM gG 10x38 12 A 32 A calibre accompagnement moteur court-circuit surcharge ohmmètre tester un fusible fondu manœuvre à vide en charge arc électrique pouvoir de coupure précoupure contact auxiliaire 13-14 23-24 GV AE20 GV AE11 bobine KM1 contacteur relais thermique F1 LRD14 consignation cadenas pancarte condamner VAT absence de tension habilitation"
+    },
+    {
+      "id": "disjoncteur-moteur",
+      "theme": "elec",
+      "titre": "Le disjoncteur moteur",
+      "resume": "Un Schneider GV2ME14 vu de l’intérieur : le bilame, l’électro-aimant, le réglage et le réarmement.",
+      "etapes": 9,
+      "vignette": "assets/vignettes/disjoncteur-moteur.png",
+      "mots": "disjoncteur moteur magnéto-thermique magnétothermique Schneider Telemecanique TeSys GV2 GV2ME GV2ME10 GV2ME14 GV2ME16 GVAE11 GV2V01 Q1 bilame électro-aimant accrochage surcharge court-circuit déclenchement déclencher courbe pointe de démarrage 138 A manque de phase molette réglage plage 6 à 10 A intensité nominale plaque signalétique bouton START STOP TEST réarmement réarmer isoler sectionnement contacts auxiliaires NO NC 13-14 21-22 voyant défaut bobine KM1 contacteur relais thermique fusible aM différentiel condenseur encrassé isolement consignation cadenas condamner VAT absence de tension habilitation"
     }
   ]
 };
