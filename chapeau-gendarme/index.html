@@ -30,8 +30,8 @@ h1 span{color:#f0aa6e}
 #go:active{transform:translateY(.8cqw);box-shadow:0 .2cqw 0 #8f4c1f}
 #nav{display:none}
 #titre{bottom:5cqw}
-video{height:calc(100cqh - 18cqw - 17cqw)}
-</style></head><body><div id="stage">
+html:not(.ordi) video{height:calc(100cqh - 18cqw - 17cqw)}
+</style><link rel="stylesheet" href="../assets/ordinateur.css"></head><body><div id="stage">
 <div id="haut">
   <a id="maison" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</a>
   <span id="compteur"></span>
@@ -50,6 +50,7 @@ video{height:calc(100cqh - 18cqw - 17cqw)}
 </div>
 <script>
 const CH = [{"t": 0.0, "titre": "Introduction"}, {"t": 9.46, "titre": "Sécurité"}, {"t": 17.94, "titre": "Le but · Le chapeau de gendarme"}, {"t": 35.72, "titre": "Étape 1 / 8 · Calculer la cote X"}, {"t": 68.26, "titre": "Étape 2 / 8 · Couper le tube"}, {"t": 93.62, "titre": "Étape 3 / 8 · Recuire le cuivre"}, {"t": 103.51, "titre": "Étape 4 / 8 · Tracer les 3 traits"}, {"t": 122.31, "titre": "Étape 5 / 8 · Le cintrage du milieu"}, {"t": 137.2, "titre": "Étape 6 / 8 · Tracer l'axe sur la forme"}, {"t": 149.55, "titre": "Étape 7 / 8 · Cintrer le premier côté"}, {"t": 170.21, "titre": "Étape 8 / 8 · Cintrer le deuxième côté"}, {"t": 185.7, "titre": "Résultat · Le chapeau est fini"}, {"t": 198.22, "titre": "À retenir"}];
+const ECRAN = {"carton": 9.0, "titre": [30, 272, 1020, 282], "schema": [10, 556, 1060, 1032], "bas": [10, 1612, 1060, 308]};
 const v = document.getElementById('v'), start = document.getElementById('start');
 const next = document.getElementById('next'), prev = document.getElementById('prev');
 const nEtapes = CH.filter(c => c.titre.startsWith('Étape')).length;
@@ -71,5 +72,6 @@ v.addEventListener('timeupdate', maj);
 v.addEventListener('seeked', maj);
 maj();
 </script>
+<script src="../assets/ordinateur.js"></script>
 <script data-goatcounter="https://atelier-froid.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

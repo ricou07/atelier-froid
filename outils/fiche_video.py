@@ -43,7 +43,7 @@ h1 span{color:#f0aa6e}
 #start p{color:#aabaca;font-size:4cqw}
 #go{background:#d67a3a;border-radius:4cqw;padding:5cqw 10cqw;font-size:6.5cqw;font-weight:700;box-shadow:0 1cqw 0 #8f4c1f;margin-top:3cqw}
 #go:active{transform:translateY(.8cqw);box-shadow:0 .2cqw 0 #8f4c1f}
-</style></head><body><div id="stage">
+</style><link rel="stylesheet" href="../assets/ordinateur.css"></head><body><div id="stage">
 <div id="haut">
   <a id="maison" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</a>
   <span id="compteur"></span>
@@ -62,6 +62,7 @@ h1 span{color:#f0aa6e}
 </div>
 <script>
 const CH = __CHAPITRES__;
+const ECRAN = __ECRAN__;
 const v = document.getElementById('v'), start = document.getElementById('start');
 const next = document.getElementById('next'), prev = document.getElementById('prev');
 const nEtapes = CH.filter(c => c.titre.startsWith('Étape')).length;
@@ -83,9 +84,39 @@ v.addEventListener('timeupdate', maj);
 v.addEventListener('seeked', maj);
 maj();
 </script>
+<script src="../assets/ordinateur.js"></script>
 <script data-goatcounter="https://atelier-froid.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
 """
+
+
+def gris(video, debut, zone, duree=None, ips=5):
+    """Luminosité moyenne (0-255) d'une zone (x, y, largeur, hauteur) : une image, ou `ips` images/s pendant `duree`."""
+    x, y, w, h = zone
+    quoi = ["-t", str(duree), "-i", str(video), "-vf", f"fps={ips},crop={w}:{h}:{x}:{y}"] if duree else \
+           ["-i", str(video), "-frames:v", "1", "-vf", f"crop={w}:{h}:{x}:{y}"]
+    b = subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-ss", str(debut), *quoi, "-pix_fmt", "gray",
+                        "-f", "rawvideo", "-"], check=True, capture_output=True).stdout
+    n = w * h
+    return [sum(b[i:i + n]) / n for i in range(0, len(b), n)]
+
+
+def ecran(video, ch):
+    """Zones du reel pour la version ordinateur (assets/ordinateur.js), en pixels [x, y, largeur, hauteur].
+
+    Deux mises en page existent : grand titre (schéma à partir de y = 556) ou titre serré (y = 340).
+    carton = fin de l'écran de titre, repérée au gros logo blanc. Un autre découpage se met dans fiche.json ("ecran").
+    """
+    milieux = [(a["t"] + b["t"]) / 2 for a, b in zip(ch[1:4], ch[2:5])]
+    serre = max(gris(video, t, (490, 157, 100, 6))[0] for t in milieux) > 60        # pastille bleue juste sous le logo
+    dialogue = max(gris(video, t, (440, 40, 200, 8))[0] for t in milieux) > 100     # logo en haut ; sinon il est en bas, sans dialogue
+    logo = gris(video, 0, (390, 270, 300, 8), ch[1]["t"] + 1)
+    carton = next((i / 5 for i, g in enumerate(logo) if i and g < 100), ch[1]["t"])
+    haut = 340 if serre else 556
+    return {"carton": round(carton, 1),
+            "titre": [30, 212, 1020, 126] if serre else [30, 272, 1020, 282],
+            "schema": [10, haut, 1060, 1588 - haut],
+            "bas": [10, 1612, 1060, 308] if dialogue else None}
 
 
 def main():
@@ -99,10 +130,6 @@ def main():
     for k in ("titre_page", "chip", "titre", "titre2", "resume", "infos"):
         page = page.replace(f"__{k.upper()}__", html.escape(meta[k]))
     page = page.replace("__CHAPITRES__", json.dumps(ch, ensure_ascii=False))
-    if meta.get("boutons") is False:          # pas de boutons d'étape : l'élève met pause s'il en a besoin
-        page = page.replace("</style>", "#nav{display:none}\n#titre{bottom:5cqw}\n"
-                            "video{height:calc(100cqh - 18cqw - 17cqw)}\n</style>")
-    (out / "index.html").write_text(page, encoding="utf-8", newline="\n")
     if len(sys.argv) > 2:
         video = sys.argv[2]
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-c:v", "libx264", "-preset", "slow",
@@ -110,6 +137,11 @@ def main():
                         str(out / "reel.mp4")], check=True)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2", "-i", video, "-frames:v", "1",
                         "-vf", "scale=540:-1", "-q:v", "4", str(out / "affiche.jpg")], check=True)
+    page = page.replace("__ECRAN__", json.dumps(meta.get("ecran") or ecran(out / "reel.mp4", ch)))
+    if meta.get("boutons") is False:          # pas de boutons d'étape : l'élève met pause s'il en a besoin
+        page = page.replace("</style>", "#nav{display:none}\n#titre{bottom:5cqw}\n"
+                            "html:not(.ordi) video{height:calc(100cqh - 18cqw - 17cqw)}\n</style>")
+    (out / "index.html").write_text(page, encoding="utf-8", newline="\n")
     print("OK", out / "index.html", f"{len(ch)} chapitres")
 
 

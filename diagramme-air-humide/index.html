@@ -28,7 +28,7 @@ h1 span{color:#f0aa6e}
 #start p{color:#aabaca;font-size:4cqw}
 #go{background:#d67a3a;border-radius:4cqw;padding:5cqw 10cqw;font-size:6.5cqw;font-weight:700;box-shadow:0 1cqw 0 #8f4c1f;margin-top:3cqw}
 #go:active{transform:translateY(.8cqw);box-shadow:0 .2cqw 0 #8f4c1f}
-</style></head><body><div id="stage">
+</style><link rel="stylesheet" href="../assets/ordinateur.css"></head><body><div id="stage">
 <div id="haut">
   <a id="maison" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</a>
   <span id="compteur"></span>
@@ -47,6 +47,7 @@ h1 span{color:#f0aa6e}
 </div>
 <script>
 const CH = [{"t": 0.0, "titre": "Introduction"}, {"t": 10.28, "titre": "Le principe · Un point, 7 grandeurs"}, {"t": 46.22, "titre": "Étape 1 / 10 · Température sèche Ts"}, {"t": 62.07, "titre": "Étape 2 / 10 · Humidité spécifique rs"}, {"t": 82.64, "titre": "Étape 3 / 10 · Courbe de saturation"}, {"t": 100.77, "titre": "Étape 4 / 10 · Humidité relative HR"}, {"t": 115.73, "titre": "Étape 5 / 10 · Enthalpie spécifique Hs"}, {"t": 129.3, "titre": "Étape 6 / 10 · Température humide Th"}, {"t": 152.98, "titre": "Étape 7 / 10 · Volume spécifique Vs"}, {"t": 163.08, "titre": "Étape 8 / 10 · Température de rosée Tr"}, {"t": 184.84, "titre": "Étape 9 / 10 · Exemple : lire les 7 grandeurs"}, {"t": 289.04, "titre": "Étape 10 / 10 · Avec deux autres grandeurs"}, {"t": 308.27, "titre": "À retenir"}];
+const ECRAN = {"carton": 10.6, "titre": [30, 212, 1020, 126], "schema": [10, 340, 1060, 1248], "bas": [10, 1612, 1060, 308]};
 const v = document.getElementById('v'), start = document.getElementById('start');
 const next = document.getElementById('next'), prev = document.getElementById('prev');
 const nEtapes = CH.filter(c => c.titre.startsWith('Étape')).length;
@@ -68,5 +69,6 @@ v.addEventListener('timeupdate', maj);
 v.addEventListener('seeked', maj);
 maj();
 </script>
+<script src="../assets/ordinateur.js"></script>
 <script data-goatcounter="https://atelier-froid.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

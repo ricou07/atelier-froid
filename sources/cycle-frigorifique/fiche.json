@@ -4,5 +4,21 @@
  "titre": "Le cycle frigorifique",
  "titre2": "en moins d'une minute",
  "resume": "Jean-Baptiste et M. Duranton expliquent d'où vient le froid : compresseur, condenseur, détendeur, évaporateur.",
- "infos": "4 étapes · 56 s"
+ "infos": "4 étapes · 56 s",
+ "ecran": {
+  "carton": null,
+  "titre": null,
+  "schema": [
+   0,
+   0,
+   1080,
+   1078
+  ],
+  "bas": [
+   20,
+   1140,
+   1040,
+   720
+  ]
+ }
 }

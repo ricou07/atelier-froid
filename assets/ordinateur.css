@@ -1,0 +1,58 @@
+/* Version ordinateur des fiches vidéo : actif seulement quand ordinateur.js pose la classe « ordi » (écran large).
+   --u = unité de taille qui suit l'écran, du portable au vidéoprojecteur. */
+#cadre{display:contents}
+#sujet,#etapes,#bas,#barre{display:none}
+
+.ordi{--u:min(1vh,.6vw)}
+.ordi #stage{inset:0;transform:none;width:auto;aspect-ratio:auto;container-type:normal;display:grid;
+ grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto auto;
+ gap:calc(1.6*var(--u)) calc(3*var(--u));padding:calc(2*var(--u))}
+.ordi #stage>*{grid-column:2}
+.ordi #haut{grid-row:1}.ordi #sujet{grid-row:2}.ordi #etapes{grid-row:3}.ordi #bas{grid-row:4}.ordi #barre{grid-row:5}.ordi #nav{grid-row:6}
+
+/* le schéma, à gauche, sur toute la hauteur */
+.ordi #stage>#cadre{grid-column:1;grid-row:1/-1;display:block;position:relative;overflow:hidden;cursor:pointer;background:#0b1220;
+ border-radius:calc(1.8*var(--u));height:min(calc(100vh - 4*var(--u)),calc(56vw/var(--r)));aspect-ratio:var(--r);align-self:center}
+.ordi video{top:0;right:auto;height:auto;object-fit:fill;max-width:none;background:none}
+
+.ordi #haut{position:static;height:auto}
+.ordi #maison{font-size:calc(2.6*var(--u));gap:var(--u);border-radius:calc(1.4*var(--u));padding:var(--u) calc(2.4*var(--u)) var(--u) calc(1.8*var(--u));box-shadow:0 calc(.4*var(--u)) 0 #8f4c1f}
+.ordi #maison svg{width:calc(3*var(--u));height:calc(3*var(--u))}
+.ordi #compteur{font-size:calc(2.4*var(--u));padding:calc(.7*var(--u)) calc(2*var(--u));border-radius:calc(3*var(--u))}
+.ordi #titre{display:none}
+
+.ordi #sujet{display:grid;place-items:center}
+.ordi #sujet>*{grid-area:1/1}
+.ordi #sujet canvas{width:min(100%,calc(20*var(--u)*var(--rt)));aspect-ratio:var(--rt);mix-blend-mode:lighten}   /* le fond sombre de la vidéo se fond dans la page */
+.ordi #sujet h2{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:calc(4.6*var(--u));line-height:1.15;text-align:center}
+.ordi #sujet.carton canvas,.ordi #sujet:not(.carton) h2{visibility:hidden}
+
+.ordi #etapes{display:grid;list-style:none;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3a5a78 transparent;align-content:start;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
+ grid-template-rows:repeat(var(--lignes),minmax(calc(3*var(--u)),calc(5.4*var(--u))));gap:calc(.6*var(--u)) var(--u)}
+.ordi #etapes button{width:100%;height:100%;text-align:left;background:#163048;color:#cfdbe6;border-radius:var(--u);
+ padding:0 calc(1.4*var(--u));font-size:calc(2*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ordi #etapes b{display:inline-block;min-width:calc(2.6*var(--u));color:#f0aa6e}
+.ordi #etapes button:hover{background:#1f4263}
+.ordi #etapes .ici{background:#d67a3a;color:#fff;font-weight:700}
+.ordi #etapes .ici b{color:#fff}
+
+.ordi #bas{display:block;justify-self:center;width:min(100%,calc(var(--hb)*var(--u)*var(--rb)));aspect-ratio:var(--rb);border-radius:calc(1.4*var(--u))}
+.ordi #bas[hidden],.ordi #sujet[hidden]{display:none}
+
+.ordi #barre{display:flex;align-items:center;gap:calc(1.2*var(--u));font-size:calc(2*var(--u));color:#aabaca;font-variant-numeric:tabular-nums}
+.ordi #barre button{background:#163048;border-radius:var(--u);width:calc(5.4*var(--u));height:calc(4.4*var(--u));display:grid;place-items:center;flex:none}
+.ordi #barre button:hover{background:#1f4263}
+.ordi #barre svg{width:calc(2.6*var(--u));height:calc(2.6*var(--u))}
+.ordi #barre input{flex:1;min-width:0;accent-color:#d67a3a;cursor:pointer;height:calc(2*var(--u))}
+
+.ordi #nav{position:static;gap:calc(1.4*var(--u))}
+.ordi #next,.ordi #prev{font-size:calc(3*var(--u));padding:calc(1.6*var(--u));border-radius:calc(1.4*var(--u));box-shadow:0 calc(.4*var(--u)) 0 #8f4c1f}
+.ordi #prev{width:calc(9*var(--u));box-shadow:0 calc(.4*var(--u)) 0 #0a1622}
+.ordi button:focus-visible,.ordi a:focus-visible{outline:3px solid #f0aa6e;outline-offset:2px}
+
+.ordi #start{gap:calc(2.4*var(--u));padding:calc(4*var(--u))}
+.ordi .logo{width:calc(34*var(--u));border-radius:calc(1.6*var(--u));padding:calc(1.2*var(--u)) calc(2*var(--u));margin:0}
+.ordi .chip{font-size:calc(2*var(--u));padding:calc(.6*var(--u)) calc(2*var(--u));border-radius:calc(4*var(--u))}
+.ordi h1{font-size:calc(7*var(--u))}
+.ordi #start p{font-size:calc(2.6*var(--u));line-height:1.5;max-width:calc(100*var(--u))}
+.ordi #go{font-size:calc(3.6*var(--u));padding:calc(2*var(--u)) calc(6*var(--u));border-radius:calc(1.8*var(--u));margin:0;box-shadow:0 calc(.5*var(--u)) 0 #8f4c1f}

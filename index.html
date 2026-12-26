@@ -51,6 +51,62 @@ a.fiche:hover,a.fiche:focus-visible{border-color:var(--cu);transform:translateY(
 .rien{margin-top:40px;text-align:center;color:var(--gr);font-size:17px;display:none}
 footer.wrap{margin:60px auto 30px;padding:22px 20px 0;border-top:1px solid var(--bg2);color:var(--gr);font-size:14px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 footer a{color:var(--cu2);font-weight:600}
+/* présentation du site par M. Duranton et Jean-Baptiste */
+.presente{position:relative;display:block;width:min(100%,460px);margin:22px auto 0;padding:0;border:3px solid var(--cu);border-radius:18px;overflow:hidden;background:var(--bg2);color:#fff;font:inherit;cursor:pointer;aspect-ratio:16/9}
+.presente img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.presente:hover img{transform:scale(1.03)}
+.presente:focus-visible{outline:3px solid var(--cu2);outline-offset:3px}
+.presente span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:34px 14px 12px;font-weight:700;font-size:17px;text-align:left;text-wrap:balance;background:linear-gradient(transparent,#0e1e2ef0 65%)}
+.presente svg{flex:none;width:44px;height:44px;padding:11px 9px 11px 13px;border-radius:50%;background:var(--cu)}
+body:has(section.theme) .presente{display:none}
+#video{margin:auto;padding:0;border:0;background:none;width:min(96vw,calc((100vh - 130px)*16/9));max-width:none;overflow:visible}
+#video::backdrop{background:#070f18f0}
+#video video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#0e1e2e}
+#video button{position:absolute;right:0;top:-50px;width:42px;height:42px;border:0;border-radius:50%;background:var(--cu);color:#fff;font:700 20px/1 "Segoe UI",sans-serif;cursor:pointer}
+/* Version ordinateur : toute la largeur de l'écran, logo et titre côte à côte, grandes cartes */
+@media (min-width:1100px){
+.wrap{max-width:min(1760px,94vw)}
+header.wrap{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto auto;justify-content:center;column-gap:clamp(36px,5vw,100px);padding:clamp(18px,3vh,36px) 20px;text-align:left}
+.logo{justify-self:start;align-self:end;width:clamp(190px,15vw,290px);padding:12px 20px;border-radius:18px}
+h1{font-size:clamp(40px,3.7vw,72px);margin-top:clamp(12px,2vh,24px)}
+.intro{font-size:clamp(17px,1.2vw,23px);max-width:30em;margin:12px 0 0}
+.presente{grid-column:2;grid-row:1/-1;align-self:center;width:clamp(420px,34vw,660px);margin:0;border-radius:24px}
+.presente span{font-size:clamp(19px,1.3vw,24px);padding:60px 22px 18px;gap:16px}
+.presente svg{width:60px;height:60px;padding:16px 13px 16px 19px}
+.cherche{padding:0 22px}
+.cherche input{font-size:20px;padding:17px 0}
+.themes{grid-template-columns:repeat(3,1fr);gap:clamp(18px,1.6vw,30px);margin-top:36px}
+a.choix{flex-direction:column;text-align:center;justify-content:center;gap:26px;padding:clamp(30px,5vh,60px) 24px;border-radius:26px}
+a.choix svg{width:clamp(100px,8vw,150px);height:clamp(100px,8vw,150px);padding:24px;border-radius:28px}
+a.choix h2{font-size:clamp(25px,1.8vw,34px)}
+a.choix .nombre{font-size:18px;padding:5px 18px;margin-top:14px}
+a.retour{font-size:19px}
+.theme-tete svg{width:64px;height:64px;padding:12px}
+.theme-tete h2{font-size:36px}
+.theme-tete p{font-size:19px}
+.grille{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px;margin-top:22px}
+.vignette{height:250px}
+.vignette img{max-height:226px}
+.corps{padding:18px 22px 22px;gap:8px}
+.corps h3{font-size:23px}
+.corps p{font-size:18px;line-height:1.4}
+.infos span{font-size:15px;padding:5px 13px}
+.rien{font-size:20px}
+footer.wrap{font-size:16px}
+/* dans un thème ou une recherche : en-tête réduit, les fiches se voient tout de suite */
+body:has(section.theme) header.wrap{padding:16px 20px}
+body:has(section.theme) .logo{grid-row:1/-1;align-self:center;width:180px;padding:8px 14px;border-radius:14px}
+body:has(section.theme) h1{grid-column:2;grid-row:1/-1;font-size:34px;margin:0;align-self:center}
+body:has(section.theme) .intro{display:none}
+}
+/* petit portable : cartes de thèmes couchées, pour les voir sans descendre */
+@media (min-width:1100px) and (max-height:800px){
+.themes{margin-top:22px}
+a.choix{flex-direction:row;justify-content:flex-start;text-align:left;gap:20px;padding:22px;border-radius:20px}
+a.choix svg{width:76px;height:76px;padding:15px;border-radius:18px}
+a.choix h2{font-size:23px}
+a.choix .nombre{margin-top:8px;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -58,7 +114,14 @@ footer a{color:var(--cu2);font-weight:600}
   <div class="logo"><img src="assets/logo.png" alt="Lycée Professionnel Privé Marc Seguin"></div>
   <h1>L’atelier Froid<br><span>du Lycée Marc Seguin</span></h1>
   <p class="intro">Choisis un thème, puis une fiche : chaque étape s’affiche avec son schéma et une voix qui l’explique. Monte le son.</p>
+  <button class="presente" id="presente" type="button"><img src="assets/presentation.jpg" alt="Jean-Baptiste et M. Duranton dans l’atelier">
+    <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 1v22l19-11z"/></svg>M. Duranton et Jean&#8209;Baptiste te présentent le site</span></button>
 </header>
+
+<dialog id="video" aria-label="Présentation du site">
+  <button type="button" aria-label="Fermer">✕</button>
+  <video src="assets/presentation.mp4" poster="assets/presentation.jpg" preload="none" controls playsinline><track kind="subtitles" src="assets/presentation.vtt" srclang="fr" label="Français" default></video>
+</dialog>
 
 <div class="outils">
   <div class="wrap">
@@ -123,9 +186,21 @@ function dessine() {
   document.getElementById('rien').style.display = q && !total ? 'block' : 'none';
 }
 document.getElementById('q').addEventListener('input', dessine);
-addEventListener('hashchange', dessine);
+addEventListener('hashchange', () => { dessine(); scrollTo(0, 0); });
 addEventListener('pageshow', dessine); // retour depuis une fiche : le navigateur remet la recherche
 dessine();
+
+// Vidéo de présentation : chargée seulement au clic ; à la fin elle se ferme et montre les thèmes
+const boite = document.getElementById('video'), film = boite.querySelector('video');
+document.getElementById('presente').onclick = () => { boite.showModal(); film.currentTime = 0; film.play().catch(() => {}); };
+boite.querySelector('button').onclick = () => boite.close();
+boite.onclick = e => { if (e.target === boite) boite.close(); };
+boite.onclose = () => film.pause();
+film.onended = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  boite.close();
+  document.getElementById('liste').scrollIntoView({behavior: 'smooth', block: 'center'});
+};
 </script>
  <script data-goatcounter="https://atelier-froid.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

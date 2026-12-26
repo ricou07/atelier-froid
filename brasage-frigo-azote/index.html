@@ -28,7 +28,7 @@ h1 span{color:#f0aa6e}
 #start p{color:#aabaca;font-size:4cqw}
 #go{background:#d67a3a;border-radius:4cqw;padding:5cqw 10cqw;font-size:6.5cqw;font-weight:700;box-shadow:0 1cqw 0 #8f4c1f;margin-top:3cqw}
 #go:active{transform:translateY(.8cqw);box-shadow:0 .2cqw 0 #8f4c1f}
-</style></head><body><div id="stage">
+</style><link rel="stylesheet" href="../assets/ordinateur.css"></head><body><div id="stage">
 <div id="haut">
   <a id="maison" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</a>
   <span id="compteur"></span>
@@ -47,6 +47,7 @@ h1 span{color:#f0aa6e}
 </div>
 <script>
 const CH = [{"t": 0.0, "titre": "Introduction"}, {"t": 22.94, "titre": "Le matériel · Le poste oxyacétylénique"}, {"t": 51.53, "titre": "Étape 1 / 6 · Nettoyer et emboîter"}, {"t": 70.82, "titre": "Étape 2 / 6 · Faire passer l'azote"}, {"t": 94.06, "titre": "Étape 3 / 6 · Régler la flamme"}, {"t": 133.01, "titre": "Étape 4 / 6 · Chauffer les tubes"}, {"t": 150.76, "titre": "Étape 5 / 6 · Apporter la brasure"}, {"t": 190.98, "titre": "Étape 6 / 6 · Éteindre et contrôler"}, {"t": 214.48, "titre": "À retenir"}];
+const ECRAN = {"carton": 12.2, "titre": [30, 272, 1020, 282], "schema": [10, 556, 1060, 1032], "bas": [10, 1612, 1060, 308]};
 const v = document.getElementById('v'), start = document.getElementById('start');
 const next = document.getElementById('next'), prev = document.getElementById('prev');
 const nEtapes = CH.filter(c => c.titre.startsWith('Étape')).length;
@@ -68,5 +69,6 @@ v.addEventListener('timeupdate', maj);
 v.addEventListener('seeked', maj);
 maj();
 </script>
+<script src="../assets/ordinateur.js"></script>
 <script data-goatcounter="https://atelier-froid.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

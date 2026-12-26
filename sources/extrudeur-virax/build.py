@@ -207,7 +207,7 @@ def main():
     body = "\n".join(slide_html(i, s) for i, s in enumerate(SLIDES))
     page = f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Piqué-tiré, extrudeur Virax · L’atelier Froid du Lycée Marc Seguin</title><link rel="icon" href="../assets/icone.png">
-<style>{CSS}</style></head><body><div id="stage"><div id="bar"><i></i></div><a id="maison" href="../">⌂ Accueil</a>
+<style>{CSS}</style><link rel="stylesheet" href="../assets/ordinateur-extrudeur.css"></head><body><div id="stage"><div id="bar"><i></i></div><a id="maison" href="../">⌂ Accueil</a>
 {body}
 <div id="voix"><i></i><i></i><i></i> voix off</div>
 <div id="nav"><button id="prev" aria-label="Étape précédente">←</button><button id="next">Suivant →</button><button id="rep" aria-label="Réécouter">🔊</button></div>
