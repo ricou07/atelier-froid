@@ -199,7 +199,7 @@ boite.onclose = () => film.pause();
 film.onended = () => {
   if (document.fullscreenElement) document.exitFullscreen();
   boite.close();
-  document.getElementById('liste').scrollIntoView({behavior: 'smooth', block: 'center'});
+  document.getElementById('liste').scrollIntoView({block: 'center'});
 };
 </script>
  <script data-goatcounter="https://atelier-froid.goatcounter.com/count"
