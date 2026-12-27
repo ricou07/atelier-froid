@@ -1,0 +1,46 @@
+[
+ {
+  "t": 0.0,
+  "titre": "Introduction"
+ },
+ {
+  "t": 43.1,
+  "titre": "Avant de mesurer · Hors tension et contrôle"
+ },
+ {
+  "t": 97.36,
+  "titre": "Étape 1 / 5 · La terre"
+ },
+ {
+  "t": 144.38,
+  "titre": "Étape 2 / 5 · L’isolement"
+ },
+ {
+  "t": 193.36,
+  "titre": "Étape 3 / 5 · Les courts-circuits"
+ },
+ {
+  "t": 225.37,
+  "titre": "Se protéger, régler l’appareil"
+ },
+ {
+  "t": 242.25,
+  "titre": "Étape 4 / 5 · La tension"
+ },
+ {
+  "t": 271.33,
+  "titre": "Étape 5 / 5 · Essai de la commande"
+ },
+ {
+  "t": 299.95,
+  "titre": "Suite des essais · La puissance"
+ },
+ {
+  "t": 336.23,
+  "titre": "Fermer l’armoire"
+ },
+ {
+  "t": 344.73,
+  "titre": "À retenir"
+ }
+]

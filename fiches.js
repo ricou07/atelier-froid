@@ -206,6 +206,15 @@ const SITE = {
       "etapes": 10,
       "vignette": "assets/vignettes/consignation-electrique.png",
       "mots": "consignation consigner déconsigner déconsignation habilitation électrique BC BR B1V NF C 18-510 séparer séparation condamner condamnation identifier identification pré-identification vérifier VAT vérificateur vérification absence de tension Catu MS-917 MS917 Detex autotest auto test voyants piles multimètre cadenas pancarte clé gants isolants casque écran facial EPI mise à la terre court-circuit MALT CCT énergies résiduelles condensateur variateur groupe électrogène onduleur sectionneur Q1 disjoncteur Q2 contacteur KM1 KM2 sectionnement armoire sécurité électrisation"
+    },
+    {
+      "id": "mise-en-service-armoire",
+      "theme": "elec",
+      "titre": "Mettre en service une armoire",
+      "resume": "L’armoire est câblée : la terre, l’isolement, les courts-circuits, la tension, puis les essais de la commande et du moteur.",
+      "etapes": 5,
+      "vignette": "assets/vignettes/mise-en-service-armoire.png",
+      "mots": "mise en service mettre en service armoire électrique industrielle câblage industriel platine coffret essais essai moteur triphasé ventilateur démarrage direct conducteur de protection terre PE masse barre de terre tresse porte continuité ohmmètre multimètre OL isolement mégohmmètre 500 V 1 MΩ court-circuit enroulements bobine A1 A2 couplage étoile triangle plaque signalétique tension 400 V 230 V manque de phase ordre des phases sens de rotation inverser deux phases pince ampèremétrique intensité sectionneur Q1 fusibles aM disjoncteur Q2 contacteur KM1 relais thermique F1 S1 TEST arrêt d’urgence contrôle visuel deux fils par borne repérage goulotte consignation VAT gants casque écran facial tapis isolant EPI NF EN 60204-1"
     }
   ]
 };
