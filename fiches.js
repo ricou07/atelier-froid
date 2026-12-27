@@ -197,6 +197,15 @@ const SITE = {
       "etapes": 9,
       "vignette": "assets/vignettes/disjoncteur-moteur.png",
       "mots": "disjoncteur moteur magnéto-thermique magnétothermique Schneider Telemecanique TeSys GV2 GV2ME GV2ME10 GV2ME14 GV2ME16 GVAE11 GV2V01 Q1 bilame électro-aimant accrochage surcharge court-circuit déclenchement déclencher courbe pointe de démarrage 138 A manque de phase molette réglage plage 6 à 10 A intensité nominale plaque signalétique bouton START STOP TEST réarmement réarmer isoler sectionnement contacts auxiliaires NO NC 13-14 21-22 voyant défaut bobine KM1 contacteur relais thermique fusible aM différentiel condenseur encrassé isolement consignation cadenas condamner VAT absence de tension habilitation"
+    },
+    {
+      "id": "consignation-electrique",
+      "theme": "elec",
+      "titre": "La consignation électrique",
+      "resume": "Un contacteur à changer : séparer, condamner, identifier, vérifier l’absence de tension, puis déconsigner.",
+      "etapes": 10,
+      "vignette": "assets/vignettes/consignation-electrique.png",
+      "mots": "consignation consigner déconsigner déconsignation habilitation électrique BC BR B1V NF C 18-510 séparer séparation condamner condamnation identifier identification pré-identification vérifier VAT vérificateur vérification absence de tension Catu MS-917 MS917 Detex autotest auto test voyants piles multimètre cadenas pancarte clé gants isolants casque écran facial EPI mise à la terre court-circuit MALT CCT énergies résiduelles condensateur variateur groupe électrogène onduleur sectionneur Q1 disjoncteur Q2 contacteur KM1 KM2 sectionnement armoire sécurité électrisation"
     }
   ]
 };
