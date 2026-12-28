@@ -163,6 +163,15 @@ const SITE = {
       "mots": "mise en service climatiseur clim split liaisons dudgeon flare clé dynamométrique azote détendeur pression d'essai eau savonneuse dégazage chiffon tirage au vide vacuomètre pompe à vide remontée mbar vanne liquide vanne gaz clé 6 pans détecteur de fuite contrôles surchauffe sous-refroidissement Cerfa 15497 fiche d'intervention"
     },
     {
+      "id": "recuperation-fluide",
+      "theme": "frigo",
+      "titre": "Récupérer le fluide d’un climatiseur",
+      "resume": "Avec la station Value VRR12L-R32 : bouteille sur la balance, tirage au vide, récupération, purge et pesée.",
+      "etapes": 7,
+      "vignette": "assets/vignettes/recuperation-fluide.png",
+      "mots": "récupération récupérer fluide frigorigène station de récupération groupe de transfert Value VRR12L R32 climatiseur clim split bouteille de récupération 48 bar balance tare 7,4 kg 80 % flotteur OFP INPUT OUTPUT START RECOVER PURGE filtre déshydrateur connecteur rapide volant BP vanne vapeur tirage au vide pompe à vide flexibles purge autopurge coup de liquide haute pression 38,5 bar basse pression pump down dégazage interdit PRG 675 CO2 inflammable A2L Cerfa 15497 fiche d'intervention fiche de suivi"
+    },
+    {
       "id": "contacteur",
       "theme": "elec",
       "titre": "Le contacteur",

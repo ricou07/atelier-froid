@@ -1,0 +1,46 @@
+[
+ {
+  "t": 0.0,
+  "titre": "Introduction"
+ },
+ {
+  "t": 11.58,
+  "titre": "Pourquoi récupérer le fluide"
+ },
+ {
+  "t": 42.53,
+  "titre": "La station Value VRR12L-R32"
+ },
+ {
+  "t": 81.59,
+  "titre": "Étape 1 / 7 · Arrêter le climatiseur"
+ },
+ {
+  "t": 99.89,
+  "titre": "Étape 2 / 7 · Préparer la bouteille"
+ },
+ {
+  "t": 124.52,
+  "titre": "Étape 3 / 7 · Raccorder la station"
+ },
+ {
+  "t": 163.66,
+  "titre": "Étape 4 / 7 · Tirer la station au vide ?"
+ },
+ {
+  "t": 179.76,
+  "titre": "Étape 5 / 7 · Récupérer le fluide"
+ },
+ {
+  "t": 238.16,
+  "titre": "Étape 6 / 7 · Purger la station"
+ },
+ {
+  "t": 263.66,
+  "titre": "Étape 7 / 7 · Repeser et noter"
+ },
+ {
+  "t": 311.8,
+  "titre": "À retenir"
+ }
+]
