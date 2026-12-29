@@ -44,7 +44,7 @@ body{font-family:"Segoe UI",system-ui,sans-serif;color:#0e1e2e;background:#eef1f
 <script>document.write('<script src="fiches.js?v=' + Date.now() + '"><\/script>')</script>
 <script>
 const page = document.getElementById('page');
-const items = [{id: 'accueil', url: SITE.url}, ...SITE.fiches.map(f => ({id: f.id, url: SITE.url + f.id + '/'}))];
+const items = [{id: 'accueil', url: SITE.url}, {id: 'simulateur', url: SITE.url + '#simulateur'}, ...SITE.fiches.map(f => ({id: f.id, url: SITE.url + f.id + '/'}))];
 page.innerHTML = items.map(i => `<div class="qr"><img src="qr/${i.id}.png" alt="QR code ${i.id}"><small>${i.url}</small></div>`).join('');
 document.getElementById('taille').onchange = e => page.style.setProperty('--t', e.target.value);
 </script>

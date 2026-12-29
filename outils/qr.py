@@ -1,4 +1,4 @@
-"""Génère les QR codes du site dans qr/ : un pour l'accueil, un par fiche de fiches.js.
+"""Génère les QR codes du site dans qr/ : un pour l'accueil, un pour la rubrique des simulateurs, un par fiche de fiches.js.
 Usage : py -3.14 outils/qr.py   (depuis n'importe quel dossier)"""
 import json
 from pathlib import Path
@@ -38,6 +38,7 @@ def etiquette(url, titre, sortie):
 
 (RACINE / "qr").mkdir(exist_ok=True)
 etiquette(SITE["url"], "L’atelier Froid", RACINE / "qr" / "accueil.png")
+etiquette(SITE["url"] + "#simulateur", "Tous les simulateurs", RACINE / "qr" / "simulateur.png")
 for f in SITE["fiches"]:
     etiquette(SITE["url"] + f["id"] + "/", f["titre"], RACINE / "qr" / f"{f['id']}.png")
 print("QR codes :", ", ".join(p.name for p in sorted((RACINE / "qr").glob("*.png"))))
