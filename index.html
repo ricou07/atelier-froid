@@ -154,7 +154,7 @@ function carte(f) {
   return `<a class="fiche" href="${f.id}/">
     <div class="vignette"><img src="${f.vignette}" alt="" loading="lazy"></div>
     <div class="corps"><h3>${esc(f.titre)}</h3><p>${esc(f.resume)}</p>
-    <div class="infos"><span>${f.etapes} étapes</span><span>🔊 Voix</span></div></div></a>`;
+    <div class="infos">${f.type === 'simulateur' ? '<span>Simulateur</span><span>Téléphone et ordinateur</span>' : `<span>${f.etapes} étapes</span><span>🔊 Voix</span>`}</div></div></a>`;
 }
 
 function choix(t) {

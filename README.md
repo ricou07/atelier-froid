@@ -19,3 +19,21 @@ Même adresse que la version téléphone, elle s'active toute seule sur un écra
 ## Vidéo de présentation (accueil)
 
 `assets/presentation.mp4`, `.jpg` (image du bouton) et `.vtt` (sous-titres). Elle est chargée seulement au clic. Montage des 5 plans Google Flow : `monter.py`, dans `Ai video Editor/reel_manifold/presentation_site`.
+
+## Simulateur des manomètres
+
+`simulateur-manometres/` : page écrite à la main (pas de `build.py`).
+
+- `moteur.js` : pressions, erreurs, note et consignes. Le barème, les pressions et les durées sont regroupés en haut du fichier.
+- `scene.js` : dessin. `app.js` : gestes, outils, bilan. `sons.js` : bruitages.
+- Tests : `node --test sources/simulateur-manometres/moteur.test.js`. Les relancer après chaque réglage.
+- Lien direct vers un exercice : `simulateur-manometres/?exercice=depose` (`pose`, `depose` ou `tout`).
+
+## Simulateur de mise en service
+
+`simulateur-mise-en-service/` : les 10 étapes de la fiche `mise-en-service-clim`, en deux parties ou à la suite.
+
+- `moteur.js` : température de référence, pression d’essai, barème et durées sont regroupés en haut du fichier.
+- Il reprend `style.css`, `sons.js` et les pièces communes de `scene.js` dans `simulateur-manometres/`.
+- Tests : `node --test sources/simulateur-mise-en-service/moteur.test.js`. `robot.js` (même dossier) joue une partie guidée dans le navigateur.
+- Lien direct : `simulateur-mise-en-service/?exercice=service` (`vide`, `service` ou `tout`).

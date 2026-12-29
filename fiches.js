@@ -136,6 +136,16 @@ const SITE = {
       "mots": "manifold manomètre manos climatiseur clim pompe à chaleur split connecteur rapide robinet prise de pression 5/16 flexible vanne tirage au vide pompe à vide air piégé R32 BP HP"
     },
     {
+      "id": "simulateur-manometres",
+      "theme": "frigo",
+      "type": "simulateur",
+      "titre": "Simulateur : poser et déposer les manos",
+      "resume": "À toi de jouer : branche puis débranche le manifold d’un climatiseur, guidé ou noté sur 20.",
+      "etapes": 14,
+      "vignette": "assets/vignettes/simulateur-manometres.png",
+      "mots": "simulateur entraînement exercice évaluation note jeu manifold manomètre manos climatiseur clim poser déposer brancher débrancher débranchement connecteur rapide robinet tirage au vide pompe à vide air piégé pump down vanne liquide clé 6 pans R32 BP HP"
+    },
+    {
       "id": "manifold-rotalock",
       "theme": "frigo",
       "titre": "Brancher les manos sur vannes Rotalock",
@@ -161,6 +171,16 @@ const SITE = {
       "etapes": 10,
       "vignette": "assets/vignettes/mise-en-service-clim.png",
       "mots": "mise en service climatiseur clim split liaisons dudgeon flare clé dynamométrique azote détendeur pression d'essai eau savonneuse dégazage chiffon tirage au vide vacuomètre pompe à vide remontée mbar vanne liquide vanne gaz clé 6 pans détecteur de fuite contrôles surchauffe sous-refroidissement Cerfa 15497 fiche d'intervention"
+    },
+    {
+      "id": "simulateur-mise-en-service",
+      "theme": "frigo",
+      "type": "simulateur",
+      "titre": "Simulateur : mettre en service un climatiseur",
+      "resume": "À toi de jouer : azote, tirage au vide, libération du fluide, contrôles et documents, guidé ou noté sur 20.",
+      "etapes": 10,
+      "vignette": "assets/vignettes/simulateur-mise-en-service.png",
+      "mots": "simulateur mise en service climatiseur entraînement exercice évaluation note jeu clim split liaisons flare clé dynamométrique azote détendeur pression d'essai manodétendeur réglette eau savonneuse dégazage chiffon tirage au vide vacuomètre pompe à vide remontée mbar vanne liquide vanne gaz clé 6 pans détecteur de fuite surchauffe sous-refroidissement pump down Cerfa 15497 R32"
     },
     {
       "id": "recuperation-fluide",

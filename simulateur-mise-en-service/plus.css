@@ -1,0 +1,24 @@
+/* Compléments à ../simulateur-manometres/style.css */
+#outils{grid-template-columns:repeat(5,1fr)}
+#outils button{height:50px;font-size:11px;gap:0;padding:0;white-space:nowrap}#outils svg{width:25px;height:25px}
+#consigne{font-size:15.5px}
+.bulle{animation:bulle .9s ease-out infinite}@keyframes bulle{from{transform:translateY(8px);opacity:0}40%{opacity:1}to{transform:translateY(-34px);opacity:0}}
+[data-souffle]{animation:souffle 1.2s ease-in-out infinite alternate}@keyframes souffle{from{opacity:.3}to{opacity:.95}}
+#reglette,#papiers{border:2px solid var(--cu);text-align:center}
+#reglette h2,#papiers h2{font-size:23px;margin-bottom:8px}#formule{line-height:1.4;color:#dbe5ee}#formule b{color:var(--cu2)}
+#table{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:5px;margin:14px 0 8px}
+#table li{display:flex;justify-content:space-between;gap:8px;background:var(--bg2);border-radius:8px;padding:6px 10px;font-size:15px;white-space:nowrap}
+.petit{color:var(--gr);font-size:14px;margin-bottom:14px}
+#choix-docs{display:grid;gap:8px;margin:12px 0 18px}
+#choix-docs label{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 14px;border-radius:12px;background:var(--bg2);text-align:left;font-weight:600;cursor:pointer}
+#choix-docs input{width:22px;height:22px;flex:none;accent-color:var(--cu)}
+@media (max-height:700px) and (max-width:999px){#outils button{height:45px}#outils svg{width:21px;height:21px}#consigne{font-size:14.5px}}
+@media (orientation:landscape) and (max-height:560px){#outils{grid-template-columns:repeat(5,1fr)}}
+@media (min-width:1000px) and (min-height:561px) and (min-aspect-ratio:5/4){
+ #outils button{height:calc(8.6*var(--u));font-size:calc(1.75*var(--u))}#outils svg{width:calc(4.4*var(--u));height:calc(4.4*var(--u))}
+ #consigne{font-size:calc(2.7*var(--u))}#app{grid-template-rows:auto auto minmax(0,2.1fr) auto minmax(0,.7fr) auto}
+}
+@media (prefers-reduced-motion:reduce){.bulle,[data-souffle]{animation:none}}
+@media (max-width:999px) and (orientation:portrait){#message{top:262px}#consigne{min-height:56px}}
+/* la vanne jaune est déjà animée par scene.js : sans cela elle prend du retard sur son flexible */
+[data-bout-jaune]{transition:none}

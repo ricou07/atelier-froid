@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simulateur : poser et déposer les manomètres · L’atelier Froid du Lycée Marc Seguin</title>
+<meta name="description" content="Entraîne-toi à poser et déposer les manomètres sur un climatiseur, sur téléphone ou ordinateur.">
+<link rel="icon" href="../assets/icone.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="app">
+  <header id="haut">
+    <a id="maison" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</a>
+    <span id="compteur"></span>
+    <button id="son" type="button" aria-label="Couper le son" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="ondes" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="croix" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
+  </header>
+  <div id="consigne" role="status" aria-live="polite"></div>
+  <main id="scene"><svg id="dessin" role="group" aria-label="Climatiseur, manifold et pompe à vide"></svg></main>
+  <div id="cadrans"><svg aria-hidden="true"></svg></div>
+  <section id="loupe" aria-label="Vue rapprochée" hidden>
+    <svg id="tourne" aria-hidden="true"></svg>
+    <div class="reglage">
+      <h2 id="loupe-nom"></h2>
+      <p><b id="loupe-tours"></b><span id="loupe-fin"></span></p>
+      <div class="jauge"><i id="loupe-jauge"></i></div>
+      <div class="sens"><button id="gauche" type="button"></button><button id="droite" type="button"></button></div>
+      <button id="fermer" type="button">OK</button>
+    </div>
+  </section>
+  <p id="loupe-vide">Touche un volant, le connecteur ou une vanne du climatiseur : tu le verras ici en grand pour le tourner.</p>
+  <div id="outils" role="toolbar" aria-label="Outils et protections"></div>
+  <ol id="journal" aria-label="Ce que tu as fait"></ol>
+  <footer id="actions">
+    <button id="annuler" type="button">↶ Annuler</button>
+    <button id="termine" type="button">J’ai terminé</button>
+  </footer>
+</div>
+<div id="message" role="status" aria-live="assertive"></div>
+
+<dialog id="depart" aria-labelledby="titre-depart">
+  <form method="dialog">
+    <img class="logo" src="../assets/logo.png" alt="Lycée Professionnel Privé Marc Seguin">
+    <span class="chip">SIMULATEUR</span>
+    <h1 id="titre-depart">Les manomètres <span>sur un climatiseur</span></h1>
+    <fieldset><legend>Ton exercice</legend><div class="choix trois">
+      <label><input type="radio" name="exercice" value="pose" checked><span><b>Poser</b>7 étapes</span></label>
+      <label><input type="radio" name="exercice" value="depose"><span><b>Déposer</b>7 étapes</span></label>
+      <label><input type="radio" name="exercice" value="tout"><span><b>Les deux</b>à la suite</span></label>
+    </div></fieldset>
+    <fieldset><legend>Ton mode</legend><div class="choix">
+      <label><input type="radio" name="mode" value="guide" checked><span><b>Guidé</b>Consignes et explications</span></label>
+      <label><input type="radio" name="mode" value="evaluation"><span><b>Évaluation</b>Aucune aide, note sur 20</span></label>
+    </div></fieldset>
+    <button id="go" type="submit">Commencer</button>
+    <a href="../">← Retour à l’accueil du site</a>
+  </form>
+</dialog>
+
+<dialog id="erreur" aria-labelledby="erreur-titre">
+  <h2 id="erreur-titre"></h2><p id="erreur-texte"></p>
+  <div class="deux"><button id="erreur-annuler" type="button">↶ Annuler ce geste</button><button id="erreur-continuer" type="button">Continuer</button></div>
+</dialog>
+
+<dialog id="bilan" aria-labelledby="bilan-titre"></dialog>
+
+<script src="moteur.js"></script>
+<script src="scene.js"></script>
+<script src="sons.js"></script>
+<script src="app.js"></script>
+<script data-goatcounter="https://atelier-froid.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
