@@ -37,3 +37,21 @@ Même adresse que la version téléphone, elle s'active toute seule sur un écra
 - Il reprend `style.css`, `sons.js` et les pièces communes de `scene.js` dans `simulateur-manometres/`.
 - Tests : `node --test sources/simulateur-mise-en-service/moteur.test.js`. `robot.js` (même dossier) joue une partie guidée dans le navigateur.
 - Lien direct : `simulateur-mise-en-service/?exercice=service` (`vide`, `service` ou `tout`).
+
+## Simulateur des vannes Rotalock
+
+`simulateur-rotalock/` : même principe, avec la méthode des fiches `manifold-rotalock` (7 étapes) et `debranchement-rotalock` (8 étapes).
+
+- `moteur.js`, `scene.js`, `app.js`, `style.css` lui sont propres. Barème, pressions et durées en haut de `moteur.js`.
+- Il reprend `style.css`, `sons.js` et les pièces communes de `scene.js` dans `simulateur-manometres/` : après un changement là-bas, vérifier les deux.
+- Tests : `node --test sources/simulateur-rotalock/moteur.test.js`. `robot.js` (même dossier) joue une partie guidée dans le navigateur.
+- Lien direct : `simulateur-rotalock/?exercice=depose` (`pose`, `depose` ou `tout`).
+
+## Simulateurs de récupération du fluide
+
+`simulateur-recuperation-clim/` (R32, fiche `recuperation-fluide`, 7 étapes) et `simulateur-recuperation-rotalock/` (R134a, fiche `recuperation-rotalock`, 8 étapes) : deux entrées très courtes vers le même code, dans `simulateur-recuperation/`.
+
+- `moteur.js` : charges, pressions, erreurs, note et consignes. Tout est regroupé en haut du fichier.
+- `scene.js` : dessin des deux installations et façade de la station. `app.js` : gestes, fenêtres, bilan.
+- Ils reprennent `style.css`, `sons.js` et les pièces communes de `scene.js` dans `simulateur-manometres/`.
+- Tests : `node --test sources/simulateur-recuperation/moteur.test.js`. `robot.js` (même dossier) joue une partie guidée dans le navigateur.

@@ -1,0 +1,19 @@
+/* Compléments au style du simulateur climatiseur (../simulateur-manometres/style.css) */
+#outils{grid-template-columns:repeat(7,1fr);gap:4px}
+#outils button{font-size:10px;letter-spacing:-.02em;padding:0}
+#coupe{width:100%;aspect-ratio:320/176;background:#0b1626;border-radius:10px}
+#suite{background:#1f4263;padding:0 12px}
+#suite.appel{animation:appel 1s ease-in-out infinite alternate}
+#dessin{-webkit-touch-callout:none}
+.tenu rect:not(.zone){stroke:#fde047;stroke-width:5}
+[data-piece=contacteur]{touch-action:none}
+@media (max-width:999px){#actions:has(#suite:not([hidden])) #annuler{font-size:0;padding:0 14px}#actions:has(#suite:not([hidden])) #annuler::before{content:"↶";font-size:22px}}
+@media (orientation:landscape) and (max-height:560px){#outils{grid-template-columns:repeat(4,1fr)}#coupe{display:none}}
+@media (min-width:1000px) and (min-height:561px) and (min-aspect-ratio:5/4){
+ #outils{gap:calc(1.1*var(--u))}#outils button{font-size:calc(1.8*var(--u))}
+ /* tige : la clé à cliquet à gauche, la coupe de la vanne à droite */
+ #loupe:has(#coupe:not([hidden])){display:grid;grid-template-columns:1fr 1.25fr;grid-template-rows:minmax(0,1fr) auto auto auto auto}
+ #loupe:has(#coupe:not([hidden])) .reglage{display:contents}#loupe:has(#coupe:not([hidden])) .reglage>*{grid-column:1/-1}
+ #loupe #tourne{height:100%}#loupe .reglage>#coupe:not([hidden]){grid-area:1/2;align-self:center}
+ #suite{padding:0 calc(3*var(--u))}
+}

@@ -164,6 +164,16 @@ const SITE = {
       "mots": "débrancher débranchement manifold manomètre manos rotalock pump down pressostat BP contacteur tournevis siège avant arrière toute bouteille de stockage fuite détecteur bouchon plastique"
     },
     {
+      "id": "simulateur-rotalock",
+      "theme": "frigo",
+      "type": "simulateur",
+      "titre": "Simulateur : les manos sur vannes Rotalock",
+      "resume": "À toi de jouer : branche puis débranche le manifold d’une installation industrielle, guidé ou noté sur 20.",
+      "etapes": 15,
+      "vignette": "assets/vignettes/simulateur-rotalock.png",
+      "mots": "simulateur entraînement exercice évaluation note jeu rotalock rotalok vanne de service tige siège arrière siège avant clé à cliquet manifold électronique manomètre manos poser déposer brancher débrancher débranchement compresseur bouteille de stockage tirage au vide pompe à vide air piégé pump down pressostat BP contacteur forcé tournevis isolé fuite détecteur BP HP"
+    },
+    {
       "id": "mise-en-service-clim",
       "theme": "frigo",
       "titre": "Mise en service d’un climatiseur",
@@ -192,6 +202,16 @@ const SITE = {
       "mots": "récupération récupérer fluide frigorigène station de récupération groupe de transfert Value VRR12L R32 climatiseur clim split bouteille de récupération 48 bar balance tare 7,4 kg 80 % flotteur OFP INPUT OUTPUT START RECOVER PURGE filtre déshydrateur connecteur rapide volant BP vanne vapeur tirage au vide pompe à vide flexibles purge autopurge coup de liquide haute pression 38,5 bar basse pression pump down dégazage interdit PRG 675 CO2 inflammable A2L Cerfa 15497 fiche d'intervention fiche de suivi"
     },
     {
+      "id": "simulateur-recuperation-clim",
+      "theme": "frigo",
+      "type": "simulateur",
+      "titre": "Simulateur : récupérer le fluide d’un climatiseur",
+      "resume": "À toi de jouer : bouteille, tirage au vide, station, purge et pesée du R32, guidé ou noté sur 20.",
+      "etapes": 7,
+      "vignette": "assets/vignettes/simulateur-recuperation-clim.png",
+      "mots": "simulateur récupérer simulateur récupération entraînement exercice évaluation note jeu fluide frigorigène station de récupération groupe de transfert Value VRR12L R32 climatiseur clim split bouteille balance tare connecteur rapide robinet tirage au vide pompe à vide INPUT OUTPUT START purge filtre coup de liquide Cerfa 15497 fiche de suivi"
+    },
+    {
       "id": "recuperation-rotalock",
       "theme": "frigo",
       "titre": "Récupérer le fluide d’une chambre froide (Rotalock)",
@@ -199,6 +219,16 @@ const SITE = {
       "etapes": 8,
       "vignette": "assets/vignettes/recuperation-rotalock.png",
       "mots": "récupération récupérer fluide frigorigène chambre froide froid commercial vanne Rotalock rotalok tige arrière toute clé à cliquet prise de service bouteille de stockage réservoir de liquide compresseur aspiration station de récupération groupe de transfert Value VRR12L R134a bouteille de récupération balance tare 10,1 kg 80 % flotteur INPUT OUTPUT START RECOVER PURGE filtre déshydrateur manifold volants BP HP vanne vapeur tirage au vide du manifold et de la station pompe à vide coup de liquide 38,5 bar basse pression pump down dégazage interdit PRG 1430 CO2 Cerfa 15497 fiche d'intervention fiche de suivi réparation"
+    },
+    {
+      "id": "simulateur-recuperation-rotalock",
+      "theme": "frigo",
+      "type": "simulateur",
+      "titre": "Simulateur : récupérer le fluide d’une chambre froide",
+      "resume": "À toi de jouer : tiges Rotalock, station de récupération, purge et pesée du R134a, guidé ou noté sur 20.",
+      "etapes": 8,
+      "vignette": "assets/vignettes/simulateur-recuperation-rotalock.png",
+      "mots": "simulateur récupérer simulateur récupération entraînement exercice évaluation note jeu fluide frigorigène chambre froide froid commercial rotalock rotalok tige clé à cliquet bouteille de stockage compresseur station de récupération groupe de transfert Value VRR12L R134a balance tare tirage au vide pompe à vide INPUT OUTPUT START purge filtre coup de liquide volants BP HP Cerfa 15497 fiche de suivi"
     },
     {
       "id": "contacteur",

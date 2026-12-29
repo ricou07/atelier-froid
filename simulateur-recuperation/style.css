@@ -1,0 +1,32 @@
+/* Compléments au style commun des simulateurs (../simulateur-manometres/style.css) */
+#dessin,#tableau{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#consigne.long{font-size:14.5px;line-height:1.22}
+#outils button{font-size:11px;padding:0}
+.intro{color:#dbe5ee;font-size:15.5px;line-height:1.4;max-width:44ch}
+.tenu rect:not(.zone){stroke:#fde047;stroke-width:5}
+#facade{display:none;position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));z-index:4;background:#122940;border:2px solid var(--cu);border-radius:18px;padding:8px;box-shadow:0 -8px 30px #000a}
+#facade.ouverte{display:grid;gap:6px}
+#tableau{display:block;width:100%;aspect-ratio:620/420;touch-action:manipulation}
+#lecture{display:flex;justify-content:space-around;gap:6px;background:#0b1626;border-radius:10px;padding:6px;font-size:14px;color:var(--gr)}#lecture b{color:#fff;font-size:16px;font-variant-numeric:tabular-nums}
+#facade .sens{grid-template-columns:1fr 1fr .7fr}#facade .sens button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px}#ranger{background:var(--cu)!important}
+/* fenêtres */
+#rack,#peser,#papiers{border:2px solid var(--cu);text-align:center}#rack h2,#peser h2,#papiers h2{font-family:Bahnschrift,"Segoe UI",sans-serif;font-size:25px}#rack>p{color:var(--gr);font-size:15px;margin:4px 0 14px}
+#rack-liste{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#rack-liste button{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg2);border:2px solid transparent;border-radius:14px;padding:10px 4px;font-size:14px;color:#dbe5ee;line-height:1.25}
+#rack-liste button:hover,#rack-liste button[aria-pressed=true]{border-color:var(--cu)}#rack-liste svg{height:130px}#rack-liste b{font-size:19px;color:#fff}#rack-liste strong{font-size:17px;color:#86efac}#rack-liste small{color:var(--gr);font-size:13px}
+.simple{margin-top:12px;min-height:46px;width:100%;border-radius:12px;background:var(--bg2);font-weight:700;font-size:16px}
+#ecran{display:block;margin:12px auto;background:#04140b;border:3px solid #0b1220;border-radius:12px;padding:8px 20px;font-size:44px;font-weight:800;color:#86efac;font-variant-numeric:tabular-nums}
+#peser-info{min-height:2.7em;color:#dbe5ee;font-size:15.5px;line-height:1.35;margin-bottom:8px}
+#papiers form{display:grid;gap:12px}#masses{display:grid;gap:6px}#masses p{display:flex;justify-content:space-between;background:var(--bg2);border-radius:10px;padding:9px 14px;font-size:15.5px}
+.saisie{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font-weight:700;font-size:16px}.saisie span{white-space:nowrap}#masse{width:92px;font:inherit;font-size:21px;text-align:center;padding:8px;border-radius:10px;border:2px solid var(--cu);background:#fff;color:#0e1e2e}
+#docs{display:grid;gap:6px;text-align:left}#docs label{display:flex;align-items:center;gap:10px;min-height:42px;background:var(--bg2);border-radius:10px;padding:4px 12px;font-size:15px;cursor:pointer}#docs input{width:20px;height:20px;flex:none;accent-color:var(--cu)}
+#papiers-info{color:#ff9a90;font-weight:700;font-size:15px;min-height:1.3em}
+#erreur h3{color:#ff9a90;font-size:18px}
+@media (max-height:700px) and (max-width:999px){#consigne.long{font-size:13.5px}#docs label{min-height:36px}#facade .sens button{min-height:42px}}
+@media (orientation:landscape) and (max-height:560px){#facade{left:auto;width:calc(42vw - 4px);min-width:300px}#tableau{max-height:52vh}}
+@media (min-width:1000px) and (min-height:561px) and (min-aspect-ratio:5/4){
+ #consigne.long{font-size:calc(2.5*var(--u))}#outils button{font-size:calc(1.9*var(--u))}
+ #facade,#facade.ouverte{display:flex;flex-direction:column;position:static;grid-area:3/2;min-height:0;box-shadow:none;border:0;border-radius:calc(1.6*var(--u));padding:var(--u);gap:calc(.8*var(--u));background:#0b1626}
+ #tableau{flex:1;min-height:0;aspect-ratio:auto}#ranger{display:none!important}#facade .sens{grid-template-columns:1fr 1fr}#facade .sens button{min-height:calc(5*var(--u))}
+ #lecture{font-size:calc(1.8*var(--u));padding:calc(.5*var(--u));background:#122940}#lecture b{font-size:calc(2.2*var(--u))}
+}
+[data-f],[data-filtre-monte]{pointer-events:none}
