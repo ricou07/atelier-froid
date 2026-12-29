@@ -172,6 +172,15 @@ const SITE = {
       "mots": "récupération récupérer fluide frigorigène station de récupération groupe de transfert Value VRR12L R32 climatiseur clim split bouteille de récupération 48 bar balance tare 7,4 kg 80 % flotteur OFP INPUT OUTPUT START RECOVER PURGE filtre déshydrateur connecteur rapide volant BP vanne vapeur tirage au vide pompe à vide flexibles purge autopurge coup de liquide haute pression 38,5 bar basse pression pump down dégazage interdit PRG 675 CO2 inflammable A2L Cerfa 15497 fiche d'intervention fiche de suivi"
     },
     {
+      "id": "recuperation-rotalock",
+      "theme": "frigo",
+      "titre": "Récupérer le fluide d’une chambre froide (Rotalock)",
+      "resume": "Flexibles sur les deux Rotalock, tiges décollées, volants BP et HP ensemble, purge de la station et pesée.",
+      "etapes": 8,
+      "vignette": "assets/vignettes/recuperation-rotalock.png",
+      "mots": "récupération récupérer fluide frigorigène chambre froide froid commercial vanne Rotalock rotalok tige arrière toute clé à cliquet prise de service bouteille de stockage réservoir de liquide compresseur aspiration station de récupération groupe de transfert Value VRR12L R134a bouteille de récupération balance tare 10,1 kg 80 % flotteur INPUT OUTPUT START RECOVER PURGE filtre déshydrateur manifold volants BP HP vanne vapeur tirage au vide du manifold et de la station pompe à vide coup de liquide 38,5 bar basse pression pump down dégazage interdit PRG 1430 CO2 Cerfa 15497 fiche d'intervention fiche de suivi réparation"
+    },
+    {
       "id": "contacteur",
       "theme": "elec",
       "titre": "Le contacteur",
