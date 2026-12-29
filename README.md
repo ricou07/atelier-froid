@@ -2,7 +2,7 @@
 
 Fiches animées et commentées pour les élèves : https://ricou07.github.io/atelier-froid/
 
-- `fiches.js` : liste des thèmes et des fiches affichées sur l'accueil.
+- `fiches.js` : liste des thèmes et des fiches affichées sur l'accueil. Un thème avec `"partie": "simulation"` va dans la partie « Simulation », les autres dans « Cours ». Un nouveau simulateur prend `"theme": "simulateur"`.
 - `<id>/index.html` : une fiche (page générée par `sources/<id>/build.py`, voix edge-tts `fr-FR-HenriNeural`).
 - `outils/qr.py` : régénère les QR codes de `qr/` (accueil + une par fiche).
 - `imprimer-qr.html` : planche de QR codes à imprimer.
@@ -29,15 +29,6 @@ Même adresse que la version téléphone, elle s'active toute seule sur un écra
 - Tests : `node --test sources/simulateur-manometres/moteur.test.js`. Les relancer après chaque réglage.
 - Lien direct vers un exercice : `simulateur-manometres/?exercice=depose` (`pose`, `depose` ou `tout`).
 
-## Simulateur de mise en service
-
-`simulateur-mise-en-service/` : les 10 étapes de la fiche `mise-en-service-clim`, en deux parties ou à la suite.
-
-- `moteur.js` : température de référence, pression d’essai, barème et durées sont regroupés en haut du fichier.
-- Il reprend `style.css`, `sons.js` et les pièces communes de `scene.js` dans `simulateur-manometres/`.
-- Tests : `node --test sources/simulateur-mise-en-service/moteur.test.js`. `robot.js` (même dossier) joue une partie guidée dans le navigateur.
-- Lien direct : `simulateur-mise-en-service/?exercice=service` (`vide`, `service` ou `tout`).
-
 ## Simulateur des vannes Rotalock
 
 `simulateur-rotalock/` : même principe, avec la méthode des fiches `manifold-rotalock` (7 étapes) et `debranchement-rotalock` (8 étapes).
@@ -46,6 +37,15 @@ Même adresse que la version téléphone, elle s'active toute seule sur un écra
 - Il reprend `style.css`, `sons.js` et les pièces communes de `scene.js` dans `simulateur-manometres/` : après un changement là-bas, vérifier les deux.
 - Tests : `node --test sources/simulateur-rotalock/moteur.test.js`. `robot.js` (même dossier) joue une partie guidée dans le navigateur.
 - Lien direct : `simulateur-rotalock/?exercice=depose` (`pose`, `depose` ou `tout`).
+
+## Simulateur de mise en service
+
+`simulateur-mise-en-service/` : les 10 étapes de la fiche `mise-en-service-clim`, en deux parties ou à la suite.
+
+- `moteur.js` : température de référence, pression d’essai, barème et durées sont regroupés en haut du fichier.
+- Il reprend `style.css`, `sons.js` et les pièces communes de `scene.js` dans `simulateur-manometres/`.
+- Tests : `node --test sources/simulateur-mise-en-service/moteur.test.js`. `robot.js` (même dossier) joue une partie guidée dans le navigateur.
+- Lien direct : `simulateur-mise-en-service/?exercice=service` (`vide`, `service` ou `tout`).
 
 ## Simulateurs de récupération du fluide
 

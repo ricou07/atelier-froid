@@ -6,7 +6,8 @@ const SITE = {
   "themes": [
     {"id": "cuivre", "nom": "Façonnage cuivre", "texte": "Couper, cintrer, évaser, piquer et braser le tube cuivre."},
     {"id": "frigo", "nom": "Les systèmes frigorifiques", "texte": "Manifold, tirage au vide, charge, mise en service et dépannage."},
-    {"id": "elec", "nom": "Électricité industrielle", "texte": "Schémas, câblage, appareillage et mesures sur les installations."}
+    {"id": "elec", "nom": "Électricité industrielle", "texte": "Schémas, câblage, appareillage et mesures sur les installations."},
+    {"id": "simulateur", "partie": "simulation", "nom": "Simulateur d’interventions sur les systèmes frigorifiques", "texte": "À toi de jouer : chaque intervention se fait guidée ou notée sur 20."}
   ],
   "fiches": [
     {
@@ -137,7 +138,7 @@ const SITE = {
     },
     {
       "id": "simulateur-manometres",
-      "theme": "frigo",
+      "theme": "simulateur",
       "type": "simulateur",
       "titre": "Simulateur : poser et déposer les manos",
       "resume": "À toi de jouer : branche puis débranche le manifold d’un climatiseur, guidé ou noté sur 20.",
@@ -165,7 +166,7 @@ const SITE = {
     },
     {
       "id": "simulateur-rotalock",
-      "theme": "frigo",
+      "theme": "simulateur",
       "type": "simulateur",
       "titre": "Simulateur : les manos sur vannes Rotalock",
       "resume": "À toi de jouer : branche puis débranche le manifold d’une installation industrielle, guidé ou noté sur 20.",
@@ -184,7 +185,7 @@ const SITE = {
     },
     {
       "id": "simulateur-mise-en-service",
-      "theme": "frigo",
+      "theme": "simulateur",
       "type": "simulateur",
       "titre": "Simulateur : mettre en service un climatiseur",
       "resume": "À toi de jouer : azote, tirage au vide, libération du fluide, contrôles et documents, guidé ou noté sur 20.",
@@ -203,7 +204,7 @@ const SITE = {
     },
     {
       "id": "simulateur-recuperation-clim",
-      "theme": "frigo",
+      "theme": "simulateur",
       "type": "simulateur",
       "titre": "Simulateur : récupérer le fluide d’un climatiseur",
       "resume": "À toi de jouer : bouteille, tirage au vide, station, purge et pesée du R32, guidé ou noté sur 20.",
@@ -222,7 +223,7 @@ const SITE = {
     },
     {
       "id": "simulateur-recuperation-rotalock",
-      "theme": "frigo",
+      "theme": "simulateur",
       "type": "simulateur",
       "titre": "Simulateur : récupérer le fluide d’une chambre froide",
       "resume": "À toi de jouer : tiges Rotalock, station de récupération, purge et pesée du R134a, guidé ou noté sur 20.",
