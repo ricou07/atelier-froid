@@ -84,8 +84,9 @@ a.choix h3{font-size:clamp(25px,1.8vw,34px)}
 a.choix .nombre{font-size:18px;padding:5px 18px;margin-top:14px}
 .partie{font-size:34px;margin-top:36px}
 .partie + .themes{margin-top:16px}
-/* une seule rubrique dans la partie : carte couchée sur toute la largeur */
-a.choix:only-child{grid-column:1/-1;flex-direction:row;padding:26px 24px}
+/* deux rubriques dans la partie : cartes couchées, chacune sur la moitié de la largeur */
+.themes:has(> :nth-child(2):last-child){grid-template-columns:1fr 1fr}
+.themes > a.choix:is(:first-child:nth-last-child(2),:nth-child(2):last-child){flex-direction:row;padding:26px 24px}
 a.retour{font-size:19px}
 .theme-tete svg{width:64px;height:64px;padding:12px}
 .theme-tete h2{font-size:36px}
@@ -154,7 +155,8 @@ const ICONES = {
   cuivre: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 15h20M2 20h20"/><path d="M9 15V5M15 15V5"/><path d="M8 5h8"/></svg>',
   frigo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9 3 3 2 3-2M9 21l3-2 3 2"/></svg>',
   elec: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
-  simulateur: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 17a9 9 0 1 1 15 0"/><path d="m12 13 4-5"/><circle cx="12" cy="13" r="1.4"/><path d="M8 21h8"/></svg>'
+  interventions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 17a9 9 0 1 1 15 0"/><path d="m12 13 4-5"/><circle cx="12" cy="13" r="1.4"/><path d="M8 21h8"/></svg>',
+  depannage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.500"/><path d="m15.500 15.500 6 6"/><path d="M11 5.500 7.500 10.500h4.500l-1 4"/></svg>'
 };
 // Les deux parties de l'accueil. Un thème sans "partie" dans fiches.js est un cours.
 const PARTIES = [['cours', 'Cours'], ['simulation', 'Simulation']];
@@ -177,14 +179,14 @@ function choix(t) {
 // Recherche : dans toutes les fiches, quel que soit le thème.
 function dessine() {
   const q = sansAccent(document.getElementById('q').value.trim());
-  const actif = SITE.themes.find(t => '#' + t.id === location.hash);
+  const actifs = SITE.themes.filter(t => '#' + t.id === location.hash || (location.hash === '#simulateur' && t.partie === 'simulation')); // #simulateur : QR code « Tous les simulateurs »
   let html = '', total = 0;
-  if (!q && !actif) {
+  if (!q && !actifs.length) {
     html = PARTIES.map(([id, nom]) => `<h2 class="partie">${nom}</h2>
       <nav class="themes" aria-label="${nom}">${SITE.themes.filter(t => (t.partie || 'cours') === id).map(choix).join('')}</nav>`).join('');
   } else {
     if (!q) html = '<a class="retour" href="#">← Tous les thèmes</a>';
-    for (const t of q ? SITE.themes : [actif]) {
+    for (const t of q ? SITE.themes : actifs) {
       const fs = SITE.fiches.filter(f => f.theme === t.id &&
         (!q || sansAccent(f.titre + ' ' + f.resume + ' ' + f.mots).includes(q)));
       total += fs.length;

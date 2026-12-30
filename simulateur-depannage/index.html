@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simulateur : dépanner une chambre froide · L’atelier Froid du Lycée Marc Seguin</title>
+<meta name="description" content="Cherche la panne d’une chambre froide : pressions, températures, tensions, intensités et puissances, dans l’installation et dans l’armoire électrique.">
+<link rel="icon" href="../assets/icone.png">
+<link rel="stylesheet" href="../simulateur-manometres/style.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="app">
+  <header id="haut">
+    <a id="maison" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</a>
+    <span id="compteur"></span>
+    <button id="vitesse" type="button" aria-label="Vitesse du temps">Temps ×1</button>
+    <button id="son" type="button" aria-label="Couper le son" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="ondes" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="croix" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
+  </header>
+  <div id="consigne" role="status" aria-live="polite"></div>
+  <main id="scene">
+    <nav id="vues" role="tablist" aria-label="Vues">
+      <button type="button" role="tab" data-vue="installation">Installation</button><button type="button" role="tab" data-vue="armoire">Armoire</button><button type="button" role="tab" data-vue="puissance">Puissance</button><button type="button" role="tab" data-vue="commande">Commande</button>
+    </nav>
+    <div id="toile">
+      <svg id="v-installation" role="group" aria-label="Installation frigorifique"></svg><svg id="v-armoire" role="group" aria-label="Armoire électrique" hidden></svg>
+      <svg id="v-puissance" role="img" aria-label="Schéma de puissance" hidden></svg><svg id="v-commande" role="img" aria-label="Schéma de commande" hidden></svg>
+      <div id="zoom"><button type="button" data-zoom="1" aria-label="Agrandir">+</button><button type="button" data-zoom="-1" aria-label="Réduire">−</button></div>
+    </div>
+  </main>
+  <section id="appareil" aria-label="Appareil de mesure"></section>
+  <section id="fiche" aria-label="Pièce touchée" hidden></section>
+  <p id="fiche-vide">Touche une pièce de l’installation ou de l’armoire&nbsp;: tu verras ici ses bornes, ses fils et ce que tu peux faire.</p>
+  <div id="outils" role="toolbar" aria-label="Protections et appareils de mesure"></div>
+  <ol id="journal" aria-label="Ce que tu as fait"></ol>
+  <footer id="actions">
+    <button id="annuler" type="button">↶<span> Annuler</span></button>
+    <button id="indice" type="button">Indice</button>
+    <button id="ouvrir-carnet" type="button">Carnet</button>
+    <button id="termine" type="button">J’ai terminé</button>
+  </footer>
+</div>
+<div id="message" role="status" aria-live="assertive"></div>
+
+<dialog id="depart" aria-labelledby="titre-depart">
+  <form method="dialog">
+    <img class="logo" src="../assets/logo.png" alt="Lycée Professionnel Privé Marc Seguin">
+    <span class="chip">SIMULATEUR</span>
+    <h1 id="titre-depart">Dépanner <span>une chambre froide</span></h1>
+    <label id="choix-panne"><b>Ton intervention</b><select id="panne"></select></label>
+    <fieldset><legend>Ton mode</legend><div class="choix">
+      <label><input type="radio" name="mode" value="guide" checked><span><b>Guidé</b>Consignes et indices</span></label>
+      <label><input type="radio" name="mode" value="evaluation"><span><b>Évaluation</b>Aucune aide, note sur 20</span></label>
+    </div></fieldset>
+    <button id="go" type="submit">Commencer</button>
+    <a href="../">← Retour à l’accueil du site</a>
+  </form>
+</dialog>
+
+<dialog id="erreur" aria-labelledby="erreur-titre">
+  <h2 id="erreur-titre"></h2><p id="erreur-texte"></p>
+  <div class="deux"><button id="erreur-annuler" type="button">↶ Annuler ce geste</button><button id="erreur-continuer" type="button">Continuer</button></div>
+</dialog>
+
+<dialog id="carnet" aria-labelledby="carnet-titre">
+  <h2 id="carnet-titre">Ton carnet</h2>
+  <form id="calcul">
+    <p>Calcule avec tes mesures, compresseur en marche :</p>
+    <label>Surchauffe <input id="calc-sh" inputmode="decimal" autocomplete="off"> K</label>
+    <label>Sous-refroidissement <input id="calc-sr" inputmode="decimal" autocomplete="off"> K</label>
+    <button type="submit">Enregistrer</button><p id="calcul-info" role="status"></p>
+  </form>
+  <h3>Mesures notées</h3><ul id="releves"></ul>
+  <details><summary>Réglette R134a : température et pression au manomètre</summary><div id="reglette"></div></details>
+  <button id="fermer-carnet" class="simple" type="button">Fermer</button>
+</dialog>
+<dialog id="bilan" aria-labelledby="bilan-titre"></dialog>
+
+<script src="elec.js"></script>
+<script src="froid.js"></script>
+<script src="pannes.js"></script>
+<script src="moteur.js"></script>
+<script src="../simulateur-manometres/scene.js"></script>
+<script src="scene.js"></script>
+<script src="schemas.js"></script>
+<script src="../simulateur-manometres/sons.js"></script>
+<script src="app.js"></script>
+<script data-goatcounter="https://atelier-froid.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

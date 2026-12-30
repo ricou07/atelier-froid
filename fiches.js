@@ -7,7 +7,8 @@ const SITE = {
     {"id": "cuivre", "nom": "Façonnage cuivre", "texte": "Couper, cintrer, évaser, piquer et braser le tube cuivre."},
     {"id": "frigo", "nom": "Les systèmes frigorifiques", "texte": "Manifold, tirage au vide, charge, mise en service et dépannage."},
     {"id": "elec", "nom": "Électricité industrielle", "texte": "Schémas, câblage, appareillage et mesures sur les installations."},
-    {"id": "simulateur", "partie": "simulation", "nom": "Simulateur d’interventions sur les systèmes frigorifiques", "texte": "À toi de jouer : chaque intervention se fait guidée ou notée sur 20."}
+    {"id": "interventions", "partie": "simulation", "nom": "Interventions sur les systèmes frigorifiques", "texte": "Poser et déposer les manos, mettre en service, récupérer le fluide : en mode guidé ou noté sur 20."},
+    {"id": "depannage", "partie": "simulation", "nom": "Dépannage frigorifique et électrique", "texte": "Mesurer, chercher et réparer la panne, sur l’installation et dans l’armoire électrique : en mode guidé ou noté sur 20."}
   ],
   "fiches": [
     {
@@ -138,7 +139,7 @@ const SITE = {
     },
     {
       "id": "simulateur-manometres",
-      "theme": "simulateur",
+      "theme": "interventions",
       "type": "simulateur",
       "titre": "Simulateur : poser et déposer les manos",
       "resume": "À toi de jouer : branche puis débranche le manifold d’un climatiseur, guidé ou noté sur 20.",
@@ -166,7 +167,7 @@ const SITE = {
     },
     {
       "id": "simulateur-rotalock",
-      "theme": "simulateur",
+      "theme": "interventions",
       "type": "simulateur",
       "titre": "Simulateur : les manos sur vannes Rotalock",
       "resume": "À toi de jouer : branche puis débranche le manifold d’une installation industrielle, guidé ou noté sur 20.",
@@ -185,7 +186,7 @@ const SITE = {
     },
     {
       "id": "simulateur-mise-en-service",
-      "theme": "simulateur",
+      "theme": "interventions",
       "type": "simulateur",
       "titre": "Simulateur : mettre en service un climatiseur",
       "resume": "À toi de jouer : azote, tirage au vide, libération du fluide, contrôles et documents, guidé ou noté sur 20.",
@@ -204,7 +205,7 @@ const SITE = {
     },
     {
       "id": "simulateur-recuperation-clim",
-      "theme": "simulateur",
+      "theme": "interventions",
       "type": "simulateur",
       "titre": "Simulateur : récupérer le fluide d’un climatiseur",
       "resume": "À toi de jouer : bouteille, tirage au vide, station, purge et pesée du R32, guidé ou noté sur 20.",
@@ -223,13 +224,23 @@ const SITE = {
     },
     {
       "id": "simulateur-recuperation-rotalock",
-      "theme": "simulateur",
+      "theme": "interventions",
       "type": "simulateur",
       "titre": "Simulateur : récupérer le fluide d’une chambre froide",
       "resume": "À toi de jouer : tiges Rotalock, station de récupération, purge et pesée du R134a, guidé ou noté sur 20.",
       "etapes": 8,
       "vignette": "assets/vignettes/simulateur-recuperation-rotalock.png",
       "mots": "simulateur récupérer simulateur récupération entraînement exercice évaluation note jeu fluide frigorigène chambre froide froid commercial rotalock rotalok tige clé à cliquet bouteille de stockage compresseur station de récupération groupe de transfert Value VRR12L R134a balance tare tirage au vide pompe à vide INPUT OUTPUT START purge filtre coup de liquide volants BP HP Cerfa 15497 fiche de suivi"
+    },
+    {
+      "id": "simulateur-depannage",
+      "theme": "depannage",
+      "type": "simulateur",
+      "titre": "Simulateur : dépanner une chambre froide",
+      "resume": "À toi de jouer : 24 pannes à trouver sur l’installation et dans l’armoire, avec tous les appareils de mesure.",
+      "etapes": 5,
+      "vignette": "assets/vignettes/simulateur-depannage.png",
+      "mots": "simulateur dépannage dépanner panne diagnostic recherche de panne entraînement exercice évaluation note jeu chambre froide positive R134a pump down armoire électrique bornier schéma puissance commande mesure pression température tension intensité puissance active réactive apparente P Q S cos phi wattmètre pince ampèremétrique multimètre ohmmètre voltmètre thermomètre manomètre surchauffe sous-refroidissement électrovanne EV1 contacteur KM1 relais thermique F1 pressostat HP BP thermostat compresseur ventilateur condenseur évaporateur détendeur filtre déshydrateur voyant fuite consignation VAT"
     },
     {
       "id": "contacteur",
