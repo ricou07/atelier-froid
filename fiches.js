@@ -232,15 +232,6 @@ const SITE = {
       "mots": "charge charger en fluide frigorigène R134a chambre froide froid commercial vanne Rotalock tige mi-course azote 10 bar chiffon étanchéité fuite tirage au vide vacuomètre mbar pompe à vide balance tare pesée masse avant après petites touches bouteille vanne liquide vanne vapeur voyant liquide bulles pastille humidité filtre déshydrateur ligne liquide flexible jaune volant BP HP compresseur coup de liquide surchauffe sous-refroidissement manque de fluide excès de fluide pump down fiche de suivi installation fluide Cerfa 15497"
     },
     {
-      "id": "charge-clim",
-      "theme": "frigo",
-      "titre": "Charger en fluide un climatiseur (split R32)",
-      "resume": "Contrôler l’azote, tirer au vide, charger en liquide par petites touches côté BP, débrancher en pump down et repeser la bouteille.",
-      "etapes": 10,
-      "vignette": "assets/vignettes/charge-clim.png",
-      "mots": "charge charger en fluide frigorigène R32 climatiseur climatisation split unité extérieure plaque azote 10 bar chiffon étanchéité fuite tirage au vide vacuomètre mbar pompe à vide balance tare pesée masse avant après petites touches bouteille vanne liquide vanne gaz prise de pression Schrader connecteur rapide robinet flexible jaune volant BP HP compresseur coup de liquide surchauffe soufflage intensité manque de fluide excès de fluide pump down clé 6 pans inflammable A2L fiche de suivi installation fluide Cerfa 15497"
-    },
-    {
       "id": "simulateur-recuperation-rotalock",
       "theme": "interventions",
       "type": "simulateur",
