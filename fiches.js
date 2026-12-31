@@ -84,6 +84,15 @@ const SITE = {
       "mots": "cintreuse d'établi virax 2502 cintrer cintrage 90° étau parallèle bossages mors forme glissière gorge coulisseau rouleaux vis d'avance pivot levier plat crochet pommeau zéro trait recuit équerre retour élastique"
     },
     {
+      "id": "baionnette",
+      "theme": "cuivre",
+      "titre": "La baïonnette",
+      "resume": "Décaler un tube Ø12 à la cintreuse d’établi : deux cintrages à 45° et un demi-tour.",
+      "etapes": 7,
+      "vignette": "assets/vignettes/baionnette.png",
+      "mots": "baïonnette baionnette déport décalage décaler dévoiement cintrage 45° cintreuse d'établi cintrer tube cuivre 12 demi-tour 180° écart entre les traits 1,4 traçage T1 T2 zéro crochet pommeau vis d'avance levier recuit ébavurer retour élastique parallèle vrillé"
+    },
+    {
       "id": "chapeau-gendarme",
       "theme": "cuivre",
       "titre": "Le chapeau de gendarme",
