@@ -47,11 +47,11 @@ function creerInstallation(svg) {
   ${piece('condenseur', [456, 950, 240, 290], `<rect x="462" y="956" width="228" height="278" rx="8" fill="#3b4a5b" stroke="#94a3b8" stroke-width="3"/>${Array.from({ length: 18 }, (_, i) => `<path d="M${473 + i * 12.2} 964V1226" stroke="#c9d5e0" stroke-width="3"/>`).join('')}<path d="M462 1000H676V1040H476V1165H676V1205H690" fill="none" stroke="#d67a3a" stroke-width="10" stroke-linejoin="round"/><g data-sale opacity="0"><rect x="464" y="958" width="224" height="274" rx="8" fill="#5b4a35" opacity=".78"/>${Array.from({ length: 22 }, (_, i) => `<ellipse cx="${476 + (i * 47) % 200}" cy="${970 + (i * 83) % 250}" rx="${14 + i % 3 * 7}" ry="9" fill="#8a7657"/>`).join('')}</g>`)}
   ${piece('M3', [496, 1020, 160, 160], helice('M3', 576, 1100, 70))}${T(576, 1262, 'Condenseur · M3', 21)}
   <!-- bouteille -->
-  ${piece('fluide', [806, 1076, 134, 246], `<rect x="812" y="1082" width="122" height="234" rx="42" fill="url(#i-acierH)" stroke="#475569" stroke-width="3"/><path d="M870 1090V1290" stroke="#475569" stroke-width="5" stroke-dasharray="8 7"/>${T(873, 1190, 'R134a', 27, '#0f172a')}${T(873, 1222, '2,5 kg', 20, '#334155')}`)}${T(873, 1350, 'Bouteille liquide', 21)}
+  ${piece('fluide', [806, 1076, 134, 246], `<rect x="812" y="1082" width="122" height="234" rx="42" fill="url(#i-acierH)" stroke="#475569" stroke-width="3"/><path d="M870 1090V1290" stroke="#475569" stroke-width="5" stroke-dasharray="8 7"/>${T(873, 1190, '', 27, '#0f172a', 'data-fluide')}${T(873, 1222, '2,5 kg', 20, '#334155')}`)}${T(873, 1350, 'Bouteille liquide', 21)}
   ${vanne('BP', 240, 905, 1)}${vanne('HP', 870, 1040, -1)}
   <!-- manifold -->
   <g data-manifold><path data-flex="BP" d="M425 760C425 860 330 905 296 905" fill="none" stroke="#2563eb" stroke-width="20" stroke-linecap="round"/><path data-flex="HP" d="M640 690C800 690 760 1000 814 1038" fill="none" stroke="#dc2626" stroke-width="20" stroke-linecap="round"/>
-    <rect x="330" y="596" width="350" height="180" rx="22" fill="#111c2b" stroke="#94a3b8" stroke-width="4"/>${[['BP', 418, GAZ_BP], ['HP', 592, GAZ_HP]].map(([c, x, k]) => `<circle cx="${x}" cy="686" r="76" fill="#060d1c" stroke="${k}" stroke-width="7"/>${T(x, 650, c, 22, k)}<text data-valeur="${c}" x="${x}" y="702" text-anchor="middle" font-size="42" font-weight="800" fill="#fff"></text>${T(x, 734, 'bar', 19, '#cbd5e1')}`).join('')}</g>
+    <rect x="330" y="596" width="350" height="180" rx="22" fill="#111c2b" stroke="#94a3b8" stroke-width="4"/>${[['BP', 418, GAZ_BP], ['HP', 592, GAZ_HP]].map(([c, x, k]) => `<circle cx="${x}" cy="686" r="76" fill="#060d1c" stroke="${k}" stroke-width="7"/>${T(x, 640, c, 21, k)}<text data-valeur="${c}" x="${x}" y="682" text-anchor="middle" font-size="42" font-weight="800" fill="#fff"></text>${T(x, 704, 'bar', 18, '#cbd5e1')}<path d="M${x - 48} 711H${x + 48}" stroke="${k}" stroke-opacity=".5" stroke-width="2"/>${T(x, 740, '', 25, '#fde68a', `data-temp="${c}"`)}`).join('')}</g>
   <!-- points de température -->
   <g data-points>${Object.entries(POINTS).map(([n, [x, y]]) => `<g class="point" data-point="${n}" transform="translate(${x} ${y})"><circle class="cible" r="40" fill="#fff" fill-opacity="0"/><circle class="rond" r="25" fill="${n[0] === 'A' ? '#0369a1' : '#7c2d92'}" stroke="#fff" stroke-width="4"/><text y="1" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="800" fill="#fff">${n}</text></g>`).join('')}</g>`;
   const q = s => svg.querySelector(s), op = (s, v) => q(s).setAttribute('opacity', Math.max(0, Math.min(1, v)).toFixed(2)), mot = (n, s) => { if (n.textContent !== s) n.textContent = s; };
@@ -65,8 +65,9 @@ function creerInstallation(svg) {
     q('[data-bulles]').style.display = m.compresseur && m.ev && e.f.q.bulles ? '' : 'none';
     const allume = Elec.tension(e.r, 'X9:b', 'X11:b') > 100;
     mot(q('[data-affiche]'), allume ? e.f.tch.toFixed(1).replace('.', ',').replace('-', '−') : ''); q('[data-froid]').setAttribute('fill', allume && e.B3 ? '#22d3ee' : '#334155');
-    q('[data-manifold]').style.display = e.manos.BP || e.manos.HP || ctx.outil === 'P' ? '' : 'none';
-    for (const c of ['BP', 'HP']) { q(`[data-flex=${c}]`).style.display = e.manos[c] ? '' : 'none'; mot(q(`[data-valeur=${c}]`), e.manos[c] ? ctx.lecture[c] : '0,0'); }
+    mot(q('[data-fluide]'), e.fluide); const visses = Moteur.visses(e);
+    q('[data-manifold]').style.display = visses || e.proc || ctx.outil === 'P' ? '' : 'none';
+    for (const c of ['BP', 'HP']) { q(`[data-flex=${c}]`).style.display = visses ? '' : 'none'; mot(q(`[data-valeur=${c}]`), ctx.lecture[c]); mot(q(`[data-temp=${c}]`), ctx.degres[c] + ' °C'); }
     q('[data-points]').style.display = ctx.outil === 'T' ? '' : 'none';
     svg.querySelectorAll('.point').forEach(p => p.classList.toggle('choisi', p.dataset.point === ctx.point));
   };

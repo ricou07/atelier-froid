@@ -1,4 +1,7 @@
-// Modèle frigorifique : chambre froide positive au R134a, régulée par pump down.
+// Modèle frigorifique : chambre froide positive régulée par pump down.
+// Le cycle est calculé au R134a ; pour un autre fluide, mêmes températures, et chaque pression est traduite avec ses tables (fluides.js).
+// BP lue sur la courbe de rosée, HP sur la courbe de bulle : surchauffe et sous-refroidissement restent justes avec un mélange.
+if (typeof require !== 'undefined') globalThis.TABLES_FLUIDES = require('./fluides.js');
 // Les pressions, débits et températures se calculent les uns à partir des autres. Pressions absolues en bar, masses en g.
 const Froid = (() => {
 // R134a saturé : température, pression absolue, masse volumique du gaz
@@ -8,12 +11,22 @@ const entre = (x, c, y) => { let i = 1; while (i < LN.length - 1 && LN[i][c] < x
 const psat = t => Math.exp(entre(t, 0, 1)), tsat = p => entre(Math.log(Math.max(.2, p)), 1, 0), rho = t => Math.exp(entre(t, 0, 2));
 const borne = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
+// refoulement : échauffement du gaz par rapport au R134a (compression à -8 / +40 °C, rendement 0,7)
+const FLUIDES = {
+  R134a: { nom: 'R134a', refoulement: 1 }, R513A: { nom: 'R513A', refoulement: .89 }, R448A: { nom: 'R448A', refoulement: 1.21, melange: true },
+  R449A: { nom: 'R449A', refoulement: 1.19, melange: true }, R404A: { nom: 'R404A', refoulement: .94 },
+};
+for (const k in FLUIDES) for (const c of ['bulle', 'rosee']) FLUIDES[k][c] = TABLES_FLUIDES[k][c].map(Math.log);
+/** Pression absolue d'un fluide à t °C, puis température à la pression p. courbe : 'bulle' | 'rosee'. */
+const pression = (fl, courbe, t) => { const l = FLUIDES[fl][courbe], x = (t + 60) / 5, i = borne(Math.floor(x), 0, l.length - 2); return Math.exp(l[i] + (x - i) * (l[i + 1] - l[i])); };
+const temperature = (fl, courbe, p) => { const l = FLUIDES[fl][courbe], y = Math.log(Math.max(.05, p)); let i = 0; while (i < l.length - 2 && l[i + 1] < y) i++; return -60 + 5 * (i + (y - l[i]) / (l[i + 1] - l[i])); };
+
 const TA = 25, ATM = 1.013;
 const CHARGE = 2500, FIXE = 600, EVAP = 350, BOUTEILLE = 2300;     // g : charge, tuyauteries et condenseur, évaporateur plein, bouteille pleine
 
 /** Défauts possibles : charge (×), encrasse 0-1, filtre 0-1, detendeur 'ferme'|'bulbe', givre 0-1, clapets, incond (bar). */
-function etat(tch = 12, d = {}) {
-  return { tch, bp: psat(tch - 2), hp: psat(TA) + (d.incond || 0), me: 60, givre: d.givre || 0, sh: 8, ouv: .4, ouvEV: 0, temps: null, pel: 600,
+function etat(tch = 12, d = {}, fl = 'R134a') {
+  return { fl, tch, bp: psat(tch - 2), hp: psat(TA) + (d.incond || 0), me: 60, givre: d.givre || 0, sh: 8, ouv: .4, ouvEV: 0, temps: null, pel: 600,
     q: { m: 0, det: 0, evap: 0, qe: 0, qc: 0, sh: 0, sr: 0, bulles: false, tk: TA, to: tch, t2: TA, tliq: TA, tfiltre: TA, noye: 0 } };
 }
 
@@ -51,13 +64,14 @@ function avancer(f, c, d, dt) {
   f.bp = borne(f.bp + (evap + noye + retour - m) * .045 * dt, .25, 12);
   f.hp = borne(f.hp + (m - retour - cond) * .07 * dt, .5, 30);
   f.sh += (sh - f.sh) * Math.min(1, dt / 5);
-  f.tch += (24 * (TA - f.tch) + (c.ve ? 45 : 0) - qe) / 60000 * dt;
+  if (f.stable && c.compresseur && c.ev && c.ve) f.tch += (4.9 - f.tch) * dt / 120;          // fonctionnement normal : chambre chargée, régime établi
+  else f.tch += (24 * (TA - f.tch) + (c.ve ? 45 : 0) - qe) / 60000 * dt;
   const g = !c.ve && c.compresseur && to < -2 ? .003 : !d.givre && (c.ve || to > 1) ? -.002 : 0; f.givre = borne(f.givre + g * dt, 0, .92);
   // ---- grandeurs utiles ailleurs
   const srCible = c.compresseur ? dispo < 1 ? 4.5 * dispo * dispo : 4.5 + 9 * plein : 0;
   q.sr += (Math.min(srCible, Math.max(0, tk - TA - 1)) - q.sr) * Math.min(1, dt / 6);
   f.pel = m * w / .55 + 95;
-  Object.assign(q, { m, det, evap, qe, qc, sh, tk, to, tliq, tfiltre, noye, bulles: c.compresseur && f.ouvEV > .5 && (dispo < .97 || detente), t2: tasp + w / .55 / .95 });
+  Object.assign(q, { m, det, evap, qe, qc, sh, tk, to, tliq, tfiltre, noye, bulles: c.compresseur && f.ouvEV > .5 && (dispo < .97 || detente), t2: tasp + w / .55 / .95 * FLUIDES[f.fl].refoulement });
   thermometres(f, c, dt);
 }
 
@@ -66,12 +80,18 @@ const POINTS = {
   T1: 'Sortie évaporateur, au bulbe', T2: 'Aspiration compresseur', T3: 'Refoulement compresseur', T4: 'Entrée condenseur', T5: 'Sortie condenseur', T6: 'Départ bouteille liquide',
   T7: 'Sortie filtre déshydrateur', T8: 'Entrée détendeur', T9: 'Entrée évaporateur', A1: 'Air de la chambre (reprise évaporateur)', A2: 'Air soufflé par l’évaporateur', A3: 'Air du local (entrée condenseur)', A4: 'Air sortie condenseur',
 };
+const glissement = f => { const p = pression(f.fl, 'rosee', f.q.to); return f.q.to - temperature(f.fl, 'bulle', p); };
+/** Pressions absolues dans le circuit, pour le fluide choisi. */
+function pressions(f, d) {
+  const air = (d && d.incond) || 0;
+  return { BP: pression(f.fl, 'rosee', tsat(f.bp)), HP: pression(f.fl, 'bulle', tsat(f.hp - air)) + air * pression(f.fl, 'bulle', 40) / psat(40) };
+}
 function cibles(f, c, d) {
   const q = f.q, marche = c.compresseur && q.m > .3, coule = f.ouvEV > .5 && q.det > .2;
   const t1 = q.to + q.sh, soufflage = c.ve ? f.tch - Math.max(0, q.qe) / 210 : f.tch - 1;
   return {
     T1: marche ? t1 : f.tch, T2: marche ? t1 + 4 : TA - 3, T3: marche ? q.t2 : TA + 2, T4: marche ? q.t2 - 6 : TA + 1,
-    T5: marche ? q.tliq : TA, T6: marche ? q.tliq - .3 : TA, T7: coule ? q.tfiltre - .4 : TA, T8: coule ? q.tfiltre - .8 : TA, T9: coule ? q.to + .6 : marche ? q.to + q.sh : f.tch,
+    T5: marche ? q.tliq : TA, T6: marche ? q.tliq - .3 : TA, T7: coule ? q.tfiltre - .4 : TA, T8: coule ? q.tfiltre - .8 : TA, T9: coule ? q.to + .6 - .7 * glissement(f) : marche ? q.to + q.sh : f.tch,
     A1: f.tch, A2: soufflage, A3: TA, A4: TA + Math.max(0, q.qc) / (c.vc ? 170 * (1 - .6 * ((d && d.encrasse) || 0)) : 60),
   };
 }
@@ -80,6 +100,6 @@ function thermometres(f, c, dt) {
   for (const k in v) f.temps[k] += (v[k] - f.temps[k]) * Math.min(1, dt / (k[0] === 'A' ? 4 : 9));
 }
 const rel = p => p - ATM;
-return { etat, avancer, psat, tsat, rel, POINTS, TA, ATM };
+return { etat, avancer, psat, tsat, FLUIDES, pression, temperature, pressions, rel, POINTS, TA, ATM };
 })();
 if (typeof module !== 'undefined') module.exports = Froid;

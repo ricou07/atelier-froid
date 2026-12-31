@@ -13,8 +13,12 @@ const entre = (x, a, b, nom) => assert.ok(x >= a && x <= b, `${nom} = ${x}, atte
 const equiper = e => { M.agir(e, { type: 'epi', quoi: 'froid' }); M.agir(e, { type: 'epi', quoi: 'elec' }); };
 const consigner = e => { if (e.Q1) fais(e, 'Q1', 'basculer'); fais(e, 'Q1', 'cadenas'); fais(e, 'Q1', 'vat'); };
 const mesure = (e, outil, ...bornes) => M.agir(e, { type: 'mesure', outil, bornes });
-const neuf = (p, mode = 'evaluation') => { const e = M.nouvelEtat(p, mode); equiper(e); return e; };
-const rearme = e => { for (const p of ['F1', 'B1']) if (e[p]) { jusqua(e, () => p === 'F1' ? e.chaleur < .7 : M.bar(e, 'HP') < 11); fais(e, p, 'rearmer'); } };
+const neuf = (p, mode = 'evaluation', fluide = 'R134a') => { const e = M.nouvelEtat(p, mode, fluide); equiper(e); return e; };
+const etape = (e, id) => { const r = M.agir(e, { type: 'etape', id }); assert.ok(r.ok, `${id} : ${r.raison}`); jusqua(e, () => !e.proc || !e.proc.cours, 30); };
+/** Joue la procédure en cours, dans l'ordre, jusqu'à l'étape voulue (comprise) ou jusqu'au bout. */
+const derouler = (e, fin) => { const vus = []; while (e.proc) { const id = Procedures.suivante(e).id; etape(e, id); vus.push(id); if (id === fin) break; } return vus; };
+const mano = e => M.agir(e, { type: 'mano' });
+const rearme = e => { for (const p of ['F1', 'B1']) if (e[p]) { jusqua(e, () => p === 'F1' ? e.chaleur < .7 : M.bar(e, 'HP') < e.R.hpSecu * .7); fais(e, p, 'rearmer'); } };
 
 // ---------- fonctionnement normal
 test('régime normal : pressions, surchauffe, sous-refroidissement, puissances', () => {
@@ -27,7 +31,7 @@ test('régime normal : pressions, surchauffe, sous-refroidissement, puissances',
   const total = Elec.courant(e.r, 'F1:6>X4:h'); assert.ok(total < Elec.courant(e.r, 'X4:b>M2:L') + Elec.courant(e.r, 'B2:2>X14:b') + .01);
 });
 test('pump down : thermostat → EV1 → BP → arrêt, puis redémarrage', () => {
-  const e = neuf('aucune');
+  const e = neuf('aucune'); e.f.stable = false;
   jusqua(e, () => !e.B3); assert.equal(M.marche(e).ev, false); assert.ok(M.marche(e).compresseur, 'le compresseur vide l’évaporateur');
   entre(jusqua(e, () => !M.marche(e).compresseur, 120), 2, 60, 'durée du pump down'); entre(M.bar(e, 'BP'), .3, .55, 'BP à l’arrêt');
   let n = 0; for (let t = 0; t < 120; t += .5) { M.avancer(e, .5); if (M.marche(e).compresseur) n++; } assert.equal(n, 0, 'pas de court-cycle');
@@ -88,21 +92,27 @@ test('ohmmètre : bobines, moteurs, contacts', () => {
 });
 
 // ---------- méthode, sécurité et note
-for (const P of Pannes.CAUSES) test(`panne réparable et 20/20 : ${P.id}`, () => {
-  const e = neuf(P.id); assert.ok(mesure(e, 'V', 'X1:h', 'X2:h').ok);
-  if (Object.entries({ geste: 1 }).some(([k]) => M.COMPOSANTS[P.repare[0]].gestes[P.repare[1]][1] !== k)) consigner(e);
-  fais(e, ...P.repare); assert.ok(e.repare); if (e.cadenas) fais(e, 'Q1', 'cadenas'); if (!e.Q1) fais(e, 'Q1', 'basculer'); rearme(e);
-  jusqua(e, () => e.controle >= M.CONTROLE, 4000); assert.ok(!e.F1 && !e.B1); M.terminer(e); assert.deepEqual(codes(e), []); assert.equal(M.note(e), 20);
+const type = (ou, quoi) => M.COMPOSANTS[ou].gestes[quoi][1];
+for (const P of Pannes.CAUSES) test(`panne réparable et 20/20, cinq fluides : ${P.id}`, () => {
+  for (const fl in Froid.FLUIDES) {
+    const e = neuf(P.id, 'evaluation', fl); assert.ok(mesure(e, 'V', 'X1:h', 'X2:h').ok);
+    if (type(...P.repare) !== 'geste') consigner(e);
+    fais(e, ...P.repare); if (type(...P.repare) === 'fluide') { assert.ok(e.proc && !e.repare); derouler(e, 'c-marche'); rearme(e); derouler(e); }
+    assert.ok(e.repare, fl); if (e.cadenas) fais(e, 'Q1', 'cadenas'); if (!e.Q1) fais(e, 'Q1', 'basculer'); rearme(e);
+    jusqua(e, () => e.controle >= M.CONTROLE, 4000); assert.ok(!e.F1 && !e.B1);
+    if (e.manos.BP) { assert.ok(mano(e).ok); derouler(e); }
+    M.terminer(e); assert.deepEqual(codes(e), [], fl); assert.equal(M.note(e), 20);
+  }
 });
 test('intervenir sans consigner est refusé et coûte cher', () => { const e = neuf('M3'); mesure(e, 'V', 'X4:h', 'X3:h'); assert.equal(g(e, 'M3', 'remplacer').ok, false); assert.deepEqual(codes(e), ['sousTension']); assert.ok(!e.repare); });
 test('cadenas sans VAT', () => { const e = neuf('M3'); mesure(e, 'T'); fais(e, 'Q1', 'basculer'); fais(e, 'Q1', 'cadenas'); fais(e, 'M3', 'remplacer'); assert.deepEqual(codes(e), ['sansVat']); });
 test('pièces changées pour rien', () => { const e = neuf('M3'); mesure(e, 'V', 'X4:h', 'X3:h'); consigner(e); for (const c of ['B1', 'B2', 'B3', 'B5', 'M1']) fais(e, c, 'remplacer'); assert.equal(codes(e).filter(c => c === 'inutile').length, 3); M.terminer(e); assert.ok(codes(e).includes('nonRepare')); assert.equal(M.note(e), 0); });
-test('appoint et recharge ne réparent pas une fuite', () => { for (const q of ['appoint', 'recharge']) { const e = neuf('fuite'); mesure(e, 'P'); consigner(e); fais(e, 'fluide', q); assert.deepEqual(codes(e), ['appoint']); assert.equal(e.repare, false); } });
+test('un simple appoint ne répare pas une fuite', () => { const e = neuf('fuite'); mesure(e, 'P'); consigner(e); fais(e, 'fluide', 'appoint'); assert.deepEqual(codes(e), ['appoint']); assert.equal(e.repare, false); });
 test('ohmmètre sous tension', () => { const e = neuf('bobineKM1'); assert.equal(mesure(e, 'ohm', 'KM1:A1', 'KM1:A2').ok, false); assert.deepEqual(codes(e), ['ohmTension']); });
 test('protections oubliées, électricité et froid', () => { const e = M.nouvelEtat('fuite', 'evaluation'); mesure(e, 'V', 'X1:h', 'X2:h'); mesure(e, 'V', 'X4:h', 'X3:h'); M.agir(e, { type: 'mano', cote: 'BP' }); assert.deepEqual(codes(e), ['epiElec', 'epiFroid']); });
 test('réarmement sans mesure', () => { const e = neuf('M3'); fais(e, 'B1', 'rearmer'); assert.deepEqual(codes(e), ['rearme']); });
 test('partir sans contrôler, ou en laissant Q1 ouvert', () => { const e = neuf('M3'); mesure(e, 'V', 'X4:h', 'X3:h'); consigner(e); fais(e, 'M3', 'remplacer'); M.terminer(e); assert.deepEqual(codes(e), ['nonControle']); });
-test('électrovanne bloquée : l’arrêt par pump down suffit comme contrôle', () => { const e = neuf('evOuverte'); mesure(e, 'V', 'EV1:1', 'EV1:2'); consigner(e); fais(e, 'EV1', 'corps'); fais(e, 'Q1', 'cadenas'); fais(e, 'Q1', 'basculer'); assert.ok(jusqua(e, () => e.controle >= M.CONTROLE, 400) < 200); assert.equal(M.marche(e).compresseur, false); });
+test('électrovanne bloquée : l’arrêt par pump down suffit comme contrôle', () => { const e = neuf('evOuverte'); mesure(e, 'V', 'EV1:1', 'EV1:2'); consigner(e); fais(e, 'EV1', 'corps'); derouler(e); assert.ok(jusqua(e, () => e.controle >= M.CONTROLE, 400) < 200); assert.equal(M.marche(e).compresseur, false); });
 test('relais embroché : aucun fil entre KM1 et F1, la phase traverse deux pôles', () => {
   assert.ok(!Elec.FILS.some(f => [f.a, f.b].every(b => /^(KM1|F1):[1-6]$/.test(b)) && f.id !== 'F1:4>KM1:5'));
   const e = neuf('aucune'), i = b => Elec.courant(e.r, b); entre(i('F1:4>KM1:5'), i('F1:6>X4:h') - .01, i('F1:6>X4:h') + .01, 'même courant');
@@ -111,3 +121,86 @@ test('relais embroché : aucun fil entre KM1 et F1, la phase traverse deux pôle
 test('Q2 ne se manœuvre pas en charge', () => { const e = neuf('aucune'); assert.ok(e.KM1); assert.equal(g(e, 'Q2', 'basculer').ok, false); fais(e, 'Q1', 'basculer'); fais(e, 'Q2', 'basculer'); assert.equal(e.Q2, 0); });
 test('cadenas : Q1 ne se referme pas', () => { const e = neuf('aucune'); assert.equal(g(e, 'Q1', 'cadenas').ok, false); consigner(e); assert.equal(g(e, 'Q1', 'basculer').ok, false); });
 test('chaque borne citée par un fil existe dans une fiche', () => { for (const f of Elec.FILS) for (const b of [f.a, f.b]) assert.ok(M.COMPOSANTS[b.split(':')[0]], b); });
+
+// ---------- fluides
+test('R448A : bulle et rosée de la table Honeywell (1 et 5 bar absolus)', () => {
+  for (const [p, b, r] of [[1, -46.2, -40], [5, -6.4, -.6]]) { entre(Froid.temperature('R448A', 'bulle', p), b - .4, b + .4, 'bulle'); entre(Froid.temperature('R448A', 'rosee', p), r - .4, r + .4, 'rosée'); }
+  for (const fl in Froid.FLUIDES) for (const c of ['bulle', 'rosee']) for (let t = -55; t < 62; t += 7) assert.ok(Math.abs(Froid.temperature(fl, c, Froid.pression(fl, c, t)) - t) < .01);
+});
+test('régime normal des cinq fluides : mêmes écarts, pressions propres au fluide, régime stable', () => {
+  const vus = {};
+  for (const fl in Froid.FLUIDES) {
+    const e = neuf('aucune', 'evaluation', fl); vus[fl] = [M.bar(e, 'BP'), M.bar(e, 'HP')];
+    entre(M.surchauffe(e), 4, 8, fl + ' surchauffe'); entre(M.sousRefroidissement(e), 3, 6, fl + ' sous-refroidissement');
+    attends(e, 5); const av = structuredClone(e.ref); attends(e, 1200); assert.ok(M.marche(e).compresseur);
+    for (const k of ['BP', 'HP', 'sh', 'sr']) assert.ok(Math.abs(e.ref[k] - av[k]) < .3, `${fl} ${k} ${av[k]} ${e.ref[k]}`);
+    assert.ok(e.R.bpArret < e.ref.BP && e.R.hpSecu > e.ref.HP && e.R.hpVentArret < e.ref.HP);
+  }
+  assert.ok(vus.R448A[1] > vus.R134a[1] + 6 && vus.R404A[0] > vus.R134a[0] + 1); console.log(vus);
+});
+test('réglages et textes suivent le fluide', () => {
+  const e = neuf('B5', 'guide', 'R448A'); assert.notEqual(e.R.bpMarche, 1.8); assert.ok(!/[{}]/.test(M.texte(e, Pannes.trouver('B5').preuves)));
+  for (const P of [Pannes.SANS, ...Pannes.CAUSES]) for (const t of [P.appel, P.preuves, P.cause, ...P.indices]) assert.ok(!/[{}]|R134a|undefined/.test(M.texte(e, t)), t);
+  for (const k in M.COMPOSANTS) if (M.COMPOSANTS[k].plaque) assert.ok(!/[{}]|R134a|NaN/.test(M.texte(e, M.COMPOSANTS[k].plaque)), k);
+});
+
+// ---------- manos, récupération, charge
+test('pose : le manifold passe au vide avant de lire le circuit', () => {
+  const e = neuf('aucune'); assert.ok(mano(e).ok); derouler(e, 'visser'); assert.equal(M.lecture(e, 'HP'), 0); etape(e, 'pompe'); entre(M.lecture(e, 'BP'), -1.01, -.99, 'vide'); assert.ok(!e.manos.BP);
+  assert.deepEqual(derouler(e), ['piege', 'isoler', 'decoller']); assert.ok(e.manos.BP && e.manos.HP && !e.proc); assert.ok(Math.abs(M.lecture(e, 'HP') - M.bar(e, 'HP')) < 1e-9); assert.deepEqual(codes(e), []);
+});
+test('étape sautée : refusée, expliquée, deux fois au plus dans la note', () => {
+  const e = neuf('aucune'); mano(e); for (let i = 0; i < 4; i++) { const r = M.agir(e, { type: 'etape', id: 'decoller' }); assert.equal(r.ok, false); assert.match(r.raison, /Trop tôt/); }
+  assert.deepEqual(codes(e), ['ordrePose', 'ordrePose']); assert.equal(M.agir(e, { type: 'abandon' }).ok, true); assert.equal(e.proc, null);
+  mano(e); etape(e, 'fermer'); assert.equal(M.agir(e, { type: 'abandon' }).ok, false);
+});
+test('dépose : pump down jusqu’à 0,1 bar, puis l’installation repart', () => {
+  for (const fl in Froid.FLUIDES) {
+    const e = neuf('aucune', 'evaluation', fl); mano(e); derouler(e); mano(e); derouler(e, 'siege'); entre(M.lecture(e, 'BP'), e.R.bpArret - .01, e.R.bpArret + .01, 'coupure'); assert.equal(e.KM1, false);
+    assert.equal(g(e, 'Q1', 'basculer').ok, false, 'on ne coupe pas au milieu'); derouler(e, 'arriereBP'); entre(M.lecture(e, 'HP'), .09, .11, 'fin'); entre(M.bar(e, 'BP'), .05, .15, 'BP');
+    derouler(e); assert.ok(!e.manos.BP && !e.proc && !e.force); jusqua(e, () => M.marche(e).compresseur, 200); assert.deepEqual(codes(e), []);
+  }
+});
+test('dépose refusée quand le compresseur ne peut pas vider la BP', () => { for (const p of ['M2coupe', 'M2bloque', 'clapets']) { const e = neuf(p); mano(e); derouler(e); assert.equal(mano(e).ok, false, p); assert.equal(e.proc, null); } });
+test('forcer le contacteur demande les protections électriques', () => { const e = neuf('aucune'); mano(e); derouler(e); M.agir(e, { type: 'epi', quoi: 'elec' }); mano(e); derouler(e); assert.deepEqual(codes(e), ['epiElec']); });
+test('masses : la récupération montre le manque ou l’excès de fluide', () => {
+  for (const [p, a, b] of [['fuite', .65, .75], ['filtre', 2.4, 2.5], ['surcharge', 3.7, 3.9]]) { const e = neuf(p); mesure(e, 'P'); consigner(e); fais(e, 'filtre', 'remplacer'); derouler(e, 'r-repesee'); entre(e.proc.masse, a, b, p); assert.equal(/il y a une fuite/.test(e.proc.message), p === 'fuite'); }
+});
+test('mauvaise pièce changée sur une fuite : l’azote la révèle', () => {
+  const e = neuf('fuite'); mesure(e, 'P'); consigner(e); fais(e, 'filtre', 'remplacer'); derouler(e, 'v-lire'); entre(M.lecture(e, 'BP'), 6.9, 7.1, 'azote'); assert.equal(Procedures.suivante(e).id, 'v-fuite');
+  derouler(e); assert.ok(e.repare); assert.deepEqual(codes(e), ['inutile']);
+});
+test('charge arrêtée par une panne électrique, réparée, puis reprise', () => {
+  const e = neuf('bobineKM1'); mesure(e, 'P'); consigner(e); fais(e, 'filtre', 'remplacer'); derouler(e, 'c-marche'); assert.equal(M.agir(e, { type: 'etape', id: 'c-touches' }).ok, false); assert.equal(e.apport, .7);
+  consigner(e); fais(e, 'KM1', 'remplacer'); fais(e, 'Q1', 'cadenas'); fais(e, 'Q1', 'basculer'); derouler(e); assert.ok(e.repare && !e.proc && e.apport === 1); assert.deepEqual(codes(e), ['inutile']);
+});
+test('charge arrêtée par le compresseur : nouvelle récupération possible', () => {
+  const e = neuf('M2coupe'); mesure(e, 'P'); consigner(e); fais(e, 'filtre', 'remplacer'); assert.equal(g(e, 'M2', 'remplacer').ok, false); derouler(e, 'c-marche'); assert.equal(M.agir(e, { type: 'etape', id: 'c-touches' }).ok, false);
+  consigner(e); fais(e, 'M2', 'remplacer'); entre(e.proc.masse, 1.6, 1.8, 'masse'); derouler(e); assert.ok(e.repare); assert.equal(e.apport, 1);
+});
+test('partir trop tôt : circuit en plan, manos oubliés', () => {
+  let e = neuf('filtre'); mesure(e, 'P'); consigner(e); fais(e, 'filtre', 'remplacer'); derouler(e, 'piece'); M.terminer(e); assert.ok(M.retenues(e).some(x => x.code === 'circuit'));
+  e = neuf('aucune', 'guide'); mano(e); derouler(e); M.terminer(e); assert.deepEqual(codes(e), ['manosRestes']);
+});
+test('fonctionnement normal : calculs notés en évaluation, guidage jusqu’au bout', () => {
+  let e = neuf('aucune', 'evaluation', 'R448A'); M.terminer(e); assert.deepEqual(codes(e), ['calculSh', 'calculSr']);
+  e = neuf('aucune', 'evaluation', 'R448A'); mano(e); derouler(e); M.agir(e, { type: 'calcul', sh: M.surchauffe(e), sr: M.sousRefroidissement(e) + 1 }); mano(e); derouler(e); M.terminer(e); assert.equal(M.note(e), 20); assert.ok(e.ref && e.ref.rosee > e.ref.bulle + 3);
+  e = neuf('aucune', 'guide'); assert.equal(M.etape(e).n, 1); mano(e); assert.match(M.etape(e).texte, /étape 1 sur 7/); derouler(e); assert.equal(M.etape(e).n, 2); M.agir(e, { type: 'calcul', sh: M.surchauffe(e), sr: M.sousRefroidissement(e) }); assert.equal(M.etape(e).n, 3); mano(e); derouler(e); assert.ok(M.etape(e).fini);
+});
+test('évaluation : étapes mélangées, une phase à la fois ; aucun texte vide', () => {
+  const e = neuf('filtre'); mesure(e, 'P'); consigner(e); fais(e, 'filtre', 'remplacer'); assert.ok(M.choix(e).every(s => s.phase === 'Récupération'));
+  while (e.proc) { for (const s of M.choix(e)) assert.ok(Procedures.val(s.bouton, e).length > 8 && s.pourquoi, s.id); etape(e, Procedures.suivante(e).id); }
+});
+test('charge par petites touches : des bulles au voyant, puis plus de bulles', () => {
+  for (const fl in Froid.FLUIDES) {
+    const e = neuf('filtre', 'evaluation', fl); mesure(e, 'P'); consigner(e); fais(e, 'filtre', 'remplacer'); derouler(e, 'c-marche'); jusqua(e, () => M.marche(e).compresseur, 200); attends(e, 20); assert.ok(e.f.q.bulles, fl + ' avant');
+    derouler(e); attends(e, 30); assert.equal(e.f.q.bulles, false, fl + ' après'); assert.ok(M.marche(e).compresseur);
+  }
+});
+test('le manifold donne la pression et la température, sauf sans fluide dans les flexibles', () => {
+  for (const fl in Froid.FLUIDES) {
+    const e = neuf('aucune', 'evaluation', fl); mano(e); derouler(e, 'pompe'); assert.equal(M.temperatureLue(e, 'BP'), null, 'vide'); derouler(e);
+    assert.ok(Math.abs(e.f.temps.T1 - M.temperatureLue(e, 'BP') - M.surchauffe(e)) < 1e-6); assert.ok(Math.abs(M.temperatureLue(e, 'HP') - e.f.temps.T5 - M.sousRefroidissement(e)) < 1e-6);
+  }
+  const e = neuf('filtre'); mesure(e, 'P'); consigner(e); fais(e, 'filtre', 'remplacer'); derouler(e, 'v-azote'); assert.equal(M.temperatureLue(e, 'HP'), null, 'azote'); derouler(e, 'c-hp'); entre(M.temperatureLue(e, 'HP'), 24, 26, 'charge HP'); derouler(e); assert.ok(M.temperatureLue(e, 'BP') < 5);
+});

@@ -58,13 +58,14 @@ Même adresse que la version téléphone, elle s'active toute seule sur un écra
 
 ## Simulateur de dépannage
 
-`simulateur-depannage/` : chambre froide positive au R134a en pump down, avec son armoire électrique et 24 pannes.
+`simulateur-depannage/` : chambre froide positive en pump down, avec son armoire électrique, 24 pannes et un fonctionnement normal. Cinq fluides au choix : R134a, R513A, R448A, R449A, R404A.
 
 - `elec.js` : tous les fils, contacts et récepteurs, calculés en 50 Hz (tension, intensité, P, Q, S, ohms). Le câblage est la liste `FILS` en haut du fichier.
-- `froid.js` : cycle frigorifique (pressions, débits, températures).
+- `froid.js` : cycle frigorifique (pressions, débits, températures). `fluides.js` : pressions de bulle et de rosée, écrites par `py -3.14 sources/simulateur-depannage/fluides.py` (CoolProp). BP lue sur la rosée, HP sur la bulle.
+- `procedures.js` : étapes de la pose et de la dépose des manos, de la récupération et de la charge en accéléré, avec leurs textes. Toute pièce du circuit changée passe par là.
 - `pannes.js` : les 24 pannes, avec l’appel du client, les indices et la réparation. C’est aussi le corrigé du professeur.
-- `moteur.js` : barème, réglages des pressostats et du thermostat, règles de sécurité.
+- `moteur.js` : barème, réglages des pressostats (donnés au R134a, convertis pour les autres fluides) et du thermostat, règles de sécurité, déroulement des étapes.
 - `scene.js`, `schemas.js` : dessins. Façades d’après les appareils du professeur : Vario (Q1), LS1D32 (Q2), STI (F2), LC1D09 (KM1) et LRD10 embroché dessous (F1). Câblage : phase en noir, neutre en bleu, commande en rouge ; tout monte et descend par la goulotte centrale, et les fils de 14 et A2 de KM1 passent sous le cache de F1. `app.js` : appareils, fiches, carnet, bilan.
 - Il reprend `style.css`, `sons.js` et les dégradés de `scene.js` dans `simulateur-manometres/`.
-- Tests : `node --test sources/simulateur-depannage/moteur.test.js`. `robot.js` (même dossier) répare les 24 pannes dans le navigateur.
-- Lien direct : `simulateur-depannage/?panne=7&mode=evaluation` (`1` à `24`, `hasard`, `frigo`, `elec` ou `aucune`).
+- Tests : `node --test sources/simulateur-depannage/moteur.test.js`. `robot.js` (même dossier) répare les 24 pannes et joue le fonctionnement normal dans le navigateur.
+- Lien direct : `simulateur-depannage/?panne=7&mode=evaluation&fluide=R448A` (`1` à `24`, `hasard`, `frigo`, `elec`, ou `aucune` pour le fonctionnement normal).

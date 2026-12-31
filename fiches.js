@@ -232,6 +232,15 @@ const SITE = {
       "mots": "charge charger en fluide frigorigène R134a chambre froide froid commercial vanne Rotalock tige mi-course azote 10 bar chiffon étanchéité fuite tirage au vide vacuomètre mbar pompe à vide balance tare pesée masse avant après petites touches bouteille vanne liquide vanne vapeur voyant liquide bulles pastille humidité filtre déshydrateur ligne liquide flexible jaune volant BP HP compresseur coup de liquide surchauffe sous-refroidissement manque de fluide excès de fluide pump down fiche de suivi installation fluide Cerfa 15497"
     },
     {
+      "id": "charge-clim",
+      "theme": "frigo",
+      "titre": "Charger en fluide un climatiseur (split R32)",
+      "resume": "Contrôler l’azote, tirer au vide, charger en liquide par petites touches côté BP, débrancher en pump down et repeser la bouteille.",
+      "etapes": 10,
+      "vignette": "assets/vignettes/charge-clim.png",
+      "mots": "charge charger en fluide frigorigène R32 climatiseur climatisation split unité extérieure plaque azote 10 bar chiffon étanchéité fuite tirage au vide vacuomètre mbar pompe à vide balance tare pesée masse avant après petites touches bouteille vanne liquide vanne gaz prise de pression Schrader connecteur rapide robinet flexible jaune volant BP HP compresseur coup de liquide surchauffe soufflage intensité manque de fluide excès de fluide pump down clé 6 pans inflammable A2L fiche de suivi installation fluide Cerfa 15497"
+    },
+    {
       "id": "simulateur-recuperation-rotalock",
       "theme": "interventions",
       "type": "simulateur",
@@ -246,10 +255,10 @@ const SITE = {
       "theme": "depannage",
       "type": "simulateur",
       "titre": "Simulateur : dépanner une chambre froide",
-      "resume": "À toi de jouer : 24 pannes à trouver sur l’installation et dans l’armoire, avec tous les appareils de mesure.",
+      "resume": "À toi de jouer : fonctionnement normal à mesurer ou 24 pannes à trouver, avec cinq fluides et tous les appareils de mesure.",
       "etapes": 5,
       "vignette": "assets/vignettes/simulateur-depannage.png",
-      "mots": "simulateur dépannage dépanner panne diagnostic recherche de panne entraînement exercice évaluation note jeu chambre froide positive R134a pump down armoire électrique bornier schéma puissance commande mesure pression température tension intensité puissance active réactive apparente P Q S cos phi wattmètre pince ampèremétrique multimètre ohmmètre voltmètre thermomètre manomètre surchauffe sous-refroidissement électrovanne EV1 contacteur KM1 relais thermique F1 pressostat HP BP thermostat compresseur ventilateur condenseur évaporateur détendeur filtre déshydrateur voyant fuite consignation VAT"
+      "mots": "simulateur dépannage dépanner panne diagnostic recherche de panne entraînement exercice évaluation note jeu chambre froide positive R134a R513A R448A R449A R404A fonctionnement normal diagramme enthalpique 9 points récupération charge manos pump down armoire électrique bornier schéma puissance commande mesure pression température tension intensité puissance active réactive apparente P Q S cos phi wattmètre pince ampèremétrique multimètre ohmmètre voltmètre thermomètre manomètre surchauffe sous-refroidissement électrovanne EV1 contacteur KM1 relais thermique F1 pressostat HP BP thermostat compresseur ventilateur condenseur évaporateur détendeur filtre déshydrateur voyant fuite consignation VAT"
     },
     {
       "id": "contacteur",

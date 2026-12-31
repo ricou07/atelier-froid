@@ -20,6 +20,7 @@
     <div id="toile">
       <svg id="v-installation" role="group" aria-label="Installation frigorifique"></svg><svg id="v-armoire" role="group" aria-label="Armoire électrique" hidden></svg>
       <svg id="v-puissance" role="img" aria-label="Schéma de puissance" hidden></svg><svg id="v-commande" role="img" aria-label="Schéma de commande" hidden></svg>
+      <button id="reprendre" type="button" hidden></button>
       <div id="zoom"><button type="button" data-zoom="1" aria-label="Agrandir">+</button><button type="button" data-zoom="-1" aria-label="Réduire">−</button></div>
     </div>
   </main>
@@ -42,7 +43,12 @@
     <img class="logo" src="../assets/logo.png" alt="Lycée Professionnel Privé Marc Seguin">
     <span class="chip">SIMULATEUR</span>
     <h1 id="titre-depart">Dépanner <span>une chambre froide</span></h1>
-    <label id="choix-panne"><b>Ton intervention</b><select id="panne"></select></label>
+    <fieldset><legend>Ton travail</legend><div class="choix">
+      <label><input type="radio" name="travail" value="normal"><span><b>Fonctionnement normal</b>Mesurer et calculer, pour tracer le diagramme</span></label>
+      <label><input type="radio" name="travail" value="depannage" checked><span><b>Dépannage</b>Trouver la panne et la réparer</span></label>
+    </div></fieldset>
+    <label class="liste" id="choix-panne"><b>Ton intervention</b><select id="panne"></select></label>
+    <label class="liste"><b>Le fluide de l’installation</b><select id="fluide"></select></label>
     <fieldset><legend>Ton mode</legend><div class="choix">
       <label><input type="radio" name="mode" value="guide" checked><span><b>Guidé</b>Consignes et indices</span></label>
       <label><input type="radio" name="mode" value="evaluation"><span><b>Évaluation</b>Aucune aide, note sur 20</span></label>
@@ -65,15 +71,20 @@
     <label>Sous-refroidissement <input id="calc-sr" inputmode="decimal" autocomplete="off"> K</label>
     <button type="submit">Enregistrer</button><p id="calcul-info" role="status"></p>
   </form>
+  <section id="neuf-points" hidden><h3>Tes 9 points pour le diagramme papier</h3>
+    <table><thead><tr><th>Point</th><th>Où et comment</th><th>Noté</th></tr></thead><tbody id="points"></tbody></table>
+    <p id="points-aide"></p></section>
   <h3>Mesures notées</h3><ul id="releves"></ul>
-  <details><summary>Réglette R134a : température et pression au manomètre</summary><div id="reglette"></div></details>
+  <details><summary id="reglette-titre"></summary><div id="reglette"></div></details>
   <button id="fermer-carnet" class="simple" type="button">Fermer</button>
 </dialog>
 <dialog id="bilan" aria-labelledby="bilan-titre"></dialog>
 
 <script src="elec.js"></script>
+<script src="fluides.js"></script>
 <script src="froid.js"></script>
 <script src="pannes.js"></script>
+<script src="procedures.js"></script>
 <script src="moteur.js"></script>
 <script src="../simulateur-manometres/scene.js"></script>
 <script src="scene.js"></script>
