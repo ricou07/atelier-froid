@@ -250,6 +250,15 @@ const SITE = {
       "mots": "charge charger en fluide frigorigène R32 climatiseur climatisation split unité extérieure plaque azote 10 bar chiffon étanchéité fuite tirage au vide vacuomètre mbar pompe à vide balance tare pesée masse avant après petites touches temporisation température mano bouteille vanne liquide vanne gaz prise de pression Schrader connecteur rapide robinet flexible jaune volant BP HP compresseur coup de liquide surchauffe soufflage intensité manque de fluide excès de fluide pump down clé 6 pans inflammable A2L fiche de suivi installation fluide Cerfa 15497"
     },
     {
+      "id": "detecteur-fuite",
+      "theme": "frigo",
+      "titre": "Chercher une fuite au détecteur électronique",
+      "resume": "Avec le Mastercool 55800 : attendre READY, tester avec le flacon, choisir la sensibilité, faire le tour des raccords et confirmer.",
+      "etapes": 8,
+      "vignette": "assets/vignettes/detecteur-fuite.png",
+      "mots": "détecteur de fuite électronique Mastercool 55800 fuite recherche de fuite étanchéité contrôle fluide frigorigène sonde capteur flacon de test sensibilité H M L basse moyenne haute WAIT READY INT CA CL PEAK HOLD MUTE eau savonneuse bombe bulles azote huile raccord dudgeon brasure vanne prise de pression Schrader bouchon 9 mm R32 R134a R410A R1234yf R407C climatiseur manque de fluide Cerfa 15497 fiche de suivi"
+    },
+    {
       "id": "simulateur-recuperation-rotalock",
       "theme": "interventions",
       "type": "simulateur",
