@@ -1,0 +1,58 @@
+[
+ {
+  "t": 0.0,
+  "titre": "Introduction"
+ },
+ {
+  "t": 10.35,
+  "titre": "Un circuit sous azote"
+ },
+ {
+  "t": 32.52,
+  "titre": "Étape 1 / 10 · Contrôler la pression d’azote"
+ },
+ {
+  "t": 81.8,
+  "titre": "Étape 2 / 10 · Vider l’azote"
+ },
+ {
+  "t": 106.39,
+  "titre": "Étape 3 / 10 · Tirer au vide"
+ },
+ {
+  "t": 139.96,
+  "titre": "Étape 4 / 10 · Peser et faire la tare"
+ },
+ {
+  "t": 165.92,
+  "titre": "Étape 5 / 10 · Charger par la HP"
+ },
+ {
+  "t": 199.78,
+  "titre": "Étape 6 / 10 · Compléter par la BP"
+ },
+ {
+  "t": 227.44,
+  "titre": "Le voyant liquide"
+ },
+ {
+  "t": 273.53,
+  "titre": "Étape 7 / 10 · Vider le flexible jaune"
+ },
+ {
+  "t": 298.86,
+  "titre": "Étape 8 / 10 · Contrôler le fonctionnement"
+ },
+ {
+  "t": 329.02,
+  "titre": "Étape 9 / 10 · Débrancher les manos"
+ },
+ {
+  "t": 346.78,
+  "titre": "Étape 10 / 10 · Repeser et noter"
+ },
+ {
+  "t": 386.67,
+  "titre": "À retenir"
+ }
+]

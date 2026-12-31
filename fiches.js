@@ -223,6 +223,15 @@ const SITE = {
       "mots": "récupération récupérer fluide frigorigène chambre froide froid commercial vanne Rotalock rotalok tige arrière toute clé à cliquet prise de service bouteille de stockage réservoir de liquide compresseur aspiration station de récupération groupe de transfert Value VRR12L R134a bouteille de récupération balance tare 10,1 kg 80 % flotteur INPUT OUTPUT START RECOVER PURGE filtre déshydrateur manifold volants BP HP vanne vapeur tirage au vide du manifold et de la station pompe à vide coup de liquide 38,5 bar basse pression pump down dégazage interdit PRG 1430 CO2 Cerfa 15497 fiche d'intervention fiche de suivi réparation"
     },
     {
+      "id": "charge-rotalock",
+      "theme": "frigo",
+      "titre": "Charger en fluide une chambre froide (Rotalock)",
+      "resume": "Contrôler l’azote, tirer au vide, charger en liquide (HP, puis BP par petites touches), lire le voyant et repeser la bouteille.",
+      "etapes": 10,
+      "vignette": "assets/vignettes/charge-rotalock.png",
+      "mots": "charge charger en fluide frigorigène R134a chambre froide froid commercial vanne Rotalock tige mi-course azote 10 bar chiffon étanchéité fuite tirage au vide vacuomètre mbar pompe à vide balance tare pesée masse avant après petites touches bouteille vanne liquide vanne vapeur voyant liquide bulles pastille humidité filtre déshydrateur ligne liquide flexible jaune volant BP HP compresseur coup de liquide surchauffe sous-refroidissement manque de fluide excès de fluide pump down fiche de suivi installation fluide Cerfa 15497"
+    },
+    {
       "id": "simulateur-recuperation-rotalock",
       "theme": "interventions",
       "type": "simulateur",
