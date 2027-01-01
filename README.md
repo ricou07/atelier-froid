@@ -4,6 +4,7 @@ Fiches animées et commentées pour les élèves : https://ricou07.github.io/ate
 
 - `fiches.js` : liste des thèmes et des fiches affichées sur l'accueil. Un thème avec `"partie": "simulation"` va dans la partie « Simulation », les autres dans « Cours ». Un nouveau simulateur prend `"theme": "interventions"` (pose des manos, mise en service, récupération) ou `"theme": "depannage"` (frigorifique et électrique). L’adresse `#simulateur`, celle du QR code « Tous les simulateurs », montre les deux.
 - `<id>/index.html` : une fiche (page générée par `sources/<id>/build.py`, voix edge-tts `fr-FR-HenriNeural`).
+- `symboles-frigorifiques/` : page, affiche A3 et fiche A4, toutes générées par `sources/symboles-frigorifiques/build.py`. Dans `fiches.js`, une fiche sans vidéo prend `"type": "affiche"` et n’a pas d’`etapes`.
 - `outils/qr.py` : régénère les QR codes de `qr/` (accueil + une par fiche).
 - `imprimer-qr.html` : planche de QR codes à imprimer.
 

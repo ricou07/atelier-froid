@@ -111,6 +111,15 @@ const SITE = {
       "mots": "cycle frigorifique frigo réfrigérateur froid chaleur compresseur condenseur détendeur évaporateur fluide frigorigène haute pression basse pression HP BP vapeur liquide boucle"
     },
     {
+      "id": "symboles-frigorifiques",
+      "theme": "frigo",
+      "type": "affiche",
+      "titre": "Les symboles frigorifiques",
+      "resume": "Les 50 symboles des schémas fluidiques, avec leur nom et leur rôle. Affiche et fiche à imprimer.",
+      "vignette": "assets/vignettes/symboles-frigorifiques.png",
+      "mots": "symbole symboles normalisés norme NF EN 1861 schéma fluidique frigorifique dessin légende affiche compresseur pompe ventilateur condenseur évaporateur échangeur plaques bouteille liquide séparateur huile filtre déshydrateur voyant vanne rotalock électrovanne clapet soupape 4 voies détendeur thermostatique régulateur pression manomètre pressostat thermostat PI TI LI PSL PZL PSH PZH TS TC PC"
+    },
+    {
       "id": "diagramme-enthalpique",
       "theme": "frigo",
       "titre": "Le diagramme enthalpique",
