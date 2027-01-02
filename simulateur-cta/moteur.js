@@ -4,7 +4,7 @@
 // ============ AIR HUMIDE ============
 const Air = (() => {
   const P = 100000;
-  const dicho = (f, a, b) => { for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (f(m) > 0) b = m; else a = m; } return (a + b) / 2; };   // f croissante
+  const dicho = (f, a, b) => { for (let i = 0; i < 42; i++) { const m = (a + b) / 2; if (f(m) > 0) b = m; else a = m; } return (a + b) / 2; };   // f croissante
   /** pression de vapeur saturante (Pa), formules ASHRAE, glace sous 0 °C */
   const pvs = t => {
     const T = t + 273.15;
@@ -22,16 +22,17 @@ const Air = (() => {
     if (p.w <= wSat(p.t)) return p;
     const hs = h(p.t, p.w), t = dicho(x => h(x, wSat(x)) - hs, p.t - 1, p.t + 40); return { t, w: wSat(t) };
   };
+  const hr = (t, w) => 100 * P * w / (.621945 + w) / pvs(t);
   /** les 7 grandeurs d'un point */
   const lire = ({ t, w }) => {
     const pv = P * w / (.621945 + w);
     return {
-      Ts: t, rs: w * 1000, HR: Math.min(100, 100 * pv / pvs(t)), Hs: h(t, w), Vs: 287.042 * (t + 273.15) * (1 + 1.607858 * w) / P,
+      Ts: t, rs: w * 1000, HR: Math.min(100, hr(t, w)), Hs: h(t, w), Vs: 287.042 * (t + 273.15) * (1 + 1.607858 * w) / P,
       Tr: dicho(x => pvs(x) - pv, -60, t + .01),
       Th: dicho(x => h(x, wSat(x)) - (wSat(x) - w) * 4.186 * x - h(t, w), -40, t + .01),
     };
   };
-  return { pvs, wSat, h, tDe, parHR, sature, lire, dicho };
+  return { pvs, wSat, hr, h, tDe, parHR, sature, lire, dicho };
 })();
 
 // ============ CENTRALE ============
@@ -47,6 +48,13 @@ const PLAQUE = {
   reseau: 450, g4: [50, 250], f7: [100, 400],   // pertes de charge au débit nominal (Pa) : [propre, colmaté]
   alarmeG4: 120, alarmeF7: 200,      // pressostats d'encrassement (Pa)
   antigel: 5,                        // °C à l'entrée de la batterie chaude
+  piece: {
+    volume: 300,                     // m³ : 100 m² sur 3 m de haut
+    murs: .35,                       // kW perdus (ou gagnés) par degré d'écart avec dehors : murs, toit, vitres
+    infiltration: .03,               // kg/s d'air extérieur qui entre par les fuites (0,3 volume par heure)
+    inertie: 1800,                   // kJ par degré : l'air, les meubles et la surface des murs
+    eleve: { chaleur: .07, eau: .05 },   // par élève : kW de chaleur, kg/h de vapeur d'eau
+  },
 };
 
 const cotes = (...v) => v;
@@ -54,8 +62,10 @@ const REGLAGES = [
   { id: 'froid', groupe: 'Traitement de l’air', nom: 'Batterie froide', min: 0, max: 100, pas: 1, u: '%' },
   { id: 'vapeur', groupe: 'Traitement de l’air', nom: 'Humidificateur', min: 0, max: 100, pas: 1, u: '%' },
   { id: 'chaud', groupe: 'Traitement de l’air', nom: 'Batterie chaude', min: 0, max: 100, pas: 1, u: '%' },
-  { id: 'tint', groupe: 'Pièce', nom: 'Température', min: 10, max: 35, pas: .5, u: '°C', secret: true },
-  { id: 'hrint', groupe: 'Pièce', nom: 'Humidité relative', min: 20, max: 80, pas: 1, u: '%', secret: true },
+  { id: 'tint', groupe: 'Pièce', nom: 'Température', min: 5, max: 45, pas: .5, u: '°C', secret: true },
+  { id: 'hrint', groupe: 'Pièce', nom: 'Humidité relative', min: 10, max: 95, pas: 1, u: '%', secret: true },
+  { id: 'eleves', groupe: 'Pièce', nom: 'Élèves présents', min: 0, max: 35, pas: 1, u: '', horsLien: true },
+  { id: 'apports', groupe: 'Pièce', nom: 'Soleil et machines', min: 0, max: 10, pas: .5, u: 'kW', horsLien: true },
   { id: 'text', groupe: 'Air extérieur', nom: 'Température', min: -10, max: 40, pas: .5, u: '°C', secret: true },
   { id: 'hrext', groupe: 'Air extérieur', nom: 'Humidité relative', min: 10, max: 100, pas: 1, u: '%', secret: true },
   { id: 'vent', groupe: 'Circulation de l’air', nom: 'Vitesse des ventilateurs', min: 0, max: 100, pas: 1, u: '%' },
@@ -70,11 +80,11 @@ const REGLAGES = [
   { id: 'rjD', groupe: 'Conduits', nom: 'Air rejeté, Ø', liste: cotes(315, 355, 400, 450, 500, 560), u: 'mm' },
 ];
 
-const BASE = { vent: 100, g4: 10, f7: 10, asL: 500, asH: 400, arL: 600, arH: 400, anD: 400, rjD: 400 };
+const BASE = { vent: 100, g4: 10, f7: 10, asL: 500, asH: 400, arL: 600, arH: 400, anD: 400, rjD: 400, eleves: 20, apports: 0 };
 const SITUATIONS = {
-  hiver: { nom: 'Hiver', texte: 'Chauffer et humidifier', r: { ...BASE, text: 0, hrext: 80, tint: 20, hrint: 40, froid: 0, vapeur: 50, chaud: 70, neuf: 40 } },
-  ete: { nom: 'Été', texte: 'Refroidir et déshumidifier', r: { ...BASE, text: 32, hrext: 45, tint: 25, hrint: 50, froid: 80, vapeur: 0, chaud: 10, neuf: 40 } },
-  mi: { nom: 'Mi-saison', texte: 'Beaucoup d’air neuf', r: { ...BASE, text: 14, hrext: 65, tint: 21, hrint: 45, froid: 0, vapeur: 10, chaud: 25, neuf: 70 } },
+  hiver: { nom: 'Hiver', texte: 'Chauffer et humidifier', r: { ...BASE, text: 0, hrext: 80, tint: 20, hrint: 47, froid: 0, vapeur: 30, chaud: 62, neuf: 40 } },
+  ete: { nom: 'Été', texte: 'Refroidir et déshumidifier', r: { ...BASE, text: 32, hrext: 45, tint: 24.5, hrint: 52, froid: 80, vapeur: 0, chaud: 10, neuf: 40, apports: 4 } },
+  mi: { nom: 'Mi-saison', texte: 'Beaucoup d’air neuf', r: { ...BASE, text: 14, hrext: 65, tint: 20, hrint: 51, froid: 0, vapeur: 10, chaud: 25, neuf: 70 } },
 };
 
 /** les 9 endroits où on perce pour passer la sonde, dans le sens de l'air */
@@ -114,8 +124,8 @@ function humidificateur(e, qm, kgh) {
   return { s, absorbe: dw * qm * 3600, perdue: perdue ? kgh - dw * qm * 3600 : 0 };
 }
 
-/** état complet de la centrale pour un jeu de réglages */
-function calcul(r) {
+/** l'air qui traverse la centrale, du mélange au soufflage */
+function traiter(r) {
   const k = (bornes, x) => bornes[0] + (bornes[1] - bornes[0]) * x / 100;
   const rG4 = k(PLAQUE.g4, r.g4), rF7 = k(PLAQUE.f7, r.f7), propre = PLAQUE.reseau + PLAQUE.g4[0] + PLAQUE.f7[0];
   const d = r.vent / 100 * Math.sqrt(propre / (PLAQUE.reseau + rG4 + rF7));      // débit réduit
@@ -127,6 +137,11 @@ function calcul(r) {
   const V = marche ? humidificateur(F.s, qm, r.vapeur / 100 * PLAQUE.vapeur) : { s: F.s, absorbe: 0, perdue: 0 };
   const dT = marche ? r.chaud / 100 * PLAQUE.efficacite * Math.max(0, PLAQUE.eau - V.s.t) : 0;
   const bc = { t: V.s.t + dT, w: V.s.w };
+  return { an, amb, me, F, V, bc, qm, d, x, marche, rG4, rF7 };
+}
+/** état complet de la centrale pour un jeu de réglages */
+function calcul(r) {
+  const { an, amb, me, F, V, bc, qm, d, x, marche, rG4, rF7 } = traiter(r);
   const etats = { an, ar: amb, me, bf: F.s, hu: V.s, bc, as: bc, amb, rj: amb };
   const debits = { an: x * qm, rj: x * qm, amb: 0 };
   const pts = {};
@@ -148,7 +163,34 @@ function calcul(r) {
       froid: F.kW, condensats: qm * (me.w - F.s.w) * 3600, vapeur: V.absorbe, perdue: V.perdue,
       chaud: qm * (pts.bc.Hs - pts.hu.Hs), local: qm * (pts.as.Hs - pts.amb.Hs),
     },
+    piece: bilanPiece(r, { an, amb, bc, qm }),
   };
+}
+
+// ============ LA PIÈCE ÉVOLUE ============
+const CP = 1.006, RHO = 1.2;
+/** chaleur (kW) et vapeur d'eau (kg/h) reçues par la pièce ; négatif = perdu */
+function bilanPiece(r, { an, amb, bc, qm }) {
+  const L = PLAQUE.piece, dT = an.t - amb.t;
+  const b = {
+    air: qm * CP * (bc.t - amb.t), murs: L.murs * dT, fuites: L.infiltration * CP * dT, eleves: r.eleves * L.eleve.chaleur, apports: r.apports,
+    eauAir: qm * (bc.w - amb.w) * 3600, eauFuites: L.infiltration * (an.w - amb.w) * 3600, eauEleves: r.eleves * L.eleve.eau,
+  };
+  return { ...b, total: b.air + b.murs + b.fuites + b.eleves + b.apports, eau: b.eauAir + b.eauFuites + b.eauEleves };
+}
+/** avance la pièce de dtT secondes (température) et dtW secondes (eau) : renvoie { tint, hrint } */
+function pas(r, dtT, dtW) {
+  const a = traiter(r), b = bilanPiece(r, a), L = PLAQUE.piece;
+  const t = a.amb.t + b.total * dtT / L.inertie, w = Math.max(1e-4, a.amb.w + b.eau / 3600 * dtW / (L.volume * RHO));
+  return { tint: t, hrint: Math.min(100, Air.hr(t, w)) };      // au-dessus de 100 %, l'eau se dépose sur les vitres
+}
+/** fait évoluer la pièce pendant s secondes ; change r.tint et r.hrint */
+function evoluer(r, s) { for (; s > 0; s -= 30) Object.assign(r, pas(r, Math.min(30, s), Math.min(30, s))); return r; }
+/** température et humidité où la pièce se stabilise si on ne touche plus à rien */
+function equilibre(r) {
+  const q = { ...r };
+  for (let i = 0; i < 400; i++) { const n = pas(q, 900, 200), fini = Math.abs(n.tint - q.tint) < .002 && Math.abs(n.hrint - q.hrint) < .01; Object.assign(q, n); if (fini) break; }
+  return { tint: q.tint, hrint: q.hrint };
 }
 
 // ============ ANÉMOMÈTRE ============
@@ -203,6 +245,11 @@ function noter(r, releves, reponses) {
 // ============ RÉGLAGES : tirage au hasard et lien pour les élèves ============
 const borner = (d, v) => d.liste ? d.liste.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a) : Math.min(d.max, Math.max(d.min, Math.round(v / d.pas) * d.pas)) + 0;   // + 0 : pas de « -0 »
 function hasard(alea = Math.random) {
+  for (let i = 0; i < 60; i++) { const r = tirer(alea), e = equilibre(r); if (e.tint >= 17 && e.tint <= 28 && e.hrint >= 25 && e.hrint <= 75) return Object.assign(r, arrondi(e)); }
+  const r = { ...SITUATIONS.mi.r }; return Object.assign(r, arrondi(equilibre(r)));
+}
+const arrondi = e => ({ tint: Math.round(e.tint * 2) / 2, hrint: Math.round(e.hrint) });
+function tirer(alea) {
   const s = Object.values(SITUATIONS), r = { ...s[Math.floor(alea() * s.length)].r };
   const autour = { text: 5, hrext: 12, tint: 2, hrint: 6, vent: 18, neuf: 15, froid: 15, vapeur: 15, chaud: 12 };
   for (const d of REGLAGES) {
@@ -211,15 +258,17 @@ function hasard(alea = Math.random) {
   }
   return r;
 }
-const coder = r => btoa(REGLAGES.map(d => Math.round(r[d.id] * 2)).join('.')).replace(/=+$/, '');
+const ORDRE = ['froid', 'vapeur', 'chaud', 'tint', 'hrint', 'text', 'hrext', 'vent', 'neuf', 'g4', 'f7', 'asL', 'asH', 'arL', 'arH', 'anD', 'rjD'];
+const DU_LIEN = REGLAGES.filter(d => !d.horsLien).sort((a, b) => ORDRE.indexOf(a.id) - ORDRE.indexOf(b.id));   // l'ordre ne doit plus changer : des liens existent déjà
+const coder = r => btoa(DU_LIEN.map(d => Math.round(r[d.id] * 2)).join('.')).replace(/=+$/, '');
 /** lit le code d'un lien ; null s'il est abîmé */
 function decoder(code) {
   try {
-    const v = atob(code).split('.').map(Number); if (v.length !== REGLAGES.length || !v.every(Number.isFinite)) return null;
-    return Object.fromEntries(REGLAGES.map((d, i) => [d.id, borner(d, v[i] / 2)]));
+    const v = atob(code).split('.').map(Number); if (v.length !== DU_LIEN.length || !v.every(Number.isFinite)) return null;
+    return { ...BASE, ...Object.fromEntries(DU_LIEN.map((d, i) => [d.id, borner(d, v[i] / 2)])) };
   } catch { return null; }
 }
 
-return { PLAQUE, REGLAGES, SITUATIONS, POINTS, DEMANDES, point, section, coteTexte, calcul, grille, vitesse, moyenne, nombre, verifierS, verifierQ, complet, noter, hasard, coder, decoder };
+return { PLAQUE, REGLAGES, SITUATIONS, POINTS, DEMANDES, BASE, point, section, coteTexte, calcul, evoluer, equilibre, arrondi, grille, vitesse, moyenne, nombre, verifierS, verifierQ, complet, noter, hasard, coder, decoder };
 })();
 if (typeof module !== 'undefined') module.exports = { Air, Moteur };

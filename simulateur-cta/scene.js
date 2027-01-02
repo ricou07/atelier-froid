@@ -78,7 +78,7 @@ function pieces() {
   ${pc('vent', 'ventilateur de soufflage', [1262, 272, 130, 222], ventilateur(1330, 385, 62, 1))}
   <g class="noms">${texte(425, 540, ['Caisson', 'de mélange'])}${texte(640, 218, ['Ventilateur', 'de reprise'])}${texte(590, 525, ['G4'])}${texte(690, 525, ['F7'])}
     ${texte(812, 225, ['Batterie froide', 'détente directe'])}${texte(1012, 225, ['Humidificateur', 'à vapeur'])}${texte(1180, 225, ['Batterie', 'chaude'])}${texte(1330, 225, ['Ventilateur', 'de soufflage'])}
-    ${texte(1440, 560, ['Intérieur du caisson', Moteur.PLAQUE.caisson.join(' × ') + ' mm'], 'class="cote"')}<text data-clim="text" x="40" y="285" class="clim"></text><text data-clim="tint" x="1810" y="292" text-anchor="middle" class="clim"></text></g>`;
+    ${texte(1440, 560, ['Intérieur du caisson', Moteur.PLAQUE.caisson.join(' × ') + ' mm'], 'class="cote"')}<text data-clim="text" x="40" y="285" class="clim"></text><text data-clim="tint" x="1810" y="292" text-anchor="middle" class="clim"></text><text data-vers x="1724" y="332" text-anchor="middle" class="vers"></text></g>`;
 }
 function pointsMesure() {
   return Moteur.POINTS.map(p => {
@@ -105,7 +105,7 @@ function maj(svg, r, c, { secret, actif, faits }) {
   q('[data-vapeur]').forEach(n => { n.style.display = c.bilan.vapeur + c.bilan.perdue > .05 ? '' : 'none'; n.style.opacity = .35 + r.vapeur / 160; });
   q('[data-temoin]').forEach(n => { n.style.fill = c.marche && r[n.dataset.temoin] > 0 ? '#22c55e' : '#475569'; });
   q('[data-cote]').forEach(n => { n.textContent = Moteur.coteTexte(c.pts[n.dataset.cote].dims); });
-  q('[data-clim]').forEach(n => { const k = n.dataset.clim; n.textContent = secret ? 'à mesurer' : `${fr(r[k], 1)} °C · ${r[k === 'text' ? 'hrext' : 'hrint']} %`; });
+  q('[data-clim]').forEach(n => { const k = n.dataset.clim; n.textContent = secret ? 'à mesurer' : `${fr(r[k], 1)} °C · ${fr(r[k === 'text' ? 'hrext' : 'hrint'])} %`; });
   q('[data-point]').forEach(n => { n.classList.toggle('choisi', n.dataset.point === actif); n.classList.toggle('fait', faits.includes(n.dataset.point)); });
 }
 

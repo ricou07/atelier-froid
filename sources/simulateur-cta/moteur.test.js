@@ -33,7 +33,7 @@ test('batterie froide : antigivre quand l’air est déjà froid', () => {
   const c = M.calcul(R('hiver', { froid: 100 })); assert.ok(c.alarmes.some(a => a.includes('antigivre'))); assert.ok(c.bilan.froid < 23); entre(c.t0, -.05, .05, 'T0');
 });
 test('vapeur : Ts presque constante, rs monte ; en excès elle se condense à 100 %', () => {
-  const c = M.calcul(R('hiver')), p = c.pts; entre(p.hu.Ts - p.bf.Ts, 0, 1, 'hausse'); entre(c.bilan.vapeur, 9.99, 10.01, '50 % de 20 kg/h');
+  const c = M.calcul(R('hiver')), p = c.pts; entre(p.hu.Ts - p.bf.Ts, 0, 1, 'hausse'); entre(c.bilan.vapeur, 5.99, 6.01, '30 % de 20 kg/h');
   const s = M.calcul(R('hiver', { hrext: 100, hrint: 80, vapeur: 100 })); entre(s.pts.hu.HR, 99.9, 100, 'HR'); assert.ok(s.bilan.perdue > 1);
 });
 test('batterie chaude : rs constante, HR baisse', () => {
@@ -68,7 +68,24 @@ test('note : 20 si tout est juste, 0 si rien n’est fait', () => {
   for (const id of M.DEMANDES) { const p = c.pts[id]; rel[id] = { v: Object.fromEntries(M.grille(p.dims).map(([x, y], i) => [i, M.vitesse(p, x, y)])), t: p.Ts, hr: p.HR }; rep[id] = { S: p.S.toFixed(3), qv: p.qv.toFixed(0) }; }
   assert.equal(M.noter(r, rel, rep).note, 20); assert.equal(M.noter(r, {}, {}).note, 0);
 });
+test('pièce : à l’équilibre, chaleur et eau se compensent, et les situations de départ y sont déjà', () => {
+  for (const s of ['hiver', 'ete', 'mi']) {
+    const r = R(s), q = M.equilibre(r), b = M.calcul({ ...r, ...q }).piece; entre(b.total, -.02, .02, s + ' kW'); entre(b.eau, -.05, .05, s + ' kg/h');
+    entre(r.tint - q.tint, -.6, .6, s + ' départ T ' + q.tint); entre(r.hrint - q.hrint, -2, 2, s + ' départ HR ' + q.hrint);
+  }
+});
+test('pièce : elle suit l’air soufflé, puis se stabilise à l’équilibre prévu', () => {
+  const r = R('hiver', { chaud: 100 }), q = M.equilibre(r); assert.ok(q.tint > 25);
+  let avant = r.tint; for (let i = 0; i < 20; i++) { M.evoluer(r, 120); assert.ok(r.tint > avant - 1e-6); avant = r.tint; }
+  M.evoluer(r, 6 * 3600); entre(r.tint, q.tint - .05, q.tint + .05, 'T finale'); entre(r.hrint, q.hrint - .3, q.hrint + .3, 'HR finale');
+  const f = R('ete', { froid: 100, chaud: 0 }); M.evoluer(f, 900); assert.ok(f.tint < 24.5); const g = R('hiver', { vent: 0, eleves: 0 }); M.evoluer(g, 3600); assert.ok(g.tint < 15, 'sans chauffage la pièce se refroidit');
+  const a = M.evoluer(R('hiver', { chaud: 100 }), 600), b = R('hiver', { chaud: 100 }); for (let i = 0; i < 1200; i++) M.evoluer(b, .5); entre(a.tint - b.tint, -.05, .05, 'même résultat à petits pas');
+});
+test('ancien lien du 2 janvier : toujours lisible', () => {
+  const r = M.decoder('MC4xMDAuMTQwLjQwLjgwLjAuMTYwLjIwMC44MC4yMC4yMC4xMDAwLjgwMC4xMjAwLjgwMC44MDAuODAw');
+  assert.deepEqual([r.froid, r.vapeur, r.chaud, r.tint, r.hrint, r.text, r.hrext, r.vent, r.neuf, r.asL, r.rjD], [0, 50, 70, 20, 40, 0, 80, 100, 40, 500, 400]);
+});
 test('lien pour les élèves : aller-retour exact, code abîmé refusé', () => {
-  for (let i = 0; i < 50; i++) { const r = M.hasard(); assert.deepEqual(M.decoder(M.coder(r)), r); assert.ok(r.vent > 50 && r.neuf > 10); }
+  for (let i = 0; i < 50; i++) { const r = M.hasard(); const { eleves, apports, ...lien } = r, { eleves: e2, apports: a2, ...lu } = M.decoder(M.coder(r)); assert.deepEqual(lu, lien); assert.ok(r.vent > 50 && r.neuf > 10); }
   assert.equal(M.decoder('n’importe quoi'), null); assert.equal(M.decoder('MS4y'), null);
 });

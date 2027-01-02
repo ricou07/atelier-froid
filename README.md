@@ -79,4 +79,5 @@ Même adresse que la version téléphone, elle s'active toute seule sur un écra
 - `scene.js` : dessin en coupe et section du conduit. `app.js` : réglages, sonde, carnet, corrigé, exercice sur 20.
 - Il reprend `style.css`, `sons.js` et les dégradés de `scene.js` dans `simulateur-manometres/`.
 - Tests : `node --test sources/simulateur-cta/moteur.test.js`. `robot.js` (même dossier) joue un exercice complet dans le navigateur.
+- En mode libre, la pièce évolue avec l’air soufflé (`evoluer`, `equilibre` ; volume, pertes et inertie dans `PLAQUE.piece`). Dans l’exercice noté, elle reste fixe. Les réglages `horsLien` ne sont pas dans le lien : ne pas changer `ORDRE`, des liens existent déjà.
 - Lien pour les élèves : bouton « Lien pour mes élèves », qui donne `simulateur-cta/?ex=…` avec les réglages affichés, bloqués.

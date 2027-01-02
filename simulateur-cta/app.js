@@ -2,9 +2,10 @@
 (() => {
 const $ = id => document.getElementById(id), fr = SceneCta.fr, M = Moteur;
 const svg = $('dessin'), CLE = 'simulateur-cta', code = new URLSearchParams(location.search).get('ex'), lienR = code && M.decoder(code);
-const neuf = (r, mode) => ({ r, mode, actif: 'as', sonde: [.5, .5], releves: {}, reponses: {}, onglet: 'mesure', fini: false, code: code || '' });
+const neuf = (r, mode) => ({ r, mode, actif: 'as', sonde: [.5, .5], releves: {}, reponses: {}, onglet: 'mesure', fini: false, vitesse: 10, code: code || '' });
 let e = neuf({ ...M.SITUATIONS.hiver.r }, 'libre'), c = M.calcul(e.r), lu = { v: 0, t: 20, hr: 50 }, temps = 0, verifie = false;
-const exo = () => e.mode === 'exercice', sig = () => M.coder(e.r), pt = () => c.pts[e.actif];
+// la pièce change toute seule : elle ne compte pas dans la signature des réglages d'un relevé
+const exo = () => e.mode === 'exercice', sig = () => M.coder(exo() ? e.r : { ...e.r, tint: 20, hrint: 50 }), pt = () => c.pts[e.actif];
 const releve = id => e.releves[id], aJour = id => releve(id) && releve(id).sig === sig();
 const garder = () => { try { sessionStorage.setItem(CLE, JSON.stringify(e)); } catch { /* navigation privée */ } };
 
@@ -12,26 +13,45 @@ let minuteur;
 function dire(t, alerte) { const m = $('message'); m.textContent = t; m.className = 'on' + (alerte ? ' alerte' : ''); clearTimeout(minuteur); minuteur = setTimeout(() => { m.className = ''; }, 3200); }
 
 // ---------- réglages
+const VITESSES = [[0, 'bloquée'], [1, 'temps réel'], [10, '10 fois plus vite'], [60, '60 fois plus vite']];
 function construireReglages() {
-  const bloque = exo(), groupes = [...new Set(M.REGLAGES.map(d => d.groupe))];
-  $('reglages').innerHTML = (bloque ? '<p class="verrou">Les réglages sont bloqués pendant l’exercice. Les conditions dehors et dans la pièce se mesurent à l’anémomètre.</p>' : '') + '<div class="groupes">' + groupes.map(g => `<div class="groupe"><h3>${g}</h3>` + M.REGLAGES.filter(d => d.groupe === g).map(d => {
+  const bloque = exo(), visibles = M.REGLAGES.filter(d => !(bloque && d.horsLien)), groupes = [...new Set(visibles.map(d => d.groupe))];
+  $('reglages').innerHTML = (bloque ? '<p class="verrou">Les réglages sont bloqués pendant l’exercice. Les conditions dehors et dans la pièce se mesurent à l’anémomètre.</p>' : '') + '<div class="groupes">' + groupes.map(g => `<div class="groupe"><h3>${g}</h3>` + visibles.filter(d => d.groupe === g).map(d => {
     if (bloque && d.secret) return `<div class="regle"><span>${d.nom}</span><output>à mesurer</output></div>`;
     const off = bloque ? 'disabled' : '';
     return d.liste
       ? `<div class="regle liste-cotes"><label for="r-${d.id}">${d.nom}</label><select id="r-${d.id}" data-id="${d.id}" ${off}>${d.liste.map(v => `<option value="${v}">${v} mm</option>`).join('')}</select></div>`
       : `<div class="regle"><label for="r-${d.id}">${d.nom}</label><output id="o-${d.id}" for="r-${d.id}"></output><input type="range" id="r-${d.id}" data-id="${d.id}" min="${d.min}" max="${d.max}" step="${d.pas}" ${off}></div>`;
-  }).join('') + '</div>').join('') + '</div>' + (bloque ? '' : '<div class="bas"><button type="button" data-geste="filtres">Remplacer les deux filtres</button><button type="button" data-geste="hasard">Tirer des réglages au hasard</button><button type="button" data-geste="lien">Lien pour mes élèves</button></div>');
-  valeursReglages();
+  }).join('') + (g === 'Pièce' && !bloque ? `<div class="regle"><label for="vitesse-piece">Évolution</label><select id="vitesse-piece">${VITESSES.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></div><p id="equilibre"></p><button type="button" class="petit" data-geste="equilibre">Aller à l’équilibre</button>` : '') + '</div>').join('') + '</div>' + (bloque ? '' : '<div class="bas"><button type="button" data-geste="filtres">Remplacer les deux filtres</button><button type="button" data-geste="hasard">Tirer des réglages au hasard</button><button type="button" data-geste="lien">Lien pour mes élèves</button></div>');
+  if (!bloque) $('vitesse-piece').value = e.vitesse;
+  valeursReglages(); prevoir();
 }
-function valeursReglages() {
-  for (const d of M.REGLAGES) { const i = $('r-' + d.id); if (!i) continue; i.value = e.r[d.id]; const o = $('o-' + d.id); if (o) o.textContent = `${fr(e.r[d.id], d.pas < 1 ? 1 : 0)} ${d.u}`; }
+function valeursReglages(liste = M.REGLAGES) {
+  for (const d of liste) { const i = $('r-' + d.id); if (!i) continue; i.value = e.r[d.id]; const o = $('o-' + d.id); if (o) o.textContent = `${fr(e.r[d.id], d.pas < 1 ? 1 : 0)} ${d.u}`; }
 }
+// où va la pièce si on ne touche plus à rien
+let attente;
+function prevoir() {
+  const vers = svg.querySelector('[data-vers]'); clearTimeout(attente); if (exo()) { vers.textContent = ''; return; }
+  attente = setTimeout(() => { if (exo()) return; const q = M.equilibre(e.r), d = q.tint - e.r.tint; const but = `${fr(q.tint, 1)} °C et ${fr(q.hrint)} %.`, stable = Math.abs(d) < .3;
+    $('equilibre').textContent = !e.vitesse ? `Pièce bloquée. Libre, elle irait vers ${but}` : stable ? 'La pièce est à l’équilibre.' : `La pièce se ${d > 0 ? 'réchauffe' : 'refroidit'} vers ${but}`;
+    vers.textContent = !e.vitesse ? 'bloquée' : stable ? 'à l’équilibre' : `${d > 0 ? '↗' : '↘'} vers ${fr(q.tint, 1)} °C`; }, 250);
+}
+const PIECE = M.REGLAGES.filter(d => ['tint', 'hrint'].includes(d.id));
+function vivre(dt) {
+  if (exo() || !e.vitesse || $('depart').open) return;
+  M.evoluer(e.r, dt * e.vitesse); c = M.calcul(e.r); valeursReglages(PIECE); decor();
+  if ((tics = (tics + 1) % 8) === 0) { garder(); prevoir(); }
+}
+let tics = 0;
+$('reglages').addEventListener('change', ev => { if (ev.target.id === 'vitesse-piece') { e.vitesse = +ev.target.value; garder(); prevoir(); } });
 $('reglages').addEventListener('input', ev => { const id = ev.target.dataset.id; if (!id || exo()) return; e.r[id] = +ev.target.value; recalculer(); });
 $('reglages').addEventListener('click', ev => {
   const g = ev.target.dataset.geste; if (!g) return; Sons.demarrer(); Sons.clic();
   if (g === 'filtres') { e.r.g4 = e.r.f7 = 0; recalculer(); dire('Filtres neufs : le débit remonte.'); }
+  if (g === 'equilibre') { Object.assign(e.r, M.equilibre(e.r)); recalculer(); }
   if (g === 'hasard') { e.r = M.hasard(); recalculer(); }
-  if (g === 'lien') { $('lien-url').value = `${location.origin}${location.pathname}?ex=${encodeURIComponent(sig())}`; $('lien-etat').textContent = ''; $('lien').showModal(); }
+  if (g === 'lien') { $('lien-url').value = `${location.origin}${location.pathname}?ex=${encodeURIComponent(M.coder(e.r))}`; $('lien-etat').textContent = ''; $('lien').showModal(); }
 });
 $('lien-copier').onclick = async () => { const i = $('lien-url'); i.select(); try { await navigator.clipboard.writeText(i.value); $('lien-etat').textContent = 'Lien copié.'; } catch { $('lien-etat').textContent = 'Copie impossible ici : le lien est sélectionné, copie-le à la main.'; } };
 $('lien-fermer').onclick = () => $('lien').close();
@@ -42,20 +62,20 @@ function viser(id) {
 }
 
 // ---------- affichage
-function recalculer() { c = M.calcul(e.r); valeursReglages(); verifie = false; afficher(); garder(); }
+function recalculer() { c = M.calcul(e.r); valeursReglages(); verifie = false; afficher(); garder(); prevoir(); }
 function onglets() { document.querySelectorAll('[data-onglet][role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.onglet === e.onglet)); $('app').dataset.onglet = e.onglet; }
 const finis = () => M.POINTS.filter(p => aJour(p.id) && M.complet(releve(p.id), c.pts[p.id].dims)).map(p => p.id);
-function afficher() {
+function afficher() { decor(); $('endroit').value = e.actif; $('corrige-btn').hidden = exo() && !e.fini; $('termine').hidden = !exo() || e.fini; dessinerSection(); }
+const ecrire = (n, t) => { if (n.textContent !== t) n.textContent = t; };      // pas de réécriture inutile : les lecteurs d'écran relisent tout
+function decor() {
   const faits = finis(), p = M.point(e.actif), n = M.grille(pt().dims).length, k = aJour(e.actif) ? Object.keys(releve(e.actif).v).length : 0;
   SceneCta.maj(svg, e.r, c, { secret: exo() && !e.fini, actif: e.actif, faits });
-  $('compteur').textContent = exo() ? `Exercice · ${M.DEMANDES.filter(id => faits.includes(id)).length} / 4 conduits` : `${faits.length} / ${M.POINTS.length} points mesurés`;
+  ecrire($('compteur'), exo() ? `Exercice · ${M.DEMANDES.filter(id => faits.includes(id)).length} / 4 conduits` : `${faits.length} / ${M.POINTS.length} points mesurés`);
   const q = $('consigne'), al = c.alarmes[0]; q.classList.toggle('alarme', !!al);
-  q.textContent = al ? al + (c.alarmes.length > 1 ? ` (+ ${c.alarmes.length - 1})` : '') : e.fini ? 'Exercice terminé. Le corrigé est ouvert.'
+  ecrire(q, al ? al + (c.alarmes.length > 1 ? ` (+ ${c.alarmes.length - 1})` : '') : e.fini ? 'Exercice terminé. Le corrigé est ouvert.'
     : faits.includes(e.actif) ? (exo() ? 'Conduit relevé. Passe au suivant, puis calcule S et qv dans le carnet.' : 'Relevé complet. Choisis une autre trappe, ou ouvre le carnet pour calculer S et qv.')
-    : !pt().dims ? 'Tiens la sonde au milieu de la pièce, attends, puis note la mesure.' : `${p.nom} : place la sonde sur chaque point, attends que la mesure soit stable, puis note-la (${k} / ${n}).`;
+    : !pt().dims ? 'Tiens la sonde au milieu de la pièce, attends, puis note la mesure.' : `${p.nom} : place la sonde sur chaque point, attends que la mesure soit stable, puis note-la (${k} / ${n}).`);
   q.title = c.alarmes.join('\n');
-  $('corrige-btn').hidden = exo() && !e.fini; $('termine').hidden = !exo() || e.fini; $('endroit').value = e.actif;
-  dessinerSection();
 }
 let cadre;
 function dessinerSection() {
@@ -96,7 +116,7 @@ const cible = () => ({ v: M.vitesse(pt(), ...e.sonde), t: pt().Ts, hr: pt().HR }
 const stable = () => { const b = cible(); return Math.abs(lu.v - b.v) < .01 + .01 * b.v && Math.abs(lu.t - b.t) < .1 && Math.abs(lu.hr - b.hr) < .5; };
 let avant = performance.now();
 setInterval(() => {
-  const t = performance.now(), dt = Math.min(1, (t - avant) / 1000), b = cible(); avant = t; temps += dt;
+  const t = performance.now(), dt = Math.min(1, (t - avant) / 1000), b = cible(); avant = t; temps += dt; vivre(dt);
   for (const [k, tau] of [['v', .35], ['t', .7], ['hr', .8]]) lu[k] += (b[k] - lu[k]) * (1 - Math.exp(-dt / tau));
   const souffle = 1 + .012 * Math.sin(temps * 2.1) + .008 * Math.sin(temps * 5.3);          // l'air n'est jamais parfaitement régulier
   $('l-v').textContent = fr(Math.max(0, lu.v * souffle), 2); $('l-t').textContent = fr(lu.t, 1); $('l-hr').textContent = fr(lu.hr, 1);
@@ -108,7 +128,7 @@ $('noter').onclick = () => {
   if (i == null) { Sons.butee(); return dire('Place la sonde sur un point numéroté.', true); }
   if (!stable()) { Sons.butee(); return dire('Attends que la mesure soit stable.', true); }
   if (!aJour(e.actif)) e.releves[e.actif] = { sig: sig(), v: {} };
-  const rel = releve(e.actif); rel.v[i] = Math.round(lu.v * 100) / 100; rel.t = Math.round(lu.t * 10) / 10; rel.hr = Math.round(lu.hr * 10) / 10;
+  const rel = releve(e.actif); rel.v[i] = Math.round(lu.v * 100) / 100; rel.t = Math.round(lu.t * 10) / 10; rel.hr = Math.round(lu.hr * 10) / 10; rel.piece = e.r.tint;
   const suite = g.find((_, k) => rel.v[k] == null); verifie = false;
   if (suite) { e.sonde = [...suite]; Sons.clic(); } else { Sons.bravo(); dire(pt().dims ? 'Relevé complet pour ce conduit.' : 'Ambiance relevée.'); }
   afficher(); garder();
@@ -125,7 +145,7 @@ function carnet() {
     const juge = (k, f) => verifie && (rep[k] || exo()) ? f : null, jS = d && juge('S', M.verifierS(rep.S, d)), jQ = d && juge('qv', M.verifierQ(rep.qv, d, moy(p.id)));
     const champ = (k, nom, u, j) => `<label>${nom}<input data-rep="${p.id}:${k}" inputmode="decimal" autocomplete="off" class="${j ? (j.ok ? 'juste' : 'faux') : ''}" aria-label="${nom}, ${p.nom}" ${e.fini ? 'readonly' : ''}>${u}</label>${j && !j.ok ? `<p class="aide">${j.aide}</p>` : ''}`;
     return `<div class="ligne"><h3>${p.n}. ${p.nom}<span>${M.coteTexte(d)}</span></h3>${rel
-      ? `<p class="vals">${d ? `V = ${fr(M.moyenne(vs), 2)} m/s · ` : ''}Ts = ${fr(rel.t, 1)} °C · HR = ${fr(rel.hr, 1)} %</p>${!aJour(p.id) ? '<p class="perime">Mesuré avec d’autres réglages : à refaire.</p>' : vs.length < n ? `<p class="perime">${vs.length} point${vs.length > 1 ? 's' : ''} sur ${n} : relevé à finir.</p>` : ''}`
+      ? `<p class="vals">${d ? `V = ${fr(M.moyenne(vs), 2)} m/s · ` : ''}Ts = ${fr(rel.t, 1)} °C · HR = ${fr(rel.hr, 1)} %</p>${!aJour(p.id) ? '<p class="perime">Mesuré avec d’autres réglages : à refaire.</p>' : vs.length < n ? `<p class="perime">${vs.length} point${vs.length > 1 ? 's' : ''} sur ${n} : relevé à finir.</p>` : !exo() && p.id !== 'an' && Math.abs(rel.piece - e.r.tint) > 1 ? `<p class="perime">La pièce était à ${fr(rel.piece, 1)} °C, elle est à ${fr(e.r.tint, 1)} °C : Ts et HR ont changé.</p>` : ''}`
       : '<p class="vide">Pas encore mesuré</p>'}${d ? champ('S', 'S', 'm²', jS) + champ('qv', 'qv', 'm³/h', jQ) : ''}</div>`;
   }).join('');
   $('lignes').querySelectorAll('[data-rep]').forEach(i => { const [id, k] = i.dataset.rep.split(':'); i.value = e.reponses[id]?.[k] || ''; });   // texte de l'élève : jamais mis dans le HTML
@@ -137,13 +157,14 @@ $('fermer-carnet').onclick = () => $('carnet').close();
 
 // ---------- corrigé
 function corrige() {
-  const b = c.bilan, L = M.PLAQUE, t = (x, n) => fr(x, n);
+  const b = c.bilan, q = c.piece, L = M.PLAQUE, P = L.piece, signe = x => (x >= .05 ? '+ ' : x <= -.05 ? '− ' : '') + fr(Math.abs(x), 1), t = (x, n) => fr(x, n);
   const col = [['Ts', '°C', p => t(p.Ts, 1)], ['HR', '%', p => t(p.HR, 0)], ['rs', 'g/kg as', p => t(p.rs, 1)], ['Hs', 'kJ/kg as', p => t(p.Hs, 1)], ['Vs', 'm³/kg as', p => t(p.Vs, 3)], ['Th', '°C', p => t(p.Th, 1)], ['Tr', '°C', p => t(p.Tr, 1)],
     ['V', 'm/s', p => t(p.V, 2)], ['S', 'm²', p => p.dims ? t(p.S, 3) : ''], ['qv', 'm³/h', p => p.dims ? t(p.qv, 0) : ''], ['qm', 'kg as/s', p => p.dims ? t(p.qm, 3) : '']];
   const ligne = (n, v, u) => `<tr><td>${n}</td><td>${v} ${u}</td></tr>`;
   $('corrige').innerHTML = `<h2 id="corrige-titre">Corrigé</h2><div class="defile"><table><thead><tr><th>Point</th>${col.map(([n, u]) => `<th>${n}<small>${u}</small></th>`).join('')}</tr></thead><tbody>${M.POINTS.map(p => `<tr><td>${p.n}. ${p.nom}</td>${col.map(k => `<td>${k[2](c.pts[p.id])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <h3>Puissances et eau</h3><div class="defile"><table><tbody>${ligne('Batterie froide', t(b.froid, 1), 'kW')}${ligne('Eau condensée par la batterie froide', t(b.condensats, 1), 'kg/h')}${ligne('Vapeur absorbée par l’air', t(b.vapeur, 1), 'kg/h')}${ligne('Batterie chaude', t(b.chaud, 1), 'kW')}${ligne(b.local >= 0 ? 'Chaleur apportée à la pièce' : 'Chaleur enlevée à la pièce', t(Math.abs(b.local), 1), 'kW')}</tbody></table></div>
+    <h3>Puissances et eau</h3><div class="defile"><table><tbody>${ligne('Batterie froide', t(b.froid, 1), 'kW')}${ligne('Eau condensée par la batterie froide', t(b.condensats, 1), 'kg/h')}${ligne('Vapeur absorbée par l’air', t(b.vapeur, 1), 'kg/h')}${ligne('Batterie chaude', t(b.chaud, 1), 'kW')}${ligne(b.local >= 0 ? 'Chaleur apportée à la pièce, vapeur comprise' : 'Chaleur enlevée à la pièce, vapeur comprise', t(Math.abs(b.local), 1), 'kW')}</tbody></table></div>
     <p class="notes">Puissance = qm × écart de Hs entre l’entrée et la sortie. Plaques signalétiques : batterie froide ${L.froid} kW, humidificateur ${L.vapeur} kg/h, eau chaude à ${L.eau} °C. Calculs à 100 000 Pa, comme le diagramme du cours. L’échauffement de l’air par les ventilateurs est négligé.</p>
+    ${exo() ? '' : `<h3>Pourquoi la température de la pièce change</h3><div class="defile"><table><tbody>${ligne('Air soufflé : qm × 1,006 × (Ts soufflé − Ts pièce)', signe(q.air), 'kW')}${ligne('Murs, toit et vitres', signe(q.murs), 'kW')}${ligne('Air extérieur par les fuites', signe(q.fuites), 'kW')}${ligne(`${e.r.eleves} élèves`, signe(q.eleves), 'kW')}${ligne('Soleil et machines', signe(q.apports), 'kW')}${ligne('<b>Total</b>', `<b>${signe(q.total)}`, 'kW</b>')}</tbody></table></div><p class="notes">Total positif : la pièce se réchauffe. Total négatif : elle se refroidit. Total nul : elle est à l’équilibre. Pièce de ${P.volume} m³, ${P.murs * 1000} W par degré d’écart avec dehors, 70 W et 50 g de vapeur par heure pour chaque élève.</p>`}
     <button class="plein" id="fermer-corrige" type="button">Fermer</button>`;
   $('fermer-corrige').onclick = () => $('corrige').close(); $('corrige').showModal();
 }
@@ -181,5 +202,5 @@ $('son').onclick = () => { const m = $('son').getAttribute('aria-pressed') !== '
 SceneCta.installer(svg);
 // le téléphone recharge parfois la page pendant que l'élève prend sa calculatrice : on reprend où il en était
 let repris = null; try { repris = JSON.parse(sessionStorage.getItem(CLE)); } catch { /* rien à reprendre */ }
-if (repris && repris.code === (code || '') && M.decoder(M.coder(repris.r || {}))) { e = repris; lancer(); } else { lancer(); $('depart').showModal(); }
+if (repris && repris.code === (code || '') && M.decoder(M.coder(repris.r || {}))) { e = { ...repris, vitesse: repris.vitesse ?? 10, r: { ...M.BASE, ...repris.r } }; lancer(); } else { lancer(); $('depart').showModal(); }
 })();
