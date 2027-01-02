@@ -111,6 +111,15 @@ const SITE = {
       "mots": "cycle frigorifique frigo réfrigérateur froid chaleur compresseur condenseur détendeur évaporateur fluide frigorigène haute pression basse pression HP BP vapeur liquide boucle"
     },
     {
+      "id": "compresseurs",
+      "theme": "frigo",
+      "titre": "Les compresseurs : familles et technologies",
+      "resume": "Ouvert, semi-hermétique ou hermétique ; piston, palettes, scroll ou vis : photos et animations.",
+      "etapes": 7,
+      "vignette": "assets/vignettes/compresseurs.png",
+      "mots": "compresseur compresseurs famille technologie rôle ouvert semi-hermétique hermétique accessible moteur carter boulonné cloche soudée joint tournant accouplement courroie poulie culasse piston bielle vilebrequin clapet aspiration refoulement palettes rotatif rotor stator excentré scroll spirale orbite vis lobes sifflement rendement basse vitesse BP HP basse pression haute pression coup de liquide Bitzer Danfoss"
+    },
+    {
       "id": "symboles-frigorifiques",
       "theme": "frigo",
       "type": "affiche",

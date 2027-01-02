@@ -1,0 +1,58 @@
+[
+ {
+  "t": 0.0,
+  "titre": "Introduction"
+ },
+ {
+  "t": 10.4,
+  "titre": "Les 2 rôles du compresseur"
+ },
+ {
+  "t": 34.1,
+  "titre": "Les 3 familles : où est le moteur ?"
+ },
+ {
+  "t": 49.02,
+  "titre": "Famille 1 · L’ouvert"
+ },
+ {
+  "t": 74.73,
+  "titre": "Famille 2 · Le semi-hermétique"
+ },
+ {
+  "t": 102.72,
+  "titre": "Famille 3 · L’hermétique"
+ },
+ {
+  "t": 126.75,
+  "titre": "Les 4 technologies : comment on comprime ?"
+ },
+ {
+  "t": 138.71,
+  "titre": "Technologie 1 · Le piston"
+ },
+ {
+  "t": 173.59,
+  "titre": "Technologie 2 · Les palettes"
+ },
+ {
+  "t": 197.9,
+  "titre": "Technologie 2 · La palette dans le stator"
+ },
+ {
+  "t": 210.57,
+  "titre": "Technologie 3 · Le scroll"
+ },
+ {
+  "t": 253.75,
+  "titre": "Technologie 4 · La vis"
+ },
+ {
+  "t": 286.36,
+  "titre": "Famille + technologie"
+ },
+ {
+  "t": 299.26,
+  "titre": "À retenir"
+ }
+]
