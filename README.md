@@ -70,3 +70,13 @@ Même adresse que la version téléphone, elle s'active toute seule sur un écra
 - Il reprend `style.css`, `sons.js` et les dégradés de `scene.js` dans `simulateur-manometres/`.
 - Tests : `node --test sources/simulateur-depannage/moteur.test.js`. `robot.js` (même dossier) répare les 24 pannes et joue le fonctionnement normal dans le navigateur.
 - Lien direct : `simulateur-depannage/?panne=7&mode=evaluation&fluide=R448A` (`1` à `24`, `hasard`, `frigo`, `elec`, ou `aucune` pour le fonctionnement normal).
+
+## Simulateur de centrale de traitement d’air
+
+`simulateur-cta/` : caisson de mélange, préfiltre G4 et filtre F7, batterie froide à détente directe, humidificateur à vapeur, batterie chaude, ventilateurs. L’élève mesure V, Ts et HR à l’anémomètre à fil chaud, puis calcule S et qv.
+
+- `moteur.js` : air humide à 100 000 Pa (notations du cours), centrale, anémomètre, vérification des réponses, note. Plaques signalétiques (`PLAQUE`), réglages et situations sont en haut du fichier.
+- `scene.js` : dessin en coupe et section du conduit. `app.js` : réglages, sonde, carnet, corrigé, exercice sur 20.
+- Il reprend `style.css`, `sons.js` et les dégradés de `scene.js` dans `simulateur-manometres/`.
+- Tests : `node --test sources/simulateur-cta/moteur.test.js`. `robot.js` (même dossier) joue un exercice complet dans le navigateur.
+- Lien pour les élèves : bouton « Lien pour mes élèves », qui donne `simulateur-cta/?ex=…` avec les réglages affichés, bloqués.

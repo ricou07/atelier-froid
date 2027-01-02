@@ -7,7 +7,7 @@ const SITE = {
     {"id": "cuivre", "nom": "Façonnage cuivre", "texte": "Couper, cintrer, évaser, piquer et braser le tube cuivre."},
     {"id": "frigo", "nom": "Les systèmes frigorifiques", "texte": "Manifold, tirage au vide, charge, mise en service et dépannage."},
     {"id": "elec", "nom": "Électricité industrielle", "texte": "Schémas, câblage, appareillage et mesures sur les installations."},
-    {"id": "interventions", "partie": "simulation", "nom": "Interventions sur les systèmes frigorifiques", "texte": "Poser et déposer les manos, mettre en service, récupérer le fluide : en mode guidé ou noté sur 20."},
+    {"id": "interventions", "partie": "simulation", "nom": "Interventions sur les systèmes frigorifiques", "texte": "Poser et déposer les manos, mettre en service, récupérer le fluide, mesurer l’air d’une centrale : pour s’entraîner ou noté sur 20."},
     {"id": "depannage", "partie": "simulation", "nom": "Dépannage frigorifique et électrique", "texte": "Mesurer, chercher et réparer la panne, sur l’installation et dans l’armoire électrique : en mode guidé ou noté sur 20."}
   ],
   "fiches": [
@@ -276,6 +276,16 @@ const SITE = {
       "etapes": 8,
       "vignette": "assets/vignettes/simulateur-recuperation-rotalock.png",
       "mots": "simulateur récupérer simulateur récupération entraînement exercice évaluation note jeu fluide frigorigène chambre froide froid commercial rotalock rotalok tige clé à cliquet bouteille de stockage compresseur station de récupération groupe de transfert Value VRR12L R134a balance tare tirage au vide pompe à vide INPUT OUTPUT START purge filtre coup de liquide volants BP HP Cerfa 15497 fiche de suivi"
+    },
+    {
+      "id": "simulateur-cta",
+      "theme": "interventions",
+      "type": "simulateur",
+      "titre": "Simulateur : mesurer l’air d’une centrale de traitement d’air",
+      "resume": "À toi de jouer : règle la centrale, mesure la vitesse, la température et l’humidité de l’air, puis calcule la section et le débit.",
+      "etapes": 9,
+      "vignette": "assets/vignettes/simulateur-cta.png",
+      "mots": "simulateur centrale de traitement d'air CTA entraînement exercice évaluation note jeu anémomètre à fil chaud vitesse de l'air m/s température humidité relative hygrométrie débit m3/h section conduit gaine surface caisson de mélange registre air neuf air repris air soufflé air rejeté batterie froide détente directe humidificateur vapeur batterie chaude vanne 3 voies filtre G4 F7 préfiltre encrassement ventilateur soufflage reprise air humide enthalpie puissance aéraulique climatisation"
     },
     {
       "id": "simulateur-depannage",

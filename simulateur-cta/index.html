@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simulateur : centrale de traitement d’air · L’atelier Froid du Lycée Marc Seguin</title>
+<meta name="description" content="Règle une centrale de traitement d’air, puis mesure à l’anémomètre à fil chaud : vitesse, température, humidité relative, section des conduits et débit d’air.">
+<link rel="icon" href="../assets/icone.png">
+<link rel="stylesheet" href="../simulateur-manometres/style.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="app" class="cta">
+  <header id="haut">
+    <a id="maison" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</a>
+    <span id="compteur"></span>
+    <button id="recommencer" type="button" aria-label="Recommencer">Recommencer</button>
+    <button id="son" type="button" aria-label="Couper le son" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="ondes" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="croix" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
+  </header>
+  <main id="scene" tabindex="0" aria-label="Centrale de traitement d’air, vue en coupe"><svg id="dessin" role="group"></svg></main>
+  <div id="consigne" role="status" aria-live="polite"></div>
+  <nav id="onglets" role="tablist" aria-label="Panneaux">
+    <button type="button" role="tab" data-onglet="mesure">Mesurer</button><button type="button" role="tab" data-onglet="reglages">Régler</button>
+  </nav>
+  <section id="reglages" aria-label="Réglages de la centrale"></section>
+  <section id="mesure" aria-label="Mesure à l’anémomètre">
+    <div id="ou"><label for="endroit">Trappe</label><select id="endroit"></select></div>
+    <svg id="section" viewBox="0 0 400 310" role="group" aria-label="Section du conduit : place la sonde"></svg>
+    <div id="anemo">
+      <p class="marque">Anémomètre à fil chaud</p>
+      <div class="lcd"><p><b id="l-v"></b><span>m/s</span></p><p><b id="l-t"></b><span>°C</span></p><p><b id="l-hr"></b><span>% HR</span></p><p id="l-etat"></p></div>
+      <div class="touches"><button id="noter" type="button">Noter</button><button id="effacer" type="button">Effacer</button></div>
+      <p id="l-moy"></p>
+    </div>
+  </section>
+  <footer id="actions">
+    <button id="ouvrir-carnet" type="button">Carnet et calculs</button>
+    <button id="corrige-btn" type="button">Corrigé</button>
+    <button id="termine" type="button">J’ai terminé</button>
+  </footer>
+</div>
+<div id="message" role="status" aria-live="assertive"></div>
+
+<dialog id="depart" aria-labelledby="titre-depart"><form method="dialog">
+  <img class="logo" src="../assets/logo.png" alt="Lycée Professionnel Privé Marc Seguin">
+  <span class="chip">SIMULATEUR</span>
+  <h1 id="titre-depart">Mesurer l’air <span>d’une centrale de traitement d’air</span></h1>
+  <fieldset id="choix-situation"><legend>La situation de départ</legend><div class="choix" id="situations"></div></fieldset>
+  <fieldset id="choix-mode"><legend>Ton travail</legend><div class="choix">
+    <label><input type="radio" name="mode" value="libre" checked><span><b>Libre</b>Tout se règle, avec les aides</span></label>
+    <label><input type="radio" name="mode" value="exercice"><span><b>Exercice</b>Réglages bloqués, note sur 20</span></label>
+  </div></fieldset>
+  <p id="lien-info" hidden>Ton professeur a préparé les réglages. Mesure les quatre conduits, puis calcule leur section et leur débit.</p>
+  <button id="go" type="submit">Commencer</button><a href="../">← Retour à l’accueil du site</a>
+</form></dialog>
+
+<dialog id="carnet" aria-labelledby="carnet-titre"><h2 id="carnet-titre">Ton carnet</h2>
+  <details id="formules"><summary>Les formules</summary><p>Conduit rectangulaire : S = L × H</p><p>Conduit rond : S = π × D² ÷ 4</p><p>Débit : qv = V moyenne × S × 3 600</p><p>S en m², L, H et D en m, V en m/s, qv en m³/h.</p></details>
+  <div id="lignes"></div>
+  <div class="deux"><button id="verifier" type="button">Vérifier mes calculs</button><button id="fermer-carnet" type="button">Fermer</button></div>
+</dialog>
+<dialog id="corrige" aria-labelledby="corrige-titre"></dialog>
+<dialog id="bilan" aria-labelledby="bilan-titre"></dialog>
+<dialog id="lien" aria-labelledby="lien-titre"><h2 id="lien-titre">Lien pour tes élèves</h2>
+  <p>Ce lien ouvre l’exercice noté avec les réglages affichés en ce moment. Les élèves ne peuvent pas les changer.</p>
+  <input id="lien-url" readonly aria-label="Lien à copier"><p id="lien-etat" role="status"></p>
+  <div class="deux"><button id="lien-copier" type="button">Copier le lien</button><button id="lien-fermer" type="button">Fermer</button></div>
+</dialog>
+
+<script src="moteur.js"></script>
+<script src="../simulateur-manometres/scene.js"></script>
+<script src="scene.js"></script>
+<script src="../simulateur-manometres/sons.js"></script>
+<script src="app.js"></script>
+<script data-goatcounter="https://atelier-froid.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
